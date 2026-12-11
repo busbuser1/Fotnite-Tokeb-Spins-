@@ -29,7 +29,7 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 .feed-it .fn{font-weight:bold;color:#5a4208}
 .feed-it .fv{color:#7a5a10;font-weight:bold;margin-top:2px}
 .feed-it .fu{color:#8a6a1f;margin-top:3px}
-.feed-it .fu .adm{display:inline-block;background:#2b6ea8;color:#fff;border-radius:6px;padding:1px 6px;font-weight:bold}
+.feed-it .fu .adm{display:inline-block;background:#2b6ea8;color:#fff;border-radius:10px;padding:2px 10px;font-weight:bold;box-shadow:0 2px 6px rgba(43,110,168,.4)}
 .feed-it .rk{color:#7a5a10;font-weight:bold}
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
 .feed-empty{font-size:12px;color:#8a6a1f;padding:8px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:8px}
@@ -356,7 +356,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 
       <section class="tab" id="tab-admin">
         <h2>🛠 Админ-панель</h2>
-        <div class="lvlinfo adm-stat">Ты вошёл как администратор. Выбери игрока по нику и управляй им. Все данные обновляются в реальном времени.</div>
+        <div class="lvlinfo adm-stat">Ты вошёл как администратор. Выбери игрока по нику и управляй им — все команды действуют на него <b>в реальном времени</b>, даже если он сейчас в сети на своём устройстве.</div>
         <div class="adm-row" style="margin-top:0">
           <select id="admPlayer" onchange="renderAdmInfo()"></select>
           <button class="btn small" onclick="refreshAdmPlayers()">Обновить список</button>
@@ -464,7 +464,7 @@ function rankFor(opened){
   return r.n;
 }
 
-/* ============ FIREBASE (лента активностей и профили игроков) ============ */
+/* ============ FIREBASE (лента, профили игроков, live-синхронизация) ============ */
 var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
 var fbDB=null;
 try{
@@ -474,15 +474,18 @@ try{
   }
 }catch(e){fbDB=null;}
 
-/* --- облачное хранилище профилей (для админ-панели) --- */
+/* --- облачное хранилище профилей --- */
 var cloudPlayers={};
 function fbKey(n){return String(n).replace(/[.$#\[\]\/]/g,'_');}
+/* В облако пишем копию профиля БЕЗ пароля: пароль живёт только в браузере игрока */
 function cloudSave(nick,m){
   if(!fbDB)return;
   try{
-    m.nm=nick;
-    m.lastSeen=Date.now();
-    fbDB.ref('players/'+fbKey(nick)).set(m);
+    var c=JSON.parse(JSON.stringify(m));
+    delete c.pass;
+    c.nm=nick;
+    c.lastSeen=Date.now();
+    fbDB.ref('players/'+fbKey(nick)).set(c);
   }catch(e){}
 }
 function cloudWatchPlayers(){
@@ -494,6 +497,58 @@ function cloudWatchPlayers(){
       if(tab&&tab.className.indexOf('act')>=0)refreshAdmPlayers();
     });
   }catch(e){}
+}
+
+/* --- LIVE-синхронизация: игрок слушает СВОЙ профиль.
+     Если админ изменил его в облаке — изменения применяются сразу. --- */
+var ownWatched=null;
+function cloudWatchOwn(nick){
+  if(!fbDB)return;
+  if(ownWatched===nick)return;
+  ownWatched=nick;
+  try{
+    fbDB.ref('players/'+fbKey(nick)).on('value',function(s){
+      var c=s.val();
+      if(!c||nick!==cur)return;
+      applyCloudProfile(nick,c);
+    });
+  }catch(e){}
+}
+function profileSignature(o){
+  var c=o||{};
+  var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
+  var out={};
+  keys.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});
+  return JSON.stringify(out);
+}
+function applyCloudProfile(nick,c){
+  var u=getUsers(),m=u[nick];
+  if(!m)return;
+  /* Своё эхо пропускаем: если облако совпадает с локальными данными — ничего не делаем */
+  if(profileSignature(c)===profileSignature(m))return;
+  /* Применяем облачные поля, локальный пароль сохраняем */
+  var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
+  var applied=[];
+  keys.forEach(function(k){
+    if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(m[k])){
+      m[k]=c[k];
+      if(k==='bal'||k==='xp')applied.push(k);
+    }
+  });
+  /* Пишем только в localStorage — не в облако, чтобы не стереть чужие изменения */
+  try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}
+  if(applied.length){
+    var txt=[];
+    if(applied.indexOf('bal')>=0)txt.push('💰 баланс: '+fmt(m.bal));
+    if(applied.indexOf('xp')>=0)txt.push('⭐ XP: '+fmt(m.xp));
+    coinSnd();
+    toast('🔔 Админ обновил твой профиль: '+txt.join(' · '));
+  }
+  if(!m.nfts)m.nfts={};
+  if(c.nfts&&c.nfts['nft_vbucks']>0&&!(m.nfts&&m.nfts['nft_vbucks']>0)){
+    setTimeout(function(){showNftGet('NFT V-Bucks');},400);
+  }
+  renderAll();
 }
 
 var resolved={}, vbURL=null, nftGif={}, built=false, cur=null, spinning={gold:false,ice:false}, curTab='wheel';
@@ -555,16 +610,25 @@ function admGet(nick){
   if(fbDB&&cloudPlayers[fbKey(nick)])return cloudPlayers[fbKey(nick)];
   return getUsers()[nick]||null;
 }
-/* Изменение игрока: пишем и в облако, и в локальную копию */
+/* Изменение игрока: пишем в облако (без пароля) — браузер игрока подхватит сам */
 function admMutate(nick,fn){
-  var m=null;
-  if(fbDB&&cloudPlayers[fbKey(nick)])m=cloudPlayers[fbKey(nick)];
-  else{var u0=getUsers();if(!u0[nick])return false;m=u0[nick];}
-  m=JSON.parse(JSON.stringify(m));
+  var src=null;
+  if(fbDB&&cloudPlayers[fbKey(nick)])src=cloudPlayers[fbKey(nick)];
+  else{var u0=getUsers();if(!u0[nick])return false;src=u0[nick];}
+  var m=JSON.parse(JSON.stringify(src));
   fn(m);
-  if(fbDB){try{cloudSave(nick,m);}catch(e){}}
-  var u=getUsers();
-  if(u[nick]){u[nick]=JSON.parse(JSON.stringify(m));saveUsers(u);}
+  if(fbDB){
+    try{delete m.pass;cloudSave(nick,m);}catch(e){}
+  }
+  /* Если правим себя — применяем и локально сразу */
+  if(nick===cur){
+    var u=getUsers();
+    if(u[nick]){
+      var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
+      keys.forEach(function(k){if(m[k]!==undefined)u[nick][k]=m[k];});
+      saveUsers(u);
+    }
+  }
   return true;
 }
 function refreshAdmPlayers(){
@@ -592,15 +656,15 @@ function renderAdmInfo(){
   var online=m.lastSeen&&(Date.now()-m.lastSeen<120000);
   el.innerHTML='<b>'+t+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' ('+fmt(m.xp||0)+' XP) · 🎁 сундуков: '+fmt(m.opened||0)+' · 🖼️ NFT: '+nft+' · ⏱️ на сайте: '+fmtTime(m.playSec||0);
 }
-function admAddBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=(m.bal||0)+n;});buySnd();toast('💰 '+t+': начислено '+fmt(n)+' в-баксов');renderAdmInfo();renderAll();}
-function admSetBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=n;});coinSnd();toast('🎯 '+t+': баланс установлен на '+fmt(n));renderAdmInfo();renderAll();}
-function admAddXp(n){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}admMutate(t,function(m){m.xp=(m.xp||0)+n;});lvlUpSnd();toast('⭐ '+t+': +'+n+' XP');renderAdmInfo();renderAll();}
+function admAddBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=(m.bal||0)+n;});buySnd();toast('💰 '+t+': начислено '+fmt(n)+' в-баксов — действует сразу!');renderAdmInfo();renderAll();}
+function admSetBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=n;});coinSnd();toast('🎯 '+t+': баланс установлен на '+fmt(n)+' — действует сразу!');renderAdmInfo();renderAll();}
+function admAddXp(n){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}admMutate(t,function(m){m.xp=(m.xp||0)+n;});lvlUpSnd();toast('⭐ '+t+': +'+n+' XP — действует сразу!');renderAdmInfo();renderAll();}
 function admGiveNft(){
   var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}
   var m=admGet(t);
   if(m.nfts&&m.nfts['nft_vbucks']>0){toast(t+' уже имеет эту NFT.');return;}
   admMutate(t,function(x){x.nfts=x.nfts||{};x.nfts['nft_vbucks']=1;});
-  fanfare();toast('🖼️ NFT V-Bucks выдана: '+t);renderAdmInfo();
+  fanfare();toast('🖼️ NFT V-Bucks выдана: '+t+' — увидит сразу!');renderAdmInfo();
 }
 
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
@@ -673,6 +737,7 @@ function enter(nick){
   document.getElementById('app').style.display='block';
   document.getElementById('hello').textContent='Привет, '+nick+'!';
   var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}
+  cloudWatchOwn(nick);
   renderAll();showTab('wheel');
 }
 function logout(){flushTime();localStorage.removeItem('fts_cur');cur=null;stopAir();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
@@ -1316,4 +1381,3 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
-
