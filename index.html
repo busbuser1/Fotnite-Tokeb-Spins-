@@ -28,6 +28,7 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 .feed-it .fn{font-weight:bold;color:#5a4208}
 .feed-it .fv{color:#7a5a10;font-weight:bold;margin-top:2px}
 .feed-it .fu{color:#8a6a1f;margin-top:3px}
+.feed-it .rk{color:#7a5a10;font-weight:bold}
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
 .feed-empty{font-size:12px;color:#8a6a1f;padding:8px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:8px}
 .maincol{flex:1;min-width:0}
@@ -178,6 +179,8 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
       <header class="top">
         <span class="logo">Fortnite Token Spins</span>
         <span class="hello" id="hello"></span>
+        <div class="stat" title="Звание за открытые сундуки">🏅 <span id="rnkVal">—</span></div>
+        <div class="stat" title="Время на сайте">⏱️ <span id="tmVal">0 мин</span></div>
         <div class="lvlbox"><div class="lv">⭐ Уровень: <span id="lvlVal">0</span></div><div class="lvlbar"><div class="fill" id="lvlFill" style="width:0%"></div></div><div class="xt" id="lvlXt">XP: 0</div></div>
         <div class="stat">🎁 Открыто: <span id="cntVal">0</span></div>
         <div class="balance"><span id="balIc"></span><span id="balVal">0</span></div>
@@ -196,7 +199,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 
       <section class="tab act" id="tab-wheel">
         <h2>Открой сундук и крути колесо!</h2>
-        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз.</div>
+        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз. За сундуки ты также получаешь 🏅 звания — их видно всем в ленте активностей!</div>
         <div class="chest-wrap">
           <div class="chest-box" id="chestBox">
             <span class="chest-emoji" id="chestEmoji">🎁</span>
@@ -343,13 +346,34 @@ var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50;
 var FEED_IDS=['battle_pass','glider_trevis','anril','token'];
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 
-/* ============ УРОВНИ ============
-   1 открытый сундук = 10 XP. Вкладки открываются по уровням. */
+/* ============ УРОВНИ ============ */
 var LVL_REQ={inv:3,rew:3,shop:5,ice:10,daily:50};
 var TAB_NAMES={inv:'Инвентарь',rew:'Награды',shop:'Магазин',daily:'Дневной приз',ice:'Новый год'};
 var XP_PER_CHEST=10;
 var MILESTONES=[{l:3,x:200,t:'Инвентарь и Награды'},{l:5,x:500,t:'Магазин'},{l:10,x:1100,t:'События'},{l:50,x:5000,t:'Дневной приз'}];
 function levelFor(xp){var l=0;if(xp>=200)l=3;if(xp>=500)l=5;if(xp>=1100)l=10;if(xp>=5000)l=50;return l;}
+
+/* ============ ЗВАНИЯ ============
+   По количеству открытых сундуков. Хочешь поменять пороги — правь здесь. */
+var RANKS=[
+{c:0,n:'Я только пришёл!'},
+{c:10,n:'Новичок'},
+{c:50,n:'Начинающий'},
+{c:100,n:'Игрок'},
+{c:150,n:'Игроман'},
+{c:200,n:'Постоянный гость'},
+{c:500,n:'Сигма'},
+{c:750,n:'МаБой'},
+{c:1000,n:'Депнул всё'},
+{c:2200,n:'Психопат'},
+{c:5000,n:'Токен в кармане'},
+{c:10000,n:'Кто ты воин?'}
+];
+function rankFor(opened){
+  var r=RANKS[0];
+  for(var i=0;i<RANKS.length;i++){if(opened>=RANKS[i].c)r=RANKS[i];}
+  return r.n;
+}
 
 /* ============ FIREBASE (лента активностей) ============ */
 var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
@@ -406,7 +430,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,own:{},safe:{},daily:null,xp:0};saveUsers(u);
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,own:{},safe:{},daily:null,xp:0,playSec:0};saveUsers(u);
   }else{
     if(!u[nick]){err.textContent='Такого игрока нет. Зарегистрируйся!';return;}
     if(u[nick].pass!==p){err.textContent='Неверный пароль.';return;}
@@ -414,7 +438,7 @@ document.getElementById('aGo').onclick=function(){
   localStorage.setItem('fts_cur',nick);enter(nick);
 };
 function enter(nick){cur=nick;document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('hello').textContent='Привет, '+nick+'!';renderAll();showTab('wheel');}
-function logout(){localStorage.removeItem('fts_cur');cur=null;stopAir();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
+function logout(){flushTime();localStorage.removeItem('fts_cur');cur=null;stopAir();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
 function me(){var u=getUsers();return u[cur];}
 function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);}
 
@@ -477,6 +501,38 @@ function renderLvl(){
     document.getElementById('lvlXt').textContent='XP: '+fmt(xp)+' · до ур. '+nx.l+': '+fmt(nx.x-xp)+' ('+nx.t+')';
   }
   updateTabLocks();
+}
+
+/* --- звания --- */
+function renderRank(){
+  var m=me();var el=document.getElementById('rnkVal');
+  if(!el)return;
+  el.textContent=m?rankFor(m.opened||0):'—';
+}
+function fmtTime(sec){
+  sec=Math.floor(sec||0);
+  var h=Math.floor(sec/3600), mi=Math.floor(sec%3600/60);
+  if(h>0)return h+' ч '+mi+' мин';
+  if(sec<60)return 'меньше минуты';
+  return mi+' мин';
+}
+
+/* --- время на сайте --- */
+var timeTick=null;
+function startTime(){
+  if(timeTick)return;
+  timeTick=setInterval(function(){
+    if(!cur)return;
+    var m=me();if(!m)return;
+    m.playSec=(m.playSec||0)+1;
+    if(m.playSec%15===0)saveMe(m);
+    var t=document.getElementById('tmVal');
+    if(t)t.textContent=fmtTime(m.playSec);
+  },1000);
+}
+function flushTime(){
+  if(!cur)return;
+  var m=me();if(m)saveMe(m);
 }
 
 /* --- daily airdrop --- */
@@ -612,7 +668,8 @@ function getFeed(){try{return JSON.parse(localStorage.getItem('fts_feed')||'[]')
 function saveFeed(f){try{localStorage.setItem('fts_feed',JSON.stringify(f));}catch(e){}}
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
 function pushFeed(it){
-  var entry={n:it.name,r:it.r,v:it.v,u:cur,t:new Date().toLocaleTimeString('ru-RU')};
+  var m=me();
+  var entry={n:it.name,r:it.r,v:it.v,u:cur,rk:m?rankFor(m.opened||0):'',t:new Date().toLocaleTimeString('ru-RU')};
   if(fbDB){try{fbDB.ref('feed').push(entry);}catch(e){}return;}
   var f=getFeed();f.unshift(entry);if(f.length>30)f=f.slice(0,30);saveFeed(f);renderFeedList(f);
 }
@@ -639,7 +696,7 @@ function renderFeedList(f){
     if(!x||!x.n)return;
     var rc=(x.r&&RAR[x.r])?RAR[x.r].c:'#8a8a8a';
     var rn=(x.r&&RAR[x.r])?RAR[x.r].n:'—';
-    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">👤 '+(x.u||'?')+' · '+(x.t||'')+'</div></div>';
+    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">👤 '+(x.u||'?')+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
   });
   el.innerHTML=h;
 }
@@ -713,6 +770,7 @@ function closeChest(){
 function openChest(){spin('gold');}
 function givePrize(it,ice){
   var m=me();if(!m)return;
+  var rankBefore=rankFor(m.opened||0);
   m.opened=(m.opened||0)+1;
   if(it.v>0){
     m.inv[it.id]=(m.inv[it.id]||0)+1;
@@ -727,6 +785,11 @@ function givePrize(it,ice){
   }
   saveMe(m);
   addXp(XP_PER_CHEST);
+  var rankAfter=rankFor(m.opened||0);
+  if(rankAfter!==rankBefore){
+    setTimeout(function(){fanfare();toast('🏅 Новое звание: «'+rankAfter+'»!');},900);
+  }
+  renderRank();
 }
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(el._h);el._h=setTimeout(function(){el.style.display='none';},3500);}
 function jackpot(){var j=document.getElementById('jack');j.style.display='flex';fanfare();setTimeout(function(){j.style.display='none';},4000);}
@@ -790,7 +853,7 @@ function fromSafe(id){
 
 /* --- inventory & balance --- */
 function renderAll(){
-  [renderBal,renderCnt,renderLvl,renderInv,buildRewards,renderShop].forEach(function(f){
+  [renderBal,renderCnt,renderLvl,renderRank,renderInv,buildRewards,renderShop].forEach(function(f){
     try{f();}catch(e){}
   });
 }
@@ -900,6 +963,8 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   preload();
   built=true;
   try{enableBtns();}catch(e){}
+  startTime();
+  window.addEventListener('beforeunload',flushTime);
   var centerHack=setInterval(function(){
     ['stripGold','stripIce'].forEach(function(id){
       var el=document.getElementById(id),vw=el.parentNode.offsetWidth;
@@ -910,4 +975,3 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
-
