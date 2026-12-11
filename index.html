@@ -172,6 +172,12 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 @keyframes popIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
 .spark{position:absolute;font-size:26px;pointer-events:none;animation:sparkUp linear both}
 @keyframes sparkUp{from{transform:translateY(110vh) rotate(0);opacity:1}to{transform:translateY(-12vh) rotate(420deg);opacity:.9}}
+/* Админ */
+#tab-admin{background:linear-gradient(180deg,#fdf3d8,#f3e0a8)}
+.adm-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+#admPlayer{padding:8px;border:2px solid #8a6a1f;border-radius:8px;font-size:15px;background:#fffbe9}
+#admAmount{width:120px;padding:8px;border:2px solid #c9a23a;border-radius:8px;font-size:15px;background:#fffbe9}
+.adm-stat{font-size:14px}
 #imgPanel{position:fixed;inset:0;background:rgba(30,20,0,.55);display:none;z-index:50;align-items:center;justify-content:center}
 #imgPanel .panel{background:#fffbe9;border:3px solid #8a6a1f;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow:auto;padding:18px}
 #imgPanel h3{color:#7a5a10;margin-bottom:10px}
@@ -232,6 +238,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         <button data-t="daily" onclick="showTab('daily')">🎁 Дневной приз</button>
         <button data-t="ice" onclick="showTab('ice')">❄️ Новый год</button>
         <button data-t="nft" onclick="showTab('nft')">🖼️ NFT</button>
+        <button data-t="admin" onclick="showTab('admin')" id="btnAdmin" style="display:none">🛠 Админ</button>
       </nav>
 
       <section class="tab act" id="tab-wheel">
@@ -341,6 +348,23 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
           <div class="ad-s">Отправь ссылку другу — ты получишь NFT сразу за отправку. Друг получит её после регистрации. Редкая, 1488 в-баксов!</div>
           <button class="btn ad-btn" onclick="inviteFriend()">📩 Пригласить</button>
           <div class="ad-link" onclick="copyLink()" title="Нажми, чтобы скопировать ссылку" id="adLink"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-admin">
+        <h2>🛠 Админ-панель</h2>
+        <div class="lvlinfo adm-stat">Ты вошёл как администратор. Выбери игрока и управляй им.</div>
+        <div class="adm-row" style="margin-top:0">
+          <select id="admPlayer" onchange="renderAdmInfo()"></select>
+          <button class="btn small" onclick="refreshAdmPlayers()">Обновить список</button>
+        </div>
+        <div id="admInfo" class="lvlinfo adm-stat" style="margin-top:14px;font-size:14px"></div>
+        <div class="adm-row">
+          <input id="admAmount" type="number" value="1000">
+          <button class="btn small" onclick="admAddBal()">💰 Начислить в-баксы</button>
+          <button class="btn small" onclick="admSetBal()">🎯 Установить баланс</button>
+          <button class="btn small" onclick="admAddXp(100)">⭐ +100 XP</button>
+          <button class="btn small" onclick="admGiveNft()">🖼️ Выдать NFT V-Bucks</button>
         </div>
       </section>
     </div>
@@ -493,6 +517,31 @@ function awardInviter(){
   else{toast('🔗 Ссылка отправлена! NFT у тебя уже есть.');}
 }
 
+/* ============ АДМИН ============ */
+var ADMIN_NICKS=['bus_buser'];
+function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
+function showAdminBtn(){var ab=document.getElementById('btnAdmin');if(ab)ab.style.display=isAdmin()?'':'none';}
+function refreshAdmPlayers(){
+  var sel=document.getElementById('admPlayer');if(!sel)return;
+  var u=getUsers(),h='';
+  Object.keys(u).forEach(function(n){h+='<option'+(n===cur?' selected':'')+'>'+n+'</option>';});
+  sel.innerHTML=h||'<option>— нет игроков —</option>';
+  renderAdmInfo();
+}
+function admTarget(){var sel=document.getElementById('admPlayer');return sel?sel.value:null;}
+function renderAdmInfo(){
+  var el=document.getElementById('admInfo');if(!el)return;
+  var t=admTarget(),u=getUsers();
+  if(!t||!u[t]){el.textContent='Игрок не выбран.';return;}
+  var m=u[t];
+  var nft=(m.nfts&&m.nfts['nft_vbucks']>0)?'есть ✓':'нет';
+  el.innerHTML='<b>'+t+'</b>: 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' ('+fmt(m.xp||0)+' XP) · 🎁 сундуков: '+fmt(m.opened||0)+' · 🖼️ NFT: '+nft+' · ⏱️ на сайте: '+fmtTime(m.playSec||0);
+}
+function admAddBal(){var t=admTarget(),u=getUsers();if(!t||!u[t])return;var n=parseInt(document.getElementById('admAmount').value)||0;u[t].bal=(u[t].bal||0)+n;saveUsers(u);buySnd();toast('💰 '+t+': начислено '+fmt(n)+' в-баксов');renderAdmInfo();renderAll();}
+function admSetBal(){var t=admTarget(),u=getUsers();if(!t||!u[t])return;var n=parseInt(document.getElementById('admAmount').value)||0;u[t].bal=n;saveUsers(u);coinSnd();toast('🎯 '+t+': баланс установлен на '+fmt(n));renderAdmInfo();renderAll();}
+function admAddXp(n){var t=admTarget(),u=getUsers();if(!t||!u[t])return;u[t].xp=(u[t].xp||0)+n;saveUsers(u);lvlUpSnd();toast('⭐ '+t+': +'+n+' XP');renderAdmInfo();renderAll();}
+function admGiveNft(){var t=admTarget(),u=getUsers();if(!t||!u[t])return;var m=u[t];m.nfts=m.nfts||{};if((m.nfts['nft_vbucks']||0)>0){toast(t+' уже имеет эту NFT.');return;}m.nfts['nft_vbucks']=1;saveUsers(u);fanfare();toast('🖼️ NFT V-Bucks выдана: '+t);renderAdmInfo();renderAll();}
+
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
 
@@ -564,6 +613,7 @@ function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);}
 /* --- вкладки с блокировкой по уровню --- */
 function showTab(t){
   var m=me();
+  if(t==='admin'&&!isAdmin())return;
   if(m&&LVL_REQ[t]){
     var req=LVL_REQ[t], lvl=levelFor(m.xp||0);
     if(lvl<req){
@@ -577,6 +627,7 @@ function showTab(t){
   var ss=document.querySelectorAll('section.tab');for(var j=0;j<ss.length;j++)ss[j].className='tab'+(ss[j].id==='tab-'+t?' act':'');
   if(t==='daily'&&cur)renderDaily();
   if(t==='nft'&&cur)renderNft();
+  if(t==='admin'&&cur)refreshAdmPlayers();
 }
 function updateTabLocks(){
   var m=me();if(!m)return;
@@ -818,9 +869,7 @@ function showNftGet(name){
   if(url){img.src=url;img.style.display='block';em.style.display='none';}
   else{img.style.display='none';em.style.display='block';}
   document.getElementById('nftGetTxt').textContent='🎉 Ты получил '+name+'!';
-  /* перезапуск анимации падения */
   var nc=o.querySelector('.nc');nc.style.animation='none';void nc.offsetWidth;nc.style.animation='';
-  /* искры */
   var sparks=['✨','⭐','💫','🌟','✨','💫'];
   for(var i=0;i<16;i++){
     var s=document.createElement('span');
@@ -1016,7 +1065,7 @@ function buyAuto(){
 }
 function buySafe(){
   var m=me();if(!m)return;
-  if(m.own&&m.own.safe){toast('Сейф уже куплена!');return;}
+  if(m.own&&m.own.safe){toast('Сейф уже куплен!');return;}
   if(m.bal<SAFE_PRICE){toast('Не хватает в-баксов! Нужно '+fmt(SAFE_PRICE)+'.');sadTune();return;}
   m.bal-=SAFE_PRICE;m.own=m.own||{};m.own.safe=true;m.safe=m.safe||{};saveMe(m);
   buySnd();toast('🔐 Сейф куплен! Теперь можно класть предметы из инвентаря.');
@@ -1063,7 +1112,7 @@ function fromSafe(id){
 
 /* --- inventory & balance --- */
 function renderAll(){
-  [renderBal,renderCnt,renderLvl,renderRank,renderInv,buildRewards,renderShop,renderNft].forEach(function(f){
+  [renderBal,renderCnt,renderLvl,renderRank,renderInv,buildRewards,renderShop,renderNft,showAdminBtn].forEach(function(f){
     try{f();}catch(e){}
   });
 }
@@ -1196,4 +1245,5 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
+
 
