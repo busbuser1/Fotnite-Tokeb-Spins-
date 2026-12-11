@@ -59,7 +59,6 @@
     width: 100%; height: 100%; border-radius: 50%; border: 6px solid #343b66;
     transition: transform 4.2s cubic-bezier(0.15, 0.9, 0.25, 1);
     box-shadow: 0 0 30px rgba(124, 92, 255, .35);
-    will-change: transform;
   }
   .pointer {
     position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
@@ -443,27 +442,23 @@ function createWheel({ canvasId, btnId, infoId, prizes, cost, isFreeSpinEligible
   const sector = Math.PI * 2 / prizes.length;
   let rotation = 0, spinning = false;
 
-  /* Рисунок статичный: крутится сам элемент через CSS-трансформацию,
-     поэтому вращение плавное и указатель точно попадает на приз */
   function draw() {
     ctx.clearRect(0, 0, 600, 600);
+    ctx.save(); ctx.translate(C, C); ctx.rotate(rotation);
     prizes.forEach((p, i) => {
       const start = i * sector - Math.PI / 2 - sector / 2;
-      ctx.beginPath(); ctx.moveTo(C, C);
-      ctx.arc(C, C, R - 8, start, start + sector); ctx.closePath();
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.arc(0, 0, R - 8, start, start + sector); ctx.closePath();
       ctx.fillStyle = COLORS[RANK[p.rarity]] || "#3a4166";
       ctx.fill();
       ctx.strokeStyle = "#10131f"; ctx.lineWidth = 3; ctx.stroke();
-      ctx.save(); ctx.translate(C, C); ctx.rotate(start + sector / 2);
+      ctx.save(); ctx.rotate(start + sector / 2);
       ctx.textAlign = "right"; ctx.fillStyle = "#fff";
       ctx.font = "bold 34px Segoe UI"; ctx.fillText(p.emoji, R - 55, -6);
       ctx.font = "bold 24px Segoe UI"; ctx.fillText(p.name, R - 30, 26);
       ctx.restore();
     });
-    /* Центральная втулка */
-    ctx.beginPath(); ctx.arc(C, C, 34, 0, Math.PI * 2);
-    ctx.fillStyle = "#343b66"; ctx.fill();
-    ctx.strokeStyle = "#10131f"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.restore();
   }
   draw();
 
@@ -491,14 +486,13 @@ function createWheel({ canvasId, btnId, infoId, prizes, cost, isFreeSpinEligible
     spinning = true;
     $(btnId).disabled = true;
     updateHUD();
-    $(infoId).textContent = "Крутим...";
 
     const idx = pickIdx();
-    /* Цель: остановиться ровно на секторе idx. Центр сектора idx лежит
-       под указателем, когда rotation ≡ −idx·sector (mod 2π).
-       Докручиваем минимум 6 полных оборотов плюс остаток до цели. */
-    const need = (((-idx * sector - rotation) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    rotation += Math.PI * 2 * 6 + need;
+    /* Всегда крутим минимум 6 оборотов вперёд и точно останавливаемся на секторе idx */
+    const delta = Math.PI * 2 * 6
+      + ((-idx * sector - (rotation % (Math.PI * 2))) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    rotation += delta;
+    draw();
     canvas.style.transform = `rotate(${rotation}rad)`;
 
     setTimeout(() => {
@@ -515,6 +509,7 @@ function createWheel({ canvasId, btnId, infoId, prizes, cost, isFreeSpinEligible
       if (rare) confettiBurst(p.rarity === "с" ? 80 : 40);
       $(infoId).textContent = `${p.emoji} ${p.name} — уже в инвентаре`;
       spinning = false;
+      updateHUD();
       $(btnId).disabled = false;
     }, 4300);
   });
@@ -743,5 +738,7 @@ renderUpgradeForm();
 renderAdvent();
 </script>
 </body>
+</html>
+
 </html>
 
