@@ -196,7 +196,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 
       <section class="tab act" id="tab-wheel">
         <h2>Открой сундук и крути колесо!</h2>
-        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Прокачивай уровень, чтобы открыть новые вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз.</div>
+        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз.</div>
         <div class="chest-wrap">
           <div class="chest-box" id="chestBox">
             <span class="chest-emoji" id="chestEmoji">🎁</span>
@@ -343,28 +343,15 @@ var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50;
 var FEED_IDS=['battle_pass','glider_trevis','anril','token'];
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 
-/* ================= УРОВНИ =================
-   1 открытый сундук = 10 XP. Пороги вкладок — ниже, можно менять. */
+/* ============ УРОВНИ ============
+   1 открытый сундук = 10 XP. Вкладки открываются по уровням. */
 var LVL_REQ={inv:3,rew:3,shop:5,ice:10,daily:50};
 var TAB_NAMES={inv:'Инвентарь',rew:'Награды',shop:'Магазин',daily:'Дневной приз',ice:'Новый год'};
 var XP_PER_CHEST=10;
+var MILESTONES=[{l:3,x:200,t:'Инвентарь и Награды'},{l:5,x:500,t:'Магазин'},{l:10,x:1100,t:'События'},{l:50,x:5000,t:'Дневной приз'}];
+function levelFor(xp){var l=0;if(xp>=200)l=3;if(xp>=500)l=5;if(xp>=1100)l=10;if(xp>=5000)l=50;return l;}
 
-function levelFor(xp){
-  if(xp<200)return Math.floor(xp/(200/3));
-  if(xp<500)return 3+Math.floor((xp-200)/150);
-  if(xp<1100)return 5+Math.floor((xp-500)/120);
-  if(xp<5000)return 10+Math.min(39,Math.floor((xp-1100)/97.5));
-  return 50;
-}
-function nextLevelXp(xp){
-  if(xp<200)return 200;
-  if(xp<500)return 500;
-  if(xp<1100)return 1100;
-  if(xp<5000)return Math.min(5000,1100+(Math.floor((xp-1100)/97.5)+1)*97.5);
-  return null;
-}
-
-/* ================= FIREBASE (лента активностей) ================= */
+/* ============ FIREBASE (лента активностей) ============ */
 var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
 var fbDB=null;
 try{
@@ -384,9 +371,14 @@ function tryLoad(list){return new Promise(function(res){var i=0;(function next()
 function preload(){
   var jobs=[];
   ITEMS.forEach(function(it){jobs.push(tryLoad(pathsOf(it.imgs[0]).concat.apply(pathsOf(it.imgs[0]),it.imgs.slice(1).map(pathsOf))).then(function(u){resolved[it.id]=u;}));});
-  EXTRA.forEach(function(x){jobs.push(tryLoad(x.names.reduce(function(a,n){return a.concat(pathsOf(n));},[])).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;applyChestImgs();applyAirdropImg();}));});
-  Promise.all(jobs).then(function(){applyChestImgs();applyAirdropImg();built=true;enableBtns();renderAll();});
-  setTimeout(function(){if(!built){built=true;enableBtns();}},6000);
+  EXTRA.forEach(function(x){jobs.push(tryLoad(x.names.reduce(function(a,n){return a.concat(pathsOf(n));},[])).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}}));});
+  Promise.all(jobs).then(function(){
+    try{applyChestImgs();}catch(e){}
+    try{applyAirdropImg();}catch(e){}
+    built=true;
+    try{enableBtns();}catch(e){}
+    try{renderAll();}catch(e){}
+  });
 }
 function applyChestImgs(){
   if(resolved['chest']){var ci=document.getElementById('chestImg');ci.src=resolved['chest'];ci.style.display='block';document.getElementById('chestEmoji').style.display='none';}
@@ -403,7 +395,7 @@ function fmt(n){return n.toLocaleString('ru-RU');}
 
 /* --- storage & auth --- */
 function getUsers(){try{return JSON.parse(localStorage.getItem('fts_users')||'{}');}catch(e){return{};}}
-function saveUsers(u){localStorage.setItem('fts_users',JSON.stringify(u));}
+function saveUsers(u){try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}}
 var authModeCur='login';
 function authMode(m){authModeCur=m;document.getElementById('atLogin').className=m==='login'?'act':'';document.getElementById('atReg').className=m==='reg'?'act':'';document.getElementById('aPass2').style.display=m==='reg'?'block':'none';document.getElementById('aGo').textContent=m==='reg'?'Зарегистрироваться':'Войти';document.getElementById('aErr').textContent='';}
 document.getElementById('aGo').onclick=function(){
@@ -427,13 +419,12 @@ function me(){var u=getUsers();return u[cur];}
 function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);}
 
 /* --- tabs с блокировкой по уровню --- */
-function myLvl(){var m=me();return m?levelFor(m.xp||0):0;}
 function showTab(t){
   var m=me();
   if(m&&LVL_REQ[t]){
     var req=LVL_REQ[t], lvl=levelFor(m.xp||0);
     if(lvl<req){
-      toast('🔒 «'+TAB_NAMES[t]+'» откроется на уровне '+req+'. У тебя уровень '+lvl+' · '+fmt(m.xp||0)+' XP. Открывай сундуки: 1 сундук = 10 XP!');
+      toast('🔒 «'+TAB_NAMES[t]+'» откроется на уровне '+req+'. Открывай сундуки: 1 сундук = 10 XP!');
       sadTune();
       return;
     }
@@ -471,20 +462,20 @@ function addXp(n){
 }
 function renderLvl(){
   var m=me();if(!m)return;
-  var lvl=levelFor(m.xp||0), nx=nextLevelXp(m.xp||0);
+  var xp=m.xp||0;
+  var lvl=levelFor(xp);
   document.getElementById('lvlVal').textContent=lvl;
-  var pct=0;
-  if(lvl>=50)pct=100;
-  else{
-    var lo=0,hi=200;
-    if(m.xp<200){lo=0;hi=200;}
-    else if(m.xp<500){lo=200;hi=500;}
-    else if(m.xp<1100){lo=500;hi=1100;}
-    else{lo=1100;hi=5000;}
-    pct=Math.min(100,Math.max(0,(m.xp-lo)/(hi-lo)*100));
+  var nx=null, ni=-1;
+  for(var i=0;i<MILESTONES.length;i++){if(xp<MILESTONES[i].x){nx=MILESTONES[i];ni=i;break;}}
+  if(!nx){
+    document.getElementById('lvlFill').style.width='100%';
+    document.getElementById('lvlXt').textContent='XP: '+fmt(xp)+' · максимум!';
+  }else{
+    var lo=ni>0?MILESTONES[ni-1].x:0;
+    var pct=Math.min(100,Math.max(0,(xp-lo)/(nx.x-lo)*100));
+    document.getElementById('lvlFill').style.width=pct+'%';
+    document.getElementById('lvlXt').textContent='XP: '+fmt(xp)+' · до ур. '+nx.l+': '+fmt(nx.x-xp)+' ('+nx.t+')';
   }
-  document.getElementById('lvlFill').style.width=pct+'%';
-  document.getElementById('lvlXt').textContent=nx===null?('XP: '+fmt(m.xp)+' · максимум!'):('XP: '+fmt(m.xp)+' · до ур. '+(lvl+1)+': '+fmt(Math.max(0,Math.ceil(nx-(m.xp||0)))));
   updateTabLocks();
 }
 
@@ -618,24 +609,26 @@ setInterval(function(){
 
 /* --- feed: лента активностей --- */
 function getFeed(){try{return JSON.parse(localStorage.getItem('fts_feed')||'[]');}catch(e){return[];}}
-function saveFeed(f){localStorage.setItem('fts_feed',JSON.stringify(f));}
+function saveFeed(f){try{localStorage.setItem('fts_feed',JSON.stringify(f));}catch(e){}}
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
 function pushFeed(it){
   var entry={n:it.name,r:it.r,v:it.v,u:cur,t:new Date().toLocaleTimeString('ru-RU')};
-  if(fbDB){fbDB.ref('feed').push(entry);return;}
+  if(fbDB){try{fbDB.ref('feed').push(entry);}catch(e){}return;}
   var f=getFeed();f.unshift(entry);if(f.length>30)f=f.slice(0,30);saveFeed(f);renderFeedList(f);
 }
 function initFeed(){
   var badge=document.getElementById('feedMode');
   if(fbDB){
     badge.textContent='· онлайн';
-    fbDB.ref('feed').limitToLast(30).on('value',function(s){
-      var arr=[];s.forEach(function(ch){arr.unshift(ch.val());});
-      renderFeedList(arr);
-    });
+    try{
+      fbDB.ref('feed').limitToLast(30).on('value',function(s){
+        var arr=[];s.forEach(function(ch){arr.unshift(ch.val());});
+        try{renderFeedList(arr);}catch(e){}
+      });
+    }catch(e){badge.textContent='· локально';renderFeedList(getFeed());}
   }else{
     badge.textContent='· локально';
-    renderFeedList(getFeed());
+    try{renderFeedList(getFeed());}catch(e){}
   }
 }
 function renderFeedList(f){
@@ -643,7 +636,10 @@ function renderFeedList(f){
   if(!f||!f.length){el.innerHTML='<div class="feed-empty">Пока никто не выбил редкий предмет. Крути колесо!</div>';return;}
   var h='';
   f.forEach(function(x){
-    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+RAR[x.r].c+'">'+RAR[x.r].n+'</span> '+vbIcon()+' '+fmt(x.v)+'</div><div class="fu">👤 '+x.u+' · '+x.t+'</div></div>';
+    if(!x||!x.n)return;
+    var rc=(x.r&&RAR[x.r])?RAR[x.r].c:'#8a8a8a';
+    var rn=(x.r&&RAR[x.r])?RAR[x.r].n:'—';
+    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">👤 '+(x.u||'?')+' · '+(x.t||'')+'</div></div>';
   });
   el.innerHTML=h;
 }
@@ -654,7 +650,7 @@ function buildStrip(el){el.innerHTML='';for(var b=0;b<12;b++){for(var j=0;j<ITEM
 function centerOf(idx,vw){return (vw/2)-(idx*STEP+STEP/2);}
 function pickWeighted(){var tot=0;ITEMS.forEach(function(i){tot+=i.w;});var r=Math.random()*tot,a=0;for(var i=0;i<ITEMS.length;i++){a+=ITEMS[i].w;if(r<=a)return i;}return ITEMS.length-1;}
 function spin(kind){
-  if(spinning[kind]||!built||!cur)return;
+  if(spinning[kind]||!cur)return;
   spinning[kind]=true;
   document.getElementById('openBtn').disabled=true;document.getElementById('iceBtn').disabled=true;
   clickSnd();
@@ -682,7 +678,7 @@ function spin(kind){
       spinning[kind]=false;
       if(kind==='gold')closeChest();
       enableBtns();
-      givePrize(it,kind==='ice');
+      try{givePrize(it,kind==='ice');}catch(e){}
       var ac=document.getElementById('autoChk');
       if(kind==='gold'&&ac&&ac.checked){setTimeout(function(){spin('gold');},450);}
     },700);
@@ -716,7 +712,7 @@ function closeChest(){
 }
 function openChest(){spin('gold');}
 function givePrize(it,ice){
-  var m=me();
+  var m=me();if(!m)return;
   m.opened=(m.opened||0)+1;
   if(it.v>0){
     m.inv[it.id]=(m.inv[it.id]||0)+1;
@@ -737,7 +733,7 @@ function jackpot(){var j=document.getElementById('jack');j.style.display='flex';
 
 /* --- shop --- */
 function buyAuto(){
-  var m=me();
+  var m=me();if(!m)return;
   if(m.own&&m.own.autopin){toast('Автопрокрутка уже куплена!');return;}
   if(m.bal<AUTO_PRICE){toast('Не хватает в-баксов! Нужно '+fmt(AUTO_PRICE)+'.');sadTune();return;}
   m.bal-=AUTO_PRICE;m.own=m.own||{};m.own.autopin=true;saveMe(m);
@@ -746,7 +742,7 @@ function buyAuto(){
   renderAll();
 }
 function buySafe(){
-  var m=me();
+  var m=me();if(!m)return;
   if(m.own&&m.own.safe){toast('Сейф уже куплен!');return;}
   if(m.bal<SAFE_PRICE){toast('Не хватает в-баксов! Нужно '+fmt(SAFE_PRICE)+'.');sadTune();return;}
   m.bal-=SAFE_PRICE;m.own=m.own||{};m.own.safe=true;m.safe=m.safe||{};saveMe(m);
@@ -787,13 +783,17 @@ function toSafe(id){
   saveMe(m);buySnd();toast('📦 Предмет убран в сейф.');renderAll();
 }
 function fromSafe(id){
-  var m=me();if(!m.safe[id]||m.safe[id]<1)return;
+  var m=me();if(!m.safe||!m.safe[id]||m.safe[id]<1)return;
   m.safe[id]--;if(m.safe[id]<=0)delete m.safe[id];
   m.inv[id]=(m.inv[id]||0)+1;saveMe(m);coinSnd();toast('Предмет забран из сейфа.');renderAll();
 }
 
 /* --- inventory & balance --- */
-function renderAll(){renderBal();renderCnt();renderLvl();renderInv();buildRewards();renderShop();}
+function renderAll(){
+  [renderBal,renderCnt,renderLvl,renderInv,buildRewards,renderShop].forEach(function(f){
+    try{f();}catch(e){}
+  });
+}
 function renderBal(){var m=me();document.getElementById('balVal').textContent=fmt(m?m.bal:0);document.getElementById('balIc').innerHTML=vbIcon();}
 function renderCnt(){
   var v=me()?(me().opened||0):0;
@@ -805,7 +805,7 @@ function renderInv(){
   var m=me(),el=document.getElementById('invList');
   if(!m)return;
   var ownSafe=!!(m.own&&m.own.safe);
-  var ids=Object.keys(m.inv).filter(function(k){return m.inv[k]>0;});
+  var ids=Object.keys(m.inv||{}).filter(function(k){return m.inv[k]>0;});
   if(!ids.length){el.innerHTML='<div class="empty-note">Пока пусто! Открой сундук на вкладке «Рулетка🛞».</div>';}
   else{
     var h='';
@@ -887,24 +887,27 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 
 /* --- init --- */
 (function(){
-  var nick=localStorage.getItem('fts_cur');
-  var u=getUsers();
-  if(nick&&u[nick]){enter(nick);}else{document.getElementById('auth').style.display='block';}
+  try{
+    var nick=localStorage.getItem('fts_cur');
+    var u=getUsers();
+    if(nick&&u[nick]){enter(nick);}else{document.getElementById('auth').style.display='block';}
+  }catch(e){document.getElementById('auth').style.display='block';}
   buildStrip(document.getElementById('stripGold'));
   buildStrip(document.getElementById('stripIce'));
   buildRewards();
   initFeed();
   snow();
   preload();
+  built=true;
+  try{enableBtns();}catch(e){}
   var centerHack=setInterval(function(){
-    if(!built){return;}
-    clearInterval(centerHack);
     ['stripGold','stripIce'].forEach(function(id){
       var el=document.getElementById(id),vw=el.parentNode.offsetWidth;
-      el.style.transform='translateX('+centerOf(5*ITEMS.length,vw)+'px)';
+      if(vw>0)el.style.transform='translateX('+centerOf(5*ITEMS.length,vw)+'px)';
     });
   },300);
 })();
 </script>
 </body>
 </html>
+
