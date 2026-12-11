@@ -183,6 +183,24 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 .adm-on{color:#1b7a1b;font-weight:bold}
 .adm-off{color:#8a8a8a;font-weight:bold}
 .adm-err{color:#b00020;font-weight:bold}
+/* Биржа */
+.bex-btns{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.bex-btns .btn.act{background:linear-gradient(180deg,#8fd6ff,#2b6ea8);color:#fff;border-color:#1a5f96}
+#tab-bex .bex-part{display:none}
+#tab-bex .bex-part.act{display:block}
+.bex-side{background:#fffbe9;border:2px solid #d9b95c;border-radius:12px;padding:14px;margin-bottom:14px}
+.bex-side .side-t{font-weight:bold;color:#5a4208;margin-bottom:8px;font-size:15px}
+.bex-side select,.bex-side input[type=number]{padding:8px;border:2px solid #c9a23a;border-radius:8px;font-size:14px;background:#fffbe9;margin-right:8px;margin-top:6px}
+.bex-flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.bex-arrow{font-size:24px;font-weight:bold;color:#7a5a10}
+.bex-card{background:#fffbe9;border:2px solid #d9b95c;border-radius:12px;padding:14px;margin-bottom:12px}
+.bex-card .bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bex-card .bh .au{font-weight:bold;color:#5a4208}
+.bex-card .bh .bt{font-size:12px;color:#8a6a1f}
+.bex-card .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff6d8;border:2px dashed #d9b95c;border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.bex-card .row .lbl{font-weight:bold;color:#7a5a10;min-width:74px}
+.bex-card .actrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.bex-note{font-size:12px;color:#8a6a1f}
 #imgPanel{position:fixed;inset:0;background:rgba(30,20,0,.55);display:none;z-index:50;align-items:center;justify-content:center}
 #imgPanel .panel{background:#fffbe9;border:3px solid #8a6a1f;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow:auto;padding:18px}
 #imgPanel h3{color:#7a5a10;margin-bottom:10px}
@@ -240,6 +258,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         <button data-t="inv" onclick="showTab('inv')">Инвентарь</button>
         <button data-t="rew" onclick="showTab('rew')">Награды</button>
         <button data-t="shop" onclick="showTab('shop')">Магазин</button>
+        <button data-t="bex" onclick="showTab('bex')">📊 Биржа</button>
         <button data-t="daily" onclick="showTab('daily')">🎁 Дневной приз</button>
         <button data-t="ice" onclick="showTab('ice')">❄️ Новый год</button>
         <button data-t="nft" onclick="showTab('nft')">🖼️ NFT</button>
@@ -248,7 +267,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 
       <section class="tab act" id="tab-wheel">
         <h2>Открой сундук и крути колесо!</h2>
-        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз. За сундуки ты также получаешь 🏅 звания — их видно всем в ленте активностей!</div>
+        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз. За сундуки ты также получаешь 🏅 звания — их видно всем в ленте активностей!</div>
         <div class="chest-wrap">
           <div class="chest-box" id="chestBox">
             <span class="chest-emoji" id="chestEmoji">🎁</span>
@@ -304,6 +323,47 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
           <h3 style="color:#7a5a10;margin-bottom:10px">🔐 Твой сейф</h3>
           <div class="safe-cap"><div class="fill" id="safeFill" style="width:0%"></div><div class="txt" id="safeTxt">0 / 50</div></div>
           <div id="safeList"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-bex">
+        <h2>📊 Биржа обменов</h2>
+        <div class="bex-btns">
+          <button class="btn act" id="bexBtnCreate" onclick="bexShow('create')">📝 Создать обмен</button>
+          <button class="btn" id="bexBtnList" onclick="bexShow('list')">🤝 Обмены</button>
+        </div>
+
+        <div class="bex-part" id="bex-create">
+          <div class="lvlinfo">Собери обмен: <b>[Предмет / NFT / в-баксы] на [Предмет / NFT / в-баксы]</b>. Другой игрок увидит его во вкладке «Обмены» и, если согласится, нажмёт «Готов» — обмен произойдёт сразу.</div>
+          <div class="bex-side">
+            <div class="side-t">🎁 Ты отдаёшь:</div>
+            <select id="bexGiveType" onchange="bexTypeChange('Give')">
+              <option value="item">Предмет</option>
+              <option value="vb">В-баксы</option>
+              <option value="nft">NFT</option>
+            </select>
+            <select id="bexGiveItem"></select>
+            <input id="bexGiveAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
+            <div class="bex-note" id="bexGiveNftNote" style="display:none;margin-top:6px">🖼️ NFT V-Bucks — обменяешь свою NFT, если она есть в коллекции.</div>
+          </div>
+          <div class="bex-flow"><span class="bex-arrow">⇄</span><span class="bex-note">обмен</span><span class="bex-arrow">⇄</span></div>
+          <div class="bex-side">
+            <div class="side-t">💎 Ты получаешь:</div>
+            <select id="bexGetType" onchange="bexTypeChange('Get')">
+              <option value="item">Предмет</option>
+              <option value="vb">В-баксы</option>
+              <option value="nft">NFT</option>
+            </select>
+            <select id="bexGetItem"></select>
+            <input id="bexGetAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
+            <div class="bex-note" id="bexGetNftNote" style="display:none;margin-top:6px">🖼️ NFT V-Bucks — получишь NFT другого игрока.</div>
+          </div>
+          <button class="btn" onclick="bexCreate()">📊 Создать обмен</button>
+        </div>
+
+        <div class="bex-part" id="bex-list">
+          <div class="lvlinfo">Все обмены игроков. Нашёл подходящий — жми <b>«Готов»</b>: у тебя заберут то, что просит автор, а тебе отдадут его предложение.</div>
+          <div id="bexListWrap"><div class="empty-note">Загрузка…</div></div>
         </div>
       </section>
 
@@ -366,7 +426,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         <div class="cmd-hint">
           <b>Команды:</b><br>
           <code>/выдать 1000 в-баксов Ник</code> — начислить в-баксы<br>
-          <code>/выдать Кирка Гольф Ник</code> — выдать предмет (пиши название целиком или начало)<br>
+          <code>/выдать Кирка Гольф Ник</code> — выдать предмет<br>
           <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
           <code>/выдать 100 XP Ник</code> — начислить опыт
         </div>
@@ -434,15 +494,15 @@ var NFTS=[
 ];
 var EXTRA=[{key:'chest',names:['chest','сундук','chest_closed']},{key:'chest_open',names:['chest_open','chest_opened','open_chest','сундук_открытый']},{key:'vbucks',names:['vbucks','вбакс','vbucks_icon']},{key:'airdrop',names:['airdrop','аирдроп','airdrop_img','aerdrop']}];
 var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','PNG.png','JPG.png','jfif','jfif.png','avif','bmp'];
-var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50;
+var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50, BEX_MAX_ACTIVE=5;
 var FEED_IDS=['battle_pass','glider_trevis','anril','token'];
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 
 /* ============ УРОВНИ ============ */
-var LVL_REQ={inv:3,rew:3,shop:5,ice:10,daily:50};
-var TAB_NAMES={inv:'Инвентарь',rew:'Награды',shop:'Магазин',daily:'Дневной приз',ice:'Новый год'};
+var LVL_REQ={inv:3,rew:3,shop:5,bex:5,ice:10,daily:50};
+var TAB_NAMES={inv:'Инвентарь',rew:'Награды',shop:'Магазин',bex:'Биржа',daily:'Дневной приз',ice:'Новый год'};
 var XP_PER_CHEST=10;
-var MILESTONES=[{l:3,x:200,t:'Инвентарь и Награды'},{l:5,x:500,t:'Магазин'},{l:10,x:1100,t:'События'},{l:50,x:5000,t:'Дневной приз'}];
+var MILESTONES=[{l:3,x:200,t:'Инвентарь и Награды'},{l:5,x:500,t:'Магазин и Биржа'},{l:10,x:1100,t:'События'},{l:50,x:5000,t:'Дневной приз'}];
 function levelFor(xp){var l=0;if(xp>=200)l=3;if(xp>=500)l=5;if(xp>=1100)l=10;if(xp>=5000)l=50;return l;}
 
 /* ============ ЗВАНИЯ ============ */
@@ -466,7 +526,7 @@ function rankFor(opened){
   return r.n;
 }
 
-/* ============ FIREBASE (лента, профили игроков, live-синхронизация) ============ */
+/* ============ FIREBASE (лента, профили, биржа, live-синхронизация) ============ */
 var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
 var fbDB=null;
 try{
@@ -476,10 +536,8 @@ try{
   }
 }catch(e){fbDB=null;}
 
-/* --- облачное хранилище профилей --- */
 var cloudPlayers={};
 function fbKey(n){return String(n).replace(/[.$#\[\]\/]/g,'_');}
-/* В облако пишем копию профиля БЕЗ пароля: пароль живёт только в браузере игрока */
 function cloudSave(nick,m){
   if(!fbDB)return;
   try{
@@ -499,8 +557,6 @@ function cloudWatchPlayers(){
   }catch(e){}
 }
 
-/* --- LIVE-синхронизация: игрок слушает СВОЙ профиль.
-     Если админ изменил его в облаке — изменения применяются сразу. --- */
 var ownWatched=null;
 function cloudWatchOwn(nick){
   if(!fbDB)return;
@@ -524,7 +580,6 @@ function profileSignature(o){
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
   if(!m)return;
-  /* Своё эхо пропускаем */
   if(profileSignature(c)===profileSignature(m))return;
   var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
   var applied=[];
@@ -540,7 +595,7 @@ function applyCloudProfile(nick,c){
     if(applied.indexOf('bal')>=0)txt.push('💰 баланс: '+fmt(m.bal));
     if(applied.indexOf('xp')>=0)txt.push('⭐ XP: '+fmt(m.xp));
     coinSnd();
-    toast('🔔 Админ обновил твой профиль: '+txt.join(' · '));
+    toast('🔔 Профиль обновлён: '+txt.join(' · '));
   }
   if(!m.nfts)m.nfts={};
   if(c.nfts&&c.nfts['nft_vbucks']>0&&!(m.nfts&&m.nfts['nft_vbucks']>0)){
@@ -553,7 +608,7 @@ var resolved={}, vbURL=null, nftGif={}, built=false, cur=null, spinning={gold:fa
 var STEP=118, spinDur=4200;
 var air={running:false, hp:AIR_MAX_HP, start:0, raf:null, done:false};
 
-/* ============ ПРИГЛАШЕНИЯ (реферальная ссылка) ============ */
+/* ============ ПРИГЛАШЕНИЯ ============ */
 var SITE_URL='https://busbuser1.github.io/Fotnite-Tokeb-Spins-/';
 function pendingRef(){
   try{
@@ -574,7 +629,6 @@ function clearRef(){try{localStorage.removeItem('fts_ref');}catch(e){}}
 function inviteURL(){
   return SITE_URL+(cur?'?ref='+encodeURIComponent(cur):'');
 }
-/* Выдача NFT: возвращает true, если NFT получена впервые */
 function grantNft(m,reason){
   m.nfts=m.nfts||{};
   if((m.nfts['nft_vbucks']||0)>0)return false;
@@ -584,7 +638,6 @@ function grantNft(m,reason){
   saveMe(m);
   return true;
 }
-/* Пригласивший получает NFT за отправку ссылки — один раз */
 function awardInviter(){
   var m=me();if(!m)return;
   if(m.inviteDone)return;
@@ -599,8 +652,6 @@ function awardInviter(){
 var ADMIN_NICKS=['bus_buser'];
 function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
 function showAdminBtn(){var ab=document.getElementById('btnAdmin');if(ab)ab.style.display=isAdmin()?'':'none';}
-
-/* Источник игроков: облачные профили, иначе локальные */
 function admPlayers(){
   if(fbDB&&Object.keys(cloudPlayers).length)return cloudPlayers;
   return getUsers();
@@ -609,7 +660,6 @@ function admGet(nick){
   if(fbDB&&cloudPlayers[fbKey(nick)])return cloudPlayers[fbKey(nick)];
   return getUsers()[nick]||null;
 }
-/* Изменение игрока: пишем в облако — браузер игрока подхватит сам */
 function admMutate(nick,fn){
   var src=null;
   if(fbDB&&cloudPlayers[fbKey(nick)])src=cloudPlayers[fbKey(nick)];
@@ -619,7 +669,6 @@ function admMutate(nick,fn){
   if(fbDB){
     try{delete m.pass;cloudSave(nick,m);}catch(e){}
   }
-  /* Если правим себя — применяем и локально сразу */
   if(nick===cur){
     var u=getUsers();
     if(u[nick]){
@@ -630,8 +679,6 @@ function admMutate(nick,fn){
   }
   return true;
 }
-
-/* Поиск ника: точное совпадение или однозначное начало */
 function normStr(s){return String(s||'').toLowerCase().replace(/ё/g,'е').trim();}
 function allNicknames(){
   var src=admPlayers(),names=[];
@@ -649,8 +696,6 @@ function resolveNick(str){
   if(part.length>1)return 'AMBIG:'+part.slice(0,3).join(', ');
   return null;
 }
-
-/* Поиск предмета: строка начинается с названия предмета */
 function resolveItem(rest){
   var q=normStr(rest);
   if(!q)return null;
@@ -660,7 +705,6 @@ function resolveItem(rest){
     if(nn&&q===nn)return{item:sorted[i],nick:''};
     if(nn&&q.indexOf(nn+' ')===0)return{item:sorted[i],nick:rest.slice(sorted[i].name.length).trim()};
   }
-  /* по id */
   for(var j=0;j<ITEMS.length;j++){
     if(normStr(ITEMS[j].id)===q)return{item:ITEMS[j],nick:''};
     var qid=normStr(ITEMS[j].id);
@@ -668,8 +712,6 @@ function resolveItem(rest){
   }
   return null;
 }
-
-/* Вывод результата в панели */
 function admStats(nick){
   var el=document.getElementById('admInfo');if(!el)return;
   if(!nick){el.textContent='';return;}
@@ -684,8 +726,6 @@ function admError(msg){
   sadTune();
   toast('❌ '+msg);
 }
-
-/* Главный обработчик команд */
 function admExec(){
   var inp=document.getElementById('admCmd');
   var line=(inp.value||'').trim();
@@ -693,7 +733,6 @@ function admExec(){
   inp.value='';
   inp.focus();
   if(!isAdmin()){admError('Только для админа.');return;}
-  /* допускаем /выдать, /Выдать, /ВЫДАТЬ */
   if(normStr(line).indexOf('/выдать')!==0){
     admError('Команда должна начинаться со слова «/выдать». Пример: /выдать 1000 в-баксов bus_buser');
     return;
@@ -704,8 +743,6 @@ function admExec(){
     return;
   }
   var m, nick, num;
-
-  /* NFT */
   m=rest.match(/^(?:NFT|nft)\s+(.+)$/i);
   if(m){
     nick=resolveNick(m[1]);
@@ -719,8 +756,6 @@ function admExec(){
     admStats(nick);
     return;
   }
-
-  /* в-баксы */
   m=rest.match(/^([\d\s.,]+?)\s*(?:в-баксов|вбаксов|вбакс|в-бакс)\s+(.+)$/i);
   if(m){
     num=parseInt(m[1].replace(/[\s.,]/g,''),10);
@@ -734,8 +769,6 @@ function admExec(){
     admStats(nick);
     return;
   }
-
-  /* XP */
   m=rest.match(/^([\d\s.,]+?)\s*(?:XP|xp|ХР|хр)\s+(.+)$/);
   if(m){
     num=parseInt(m[1].replace(/[\s.,]/g,''),10);
@@ -749,8 +782,6 @@ function admExec(){
     admStats(nick);
     return;
   }
-
-  /* предмет */
   var ir=resolveItem(rest);
   if(ir&&ir.item){
     if(!ir.nick){admError('Не указан игрок. Пример: /выдать '+ir.item.name+' bus_buser');return;}
@@ -764,8 +795,159 @@ function admExec(){
     admStats(nick);
     return;
   }
-
   admError('Не понял команду. Форматы: /выдать 1000 в-баксов Ник · /выдать NFT Ник · /выдать 100 XP Ник · /выдать Кирка Гольф Ник');
+}
+
+/* ============ БИРЖА ============ */
+/* curTrades: ключ -> {u, give, get, t, rk} */
+var curTrades={};
+function getBexLocal(){try{return JSON.parse(localStorage.getItem('fts_trades')||'{}');}catch(e){return{};}}
+function saveBexLocal(t){try{localStorage.setItem('fts_trades',JSON.stringify(t));}catch(e){}}
+function watchTrades(){
+  if(!fbDB){curTrades=getBexLocal();return;}
+  try{
+    fbDB.ref('trades').on('value',function(s){
+      curTrades=s.val()||{};
+      if(curTab==='bex')renderBex();
+    });
+  }catch(e){curTrades=getBexLocal();}
+}
+function bexShow(part){
+  document.getElementById('bexBtnCreate').className='btn'+(part==='create'?' act':'');
+  document.getElementById('bexBtnList').className='btn'+(part==='list'?' act':'');
+  document.getElementById('bex-create').className='bex-part'+(part==='create'?' act':'');
+  document.getElementById('bex-list').className='bex-part'+(part==='list'?' act':'');
+  if(part==='list')renderBex();
+}
+function fillItemSelect(id){
+  var sel=document.getElementById(id);if(!sel)return;
+  var h='<option value="">— выбери предмет —</option>';
+  ITEMS.forEach(function(it){if(it.id!=='empty')h+='<option value="'+it.id+'">'+it.e+' '+it.name+'</option>';});
+  sel.innerHTML=h;
+}
+function bexTypeChange(side){
+  var type=document.getElementById('bex'+side+'Type').value;
+  document.getElementById('bex'+side+'Item').style.display=type==='item'?'':'none';
+  document.getElementById('bex'+side+'Amt').style.display=type==='vb'?'':'none';
+  document.getElementById('bex'+side+'NftNote').style.display=type==='nft'?'block':'none';
+}
+function bexReadSide(side){
+  var type=document.getElementById('bex'+side+'Type').value;
+  if(type==='vb'){
+    var n=parseInt(document.getElementById('bex'+side+'Amt').value,10);
+    if(!n||n<=0){toast('Укажи сумму в-баксов для стороны «'+(side==='Give'?'отдаёшь':'получаешь')+'».');sadTune();return null;}
+    return{t:'vb',amt:n};
+  }
+  if(type==='nft')return{t:'nft'};
+  var id=document.getElementById('bex'+side+'Item').value;
+  if(!id){toast('Выбери предмет.');sadTune();return null;}
+  return{t:'item',id:id};
+}
+function giveDesc(g){
+  if(g.t==='vb')return vbIcon()+' <b>'+fmt(g.amt)+'</b> в-баксов';
+  if(g.t==='nft')return '🖼️ <b>NFT V-Bucks</b>';
+  var it=itemById(g.id);
+  return imgTag(it)+' <b>'+it.name+'</b>';
+}
+function hasAsset(p,g){
+  if(!p)return false;
+  if(g.t==='vb')return (p.bal||0)>=g.amt;
+  if(g.t==='nft')return (p.nfts&&p.nfts['nft_vbucks']>0);
+  return !!(p.inv&&p.inv[g.id]>0);
+}
+function takeAsset(p,g){
+  if(g.t==='vb')p.bal=(p.bal||0)-g.amt;
+  else if(g.t==='nft'){p.nfts=p.nfts||{};p.nfts['nft_vbucks']=0;}
+  else{p.inv=p.inv||{};p.inv[g.id]=(p.inv[g.id]||0)-1;if(p.inv[g.id]<=0)delete p.inv[g.id];}
+}
+function addAsset(p,g){
+  if(g.t==='vb')p.bal=(p.bal||0)+g.amt;
+  else if(g.t==='nft'){p.nfts=p.nfts||{};p.nfts['nft_vbucks']=(p.nfts['nft_vbucks']||0)+1;}
+  else{p.inv=p.inv||{};p.inv[g.id]=(p.inv[g.id]||0)+1;}
+}
+function bexActiveCount(nick){
+  var c=0;
+  Object.keys(curTrades).forEach(function(k){if(curTrades[k]&&curTrades[k].u===nick)c++;});
+  return c;
+}
+function bexCreate(){
+  var m=me();if(!m)return;
+  var give=bexReadSide('Give');if(!give)return;
+  var get=bexReadSide('Get');if(!get)return;
+  if(JSON.stringify(give)===JSON.stringify(get)){toast('Обмен «сам на себя» бессмысленен 🙂');sadTune();return;}
+  if(!hasAsset(m,give)){toast('У тебя нет того, что ты отдаёшь!');sadTune();return;}
+  if(bexActiveCount(cur)>=BEX_MAX_ACTIVE){toast('Максимум '+BEX_MAX_ACTIVE+' активных обменов. Отмени один.');sadTune();return;}
+  var tr={u:cur,give:give,get:get,t:new Date().toLocaleTimeString('ru-RU'),rk:rankFor(m.opened||0)};
+  if(fbDB){try{fbDB.ref('trades').push(tr);}catch(e){}}
+  else{
+    var id='t'+Date.now()+Math.floor(Math.random()*1000);
+    curTrades[id]=tr;saveBexLocal(curTrades);
+  }
+  buySnd();
+  toast('📊 Обмен создан! Смотри его во вкладке «Обмены».');
+  bexShow('list');
+  renderBex();
+}
+function bexRemove(key){
+  if(fbDB){try{fbDB.ref('trades/'+key).remove();}catch(e){}}
+  else{delete curTrades[key];saveBexLocal(curTrades);}
+}
+function bexCancel(key){
+  var tr=curTrades[key];if(!tr)return;
+  if(tr.u!==cur){toast('Это не твой обмен — отменить его нельзя.');sadTune();return;}
+  bexRemove(key);
+  sadTune();toast('Обмен отменён.');
+  renderBex();
+}
+function bexAccept(key){
+  var tr=curTrades[key];if(!tr)return;
+  var m=me();if(!m)return;
+  if(tr.u===cur){toast('Это твой обмен — сам на себя не обменяешься 🙂');sadTune();return;}
+  var author=admGet(tr.u);
+  if(!author){bexRemove(key);toast('Автор обмена уже не найден. Обмен удалён.');renderBex();return;}
+  if(!hasAsset(author,tr.give)){bexRemove(key);toast('У автора уже нет предложенного. Обмен удалён.');sadTune();renderBex();return;}
+  if(!hasAsset(m,tr.get)){toast('У тебя нет того, что просит автор!');sadTune();return;}
+  /* применяем обмен */
+  var am=JSON.parse(JSON.stringify(author));delete am.pass;
+  takeAsset(am,tr.give);addAsset(am,tr.get);
+  am.hist.unshift({n:'Биржа: обмен с '+cur,t:new Date().toLocaleTimeString('ru-RU')});
+  if(am.hist.length>12)am.hist.pop();
+  var mm=JSON.parse(JSON.stringify(m));
+  takeAsset(mm,tr.get);addAsset(mm,tr.give);
+  mm.hist.unshift({n:'Биржа: обмен с '+tr.u,t:new Date().toLocaleTimeString('ru-RU')});
+  if(mm.hist.length>12)mm.hist.pop();
+  if(fbDB){
+    cloudSave(tr.u,am);
+    cloudPlayers[fbKey(tr.u)]=am;
+    saveMe(mm);
+  }else{
+    var u=getUsers();u[tr.u]=am;saveUsers(u);
+    saveMe(mm);
+  }
+  bexRemove(key);
+  fanfare();
+  toast('🤝 Обмен совершён!');
+  renderAll();
+  renderBex();
+}
+function renderBex(){
+  var el=document.getElementById('bexListWrap');if(!el)return;
+  var keys=Object.keys(curTrades).filter(function(k){return curTrades[k]&&curTrades[k].u;});
+  if(!keys.length){el.innerHTML='<div class="empty-note">Пока нет активных обменов. Создай первый через кнопку «📝 Создать обмен»!</div>';return;}
+  var h='';
+  keys.forEach(function(k){
+    var tr=curTrades[k];
+    var own=tr.u===cur;
+    var canPay=hasAsset(me(),tr.get);
+    var btn=own
+      ?'<button class="btn small" onclick="bexCancel(\''+k+'\')">✖ Отменить</button>'
+      :(canPay?'<button class="btn small" onclick="bexAccept(\''+k+'\')">✅ Готов</button>':'<button class="btn small" disabled>✅ Готов</button><span class="bex-note">у тебя нет нужного</span>');
+    h+='<div class="bex-card"><div class="bh"><span class="au">👤 '+tr.u+'</span>'+(tr.rk?'<span class="rk" style="color:#7a5a10;font-weight:bold">['+tr.rk+']</span>':'')+'<span class="bt">'+(tr.t||'')+'</span></div>'+
+    '<div class="row"><span class="lbl">Отдаёт:</span><span>'+giveDesc(tr.give)+'</span></div>'+
+    '<div class="row"><span class="lbl">Хочет:</span><span>'+giveDesc(tr.get)+'</span></div>'+
+    '<div class="actrow">'+btn+'</div></div>';
+  });
+  el.innerHTML=h;
 }
 
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
@@ -862,6 +1044,7 @@ function showTab(t){
   var ss=document.querySelectorAll('section.tab');for(var j=0;j<ss.length;j++)ss[j].className='tab'+(ss[j].id==='tab-'+t?' act':'');
   if(t==='daily'&&cur)renderDaily();
   if(t==='nft'&&cur)renderNft();
+  if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');bexShow('list');}
   if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
 }
 function updateTabLocks(){
@@ -1069,7 +1252,7 @@ setInterval(function(){
   }
 },1000);
 
-/* --- NFT: вкладка, анимация получения, приглашение --- */
+/* --- NFT --- */
 function nftById(id){for(var i=0;i<NFTS.length;i++)if(NFTS[i].id===id)return NFTS[i];return null;}
 function renderNft(){
   var el=document.getElementById('nftCollection');if(!el)return;
@@ -1088,14 +1271,13 @@ function renderNft(){
     '<div class="prc">Ценность: '+vbIcon()+' '+fmt(n.v)+' в-баксов</div>'+
     '<div class="nosell">🔒 Продажа NFT пока недоступна</div>'+
     '<div class="own">✓ У тебя есть эта NFT × '+m.nfts[id]+'</div>'+
-    '<div class="nftds">Совсем скоро NFT можно будет продавать и обменивать — следи за новостями!</div>'+
+    '<div class="nftds">Обменять NFT можно на вкладке «📊 Биржа»!</div>'+
     '</div></div>';
   });
   el.innerHTML=h;
   var al=document.getElementById('adLink');
   if(al)al.textContent=inviteURL();
 }
-/* Анимация получения NFT */
 function showNftGet(name){
   var o=document.getElementById('nftGet');
   if(!o)return;
@@ -1157,7 +1339,7 @@ function fallbackCopy(txt){
   document.body.removeChild(ta);
 }
 
-/* --- feed: лента активностей --- */
+/* --- feed --- */
 function getFeed(){try{return JSON.parse(localStorage.getItem('fts_feed')||'[]');}catch(e){return[];}}
 function saveFeed(f){try{localStorage.setItem('fts_feed',JSON.stringify(f));}catch(e){}}
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
@@ -1466,6 +1648,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   buildRewards();
   initFeed();
   cloudWatchPlayers();
+  watchTrades();
   snow();
   preload();
   built=true;
