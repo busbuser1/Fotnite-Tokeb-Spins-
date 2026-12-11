@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fortnite Token Spins</title>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#f7e7b0 0%,#e9c25c 30%,#caa23a 70%,#8a6a1f 100%);min-height:100vh;color:#3a2a08}
@@ -21,10 +23,12 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 .main-wrap{display:flex;gap:14px;align-items:flex-start}
 .feed{width:260px;flex:none;background:rgba(255,250,230,.92);border:3px solid #8a6a1f;border-radius:14px;padding:12px;position:sticky;top:12px;max-height:82vh;overflow:auto}
 .feed h3{color:#7a5a10;font-size:16px;margin-bottom:10px}
-.feed-it{background:#fffbe9;border:2px solid #d9b95c;border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:12px}
+.feed-it{background:#fffbe9;border:2px solid #d9b95c;border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:12px;animation:feedin .4s}
+@keyframes feedin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .feed-it .fn{font-weight:bold;color:#5a4208}
 .feed-it .fv{color:#7a5a10;font-weight:bold;margin-top:2px}
 .feed-it .fu{color:#8a6a1f;margin-top:3px}
+.feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
 .feed-empty{font-size:12px;color:#8a6a1f;padding:8px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:8px}
 .maincol{flex:1;min-width:0}
 header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,250,230,.92);border:3px solid #8a6a1f;border-radius:14px;padding:10px 14px;margin-bottom:12px}
@@ -71,14 +75,14 @@ h2{color:#7a5a10;margin-bottom:12px}
 .card.r-secret{border-color:#b0265a;background:#ffeef5}
 .card.r-impossible{border-color:#ffd54a;background:linear-gradient(180deg,#fff8d8,#ffe98a)}
 .rtag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:bold;color:#fff}
-#iceTab{background:linear-gradient(180deg,#dff3ff,#a9d6f5);border-color:#2b6ea8}
-#iceTab h2,#iceTab .cval{color:#134a73}
-#iceTab .wheel-view{background:#eaf7ff;border-color:#2b6ea8}
-#iceTab .card{background:#eef8ff;border-color:#7db8dd}
-#iceTab .card.r-impossible{background:linear-gradient(180deg,#e8f7ff,#bfe4ff)}
-#iceTab .needle{border-top-color:#1a5f96}
-#iceTab .btn{background:linear-gradient(180deg,#bfe6ff,#5aa8dd);border-color:#2b6ea8;color:#0d3a5c}
-#iceTab .cnt{color:#134a73}
+#tab-ice{background:linear-gradient(180deg,#dff3ff,#a9d6f5);border-color:#2b6ea8}
+#tab-ice h2,#tab-ice .cval{color:#134a73}
+#tab-ice .wheel-view{background:#eaf7ff;border-color:#2b6ea8}
+#tab-ice .card{background:#eef8ff;border-color:#7db8dd}
+#tab-ice .card.r-impossible{background:linear-gradient(180deg,#e8f7ff,#bfe4ff)}
+#tab-ice .needle{border-top-color:#1a5f96}
+#tab-ice .btn{background:linear-gradient(180deg,#bfe6ff,#5aa8dd);border-color:#2b6ea8;color:#0d3a5c}
+#tab-ice .cnt{color:#134a73}
 .timer{background:#0d3a5c;color:#cfeaff;border-radius:10px;padding:10px 14px;font-weight:bold;font-size:15px;display:inline-block;margin-bottom:14px}
 .snow{position:absolute;top:-20px;color:#fff;font-size:16px;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 4px #9fd0ff}
 @keyframes fall{to{transform:translateY(460px) rotate(360deg)}}
@@ -143,8 +147,8 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
   <div class="main-wrap">
 
     <aside class="feed">
-      <h3>🔥 Активности</h3>
-      <div id="feedList"></div>
+      <h3>🔥 Активности <span id="feedMode" style="font-size:11px;color:#8a6a1f"></span></h3>
+      <div id="feedList"><div class="feed-empty">Загрузка…</div></div>
     </aside>
 
     <div class="maincol">
@@ -290,6 +294,17 @@ var EXTRA=[{key:'chest',names:['chest','сундук','chest_closed']},{key:'che
 var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','PNG.png','JPG.png','jfif','jfif.png','avif','bmp'];
 var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50;
 var FEED_IDS=['battle_pass','glider_trevis','anril','token'];
+
+/* ================= FIREBASE (лента активностей) ================= */
+var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
+var fbDB=null;
+try{
+  if(window.firebase){
+    firebase.initializeApp(FB_CFG);
+    fbDB=firebase.database();
+  }
+}catch(e){fbDB=null;}
+
 var resolved={}, vbURL=null, built=false, cur=null, spinning={gold:false,ice:false};
 var STEP=118, spinDur=4200;
 
@@ -344,22 +359,34 @@ function showTab(t){
   var ss=document.querySelectorAll('section.tab');for(var j=0;j<ss.length;j++)ss[j].className='tab'+(ss[j].id==='tab-'+t?' act':'');
 }
 
-/* --- feed (активности) --- */
+/* --- feed: лента активностей --- */
 function getFeed(){try{return JSON.parse(localStorage.getItem('fts_feed')||'[]');}catch(e){return[];}}
 function saveFeed(f){localStorage.setItem('fts_feed',JSON.stringify(f));}
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
 function pushFeed(it){
-  var f=getFeed();
-  f.unshift({n:it.name,r:it.r,v:it.v,u:cur,t:new Date().toLocaleTimeString('ru-RU')});
-  if(f.length>30)f=f.slice(0,30);
-  saveFeed(f);renderFeed();
+  var entry={n:it.name,r:it.r,v:it.v,u:cur,t:new Date().toLocaleTimeString('ru-RU')};
+  if(fbDB){fbDB.ref('feed').push(entry);return;}
+  var f=getFeed();f.unshift(entry);if(f.length>30)f=f.slice(0,30);saveFeed(f);renderFeedList(f);
 }
-function renderFeed(){
-  var f=getFeed(),el=document.getElementById('feedList');
-  if(!f.length){el.innerHTML='<div class="feed-empty">Пока никто не выбил редкий предмет. Крути колесо!</div>';return;}
+function initFeed(){
+  var badge=document.getElementById('feedMode');
+  if(fbDB){
+    badge.textContent='· онлайн';
+    fbDB.ref('feed').limitToLast(30).on('value',function(s){
+      var arr=[];s.forEach(function(ch){arr.unshift(ch.val());});
+      renderFeedList(arr);
+    });
+  }else{
+    badge.textContent='· локально';
+    renderFeedList(getFeed());
+  }
+}
+function renderFeedList(f){
+  var el=document.getElementById('feedList');
+  if(!f||!f.length){el.innerHTML='<div class="feed-empty">Пока никто не выбил редкий предмет. Крути колесо!</div>';return;}
   var h='';
   f.forEach(function(x){
-    h+='<div class="feed-it"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+RAR[x.r].c+'">'+RAR[x.r].n+'</span> '+vbIcon()+' '+fmt(x.v)+'</div><div class="fu">👤 '+x.u+' · '+x.t+'</div></div>';
+    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+RAR[x.r].c+'">'+RAR[x.r].n+'</span> '+vbIcon()+' '+fmt(x.v)+'</div><div class="fu">👤 '+x.u+' · '+x.t+'</div></div>';
   });
   el.innerHTML=h;
 }
@@ -509,7 +536,7 @@ function fromSafe(id){
 }
 
 /* --- inventory & balance --- */
-function renderAll(){renderBal();renderCnt();renderInv();buildRewards();renderShop();renderFeed();}
+function renderAll(){renderBal();renderCnt();renderInv();buildRewards();renderShop();}
 function renderBal(){var m=me();document.getElementById('balVal').textContent=fmt(m?m.bal:0);document.getElementById('balIc').innerHTML=vbIcon();}
 function renderCnt(){
   var v=me()?(me().opened||0):0;
@@ -607,7 +634,7 @@ function fanfare(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){beep(f
   buildStrip(document.getElementById('stripGold'));
   buildStrip(document.getElementById('stripIce'));
   buildRewards();
-  renderFeed();
+  initFeed();
   snow();
   preload();
   var centerHack=setInterval(function(){
