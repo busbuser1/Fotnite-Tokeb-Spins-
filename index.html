@@ -113,6 +113,22 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 .safe-it{display:flex;align-items:center;gap:10px;background:#fff6d8;border:2px solid #d9b95c;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px}
 .safe-it .si{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:26px}
 .safe-it .si img{max-width:100%;max-height:100%;object-fit:contain}
+.air-info{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.air-timer{background:#0d3a5c;color:#cfeaff;border-radius:10px;padding:9px 14px;font-weight:bold;font-size:14px}
+.air-reset{background:#3a2600;color:#ffd75e;border-radius:10px;padding:9px 14px;font-weight:bold;font-size:14px}
+.sky{position:relative;height:420px;background:linear-gradient(180deg,#8ec9f0 0%,#bfe6ff 45%,#e8f7ff 100%);border:3px solid #2b6ea8;border-radius:12px;overflow:hidden}
+.sky .cloud{position:absolute;font-size:34px;opacity:.8;pointer-events:none}
+.airdrop{position:absolute;left:50%;width:110px;height:110px;margin-left:-55px;cursor:pointer;z-index:3;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 6px 10px rgba(0,40,80,.35))}
+.airdrop img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.airdrop .ae{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;pointer-events:none}
+.airdrop.hit{animation:ahit .15s linear 2}
+@keyframes ahit{0%{transform:scale(1)}50%{transform:scale(1.12) rotate(-3deg)}100%{transform:scale(1)}}
+.air-hp{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:70%;max-width:420px;height:24px;background:#fff6d8;border:2px solid #2b6ea8;border-radius:12px;z-index:2}
+.air-hp .fill{height:100%;width:100%;background:linear-gradient(90deg,#5ad35a,#1b7a1b);border-radius:9px;transition:width .15s}
+.air-hp .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:#0d3a5c}
+.air-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#0d3a5c;color:#ffd75e;border-radius:10px;padding:8px 16px;font-weight:bold;font-size:15px;z-index:4;animation:pulse 1s infinite;white-space:nowrap}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+.air-msg{text-align:center;font-weight:bold;font-size:16px;color:#7a5a10;padding:20px}
 #imgPanel{position:fixed;inset:0;background:rgba(30,20,0,.55);display:none;z-index:50;align-items:center;justify-content:center}
 #imgPanel .panel{background:#fffbe9;border:3px solid #8a6a1f;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow:auto;padding:18px}
 #imgPanel h3{color:#7a5a10;margin-bottom:10px}
@@ -166,6 +182,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         <button data-t="inv" onclick="showTab('inv')">Инвентарь</button>
         <button data-t="rew" onclick="showTab('rew')">Награды</button>
         <button data-t="shop" onclick="showTab('shop')">Магазин</button>
+        <button data-t="daily" onclick="showTab('daily')">🎁 Дневной приз</button>
         <button data-t="ice" onclick="showTab('ice')">❄️ Новый год</button>
       </nav>
 
@@ -229,6 +246,27 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         </div>
       </section>
 
+      <section class="tab" id="tab-daily">
+        <h2>🎁 Дневной приз: сбей аирдроп!</h2>
+        <div class="air-info">
+          <div class="air-timer" id="airFallTimer">⏱️ До упадения: —</div>
+          <div class="air-reset" id="airResetTimer">🔄 Обновление в 0:00 МСК</div>
+        </div>
+        <div class="sky" id="sky">
+          <span class="cloud" style="left:8%;top:12%">☁️</span>
+          <span class="cloud" style="left:70%;top:8%;font-size:44px">☁️</span>
+          <span class="cloud" style="left:40%;top:4%;font-size:26px">☁️</span>
+          <div class="air-hp" id="airHpBox" style="display:none"><div class="fill" id="airHpFill"></div><div class="txt" id="airHpTxt">500 / 500</div></div>
+          <div id="airMsg" class="air-msg"></div>
+          <div class="airdrop" id="airdropEl" style="display:none" onclick="hitAirdrop(event)">
+            <span class="ae" id="airEmoji">🪂</span>
+            <img id="airImg" style="display:none" alt="Аирдроп">
+          </div>
+          <div class="air-hint" id="airHint" style="display:none">👆 Кликай на аирдроп!</div>
+        </div>
+        <p style="margin-top:10px;font-size:13px;color:#8a6a1f">Один клик — 100 урона. У аирдропа 500 ХП. Успей сбить его, пока он летит, и получи приз! Новый аирдроп — каждый день в 0:00 по Москве.</p>
+      </section>
+
       <section class="tab" id="tab-ice">
         <h2>❄️ Новогоднее событие: Ледяное колесо!</h2>
         <div class="timer" id="iceTimer">До удаления события: …</div>
@@ -290,10 +328,11 @@ var ITEMS=[
 {id:'anril',name:'Анрил',r:'legendary',v:1000,w:1.2,e:'💎',imgs:['anril','анрил']},
 {id:'token',name:'Токен',r:'impossible',v:2000000,w:0.05,e:'🪙',imgs:['token','токен']}
 ];
-var EXTRA=[{key:'chest',names:['chest','сундук','chest_closed']},{key:'chest_open',names:['chest_open','chest_opened','open_chest','сундук_открытый']},{key:'vbucks',names:['vbucks','вбакс','vbucks_icon']}];
+var EXTRA=[{key:'chest',names:['chest','сундук','chest_closed']},{key:'chest_open',names:['chest_open','chest_opened','open_chest','сундук_открытый']},{key:'vbucks',names:['vbucks','вбакс','vbucks_icon']},{key:'airdrop',names:['airdrop','аирдроп','airdrop_img','aerdrop']}];
 var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','PNG.png','JPG.png','jfif','jfif.png','avif','bmp'];
 var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50;
 var FEED_IDS=['battle_pass','glider_trevis','anril','token'];
+var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 
 /* ================= FIREBASE (лента активностей) ================= */
 var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
@@ -307,6 +346,7 @@ try{
 
 var resolved={}, vbURL=null, built=false, cur=null, spinning={gold:false,ice:false};
 var STEP=118, spinDur=4200;
+var air={running:false, hp:AIR_MAX_HP, start:0, raf:null, done:false};
 
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
@@ -314,14 +354,17 @@ function tryLoad(list){return new Promise(function(res){var i=0;(function next()
 function preload(){
   var jobs=[];
   ITEMS.forEach(function(it){jobs.push(tryLoad(pathsOf(it.imgs[0]).concat.apply(pathsOf(it.imgs[0]),it.imgs.slice(1).map(pathsOf))).then(function(u){resolved[it.id]=u;}));});
-  EXTRA.forEach(function(x){jobs.push(tryLoad(x.names.reduce(function(a,n){return a.concat(pathsOf(n));},[])).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;applyChestImgs();}));});
-  Promise.all(jobs).then(function(){applyChestImgs();built=true;enableBtns();renderAll();});
+  EXTRA.forEach(function(x){jobs.push(tryLoad(x.names.reduce(function(a,n){return a.concat(pathsOf(n));},[])).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;applyChestImgs();applyAirdropImg();}));});
+  Promise.all(jobs).then(function(){applyChestImgs();applyAirdropImg();built=true;enableBtns();renderAll();});
   setTimeout(function(){if(!built){built=true;enableBtns();}},6000);
 }
 function applyChestImgs(){
   if(resolved['chest']){var ci=document.getElementById('chestImg');ci.src=resolved['chest'];ci.style.display='block';document.getElementById('chestEmoji').style.display='none';}
   if(resolved['chest_open']){var co=document.getElementById('chestOpenImg');co.src=resolved['chest_open'];}
   if(resolved['chest_open']){var ic=document.getElementById('iceChestImg');ic.src=resolved['chest_open'];document.getElementById('iceEmoji').style.display='none';}
+}
+function applyAirdropImg(){
+  if(resolved['airdrop']){var ai=document.getElementById('airImg');ai.src=resolved['airdrop'];ai.style.display='block';var ae=document.getElementById('airEmoji');if(ae)ae.style.display='none';}
 }
 function enableBtns(){document.getElementById('openBtn').disabled=false;var d=new Date()>=DEADLINE;document.getElementById('iceBtn').disabled=d;}
 function vbIcon(){return vbURL?'<img class="vbic" src="'+vbURL+'">':'<span class="vbe">🪙</span>';}
@@ -341,7 +384,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,own:{},safe:{}};saveUsers(u);
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,own:{},safe:{},daily:null};saveUsers(u);
   }else{
     if(!u[nick]){err.textContent='Такого игрока нет. Зарегистрируйся!';return;}
     if(u[nick].pass!==p){err.textContent='Неверный пароль.';return;}
@@ -349,7 +392,7 @@ document.getElementById('aGo').onclick=function(){
   localStorage.setItem('fts_cur',nick);enter(nick);
 };
 function enter(nick){cur=nick;document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('hello').textContent='Привет, '+nick+'!';renderAll();}
-function logout(){localStorage.removeItem('fts_cur');cur=null;document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
+function logout(){localStorage.removeItem('fts_cur');cur=null;stopAir();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
 function me(){var u=getUsers();return u[cur];}
 function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);}
 
@@ -357,7 +400,136 @@ function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);}
 function showTab(t){
   var bs=document.querySelectorAll('nav.tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===t?'act':'';
   var ss=document.querySelectorAll('section.tab');for(var j=0;j<ss.length;j++)ss[j].className='tab'+(ss[j].id==='tab-'+t?' act':'');
+  if(t==='daily'&&cur)renderDaily();
 }
+
+/* --- daily airdrop --- */
+function mskDate(){
+  try{return new Date().toLocaleString('sv-SE',{timeZone:'Europe/Moscow'}).slice(0,10);}
+  catch(e){var d=new Date(),msk=new Date(d.getTime()+(3*60+d.getTimezoneOffset())*60000);return msk.toISOString().slice(0,10);}
+}
+function nextMskMidnight(){
+  var today=mskDate();
+  return new Date(today+'T21:00:00Z').getTime()+86400000;
+}
+function dailyState(m){
+  var today=mskDate();
+  if(!m.daily||m.daily.date!==today){
+    m.daily={date:today,done:false,missed:false};saveMe(m);
+  }
+  return m.daily;
+}
+function renderDaily(){
+  var m=me();if(!m)return;
+  var d=dailyState(m);
+  if(air.running)return;
+  if(d.done){
+    showAirMsg('🎉 Ты уже сбил аирдроп сегодня! Приходи завтра в 0:00 МСК за новым.');
+    return;
+  }
+  if(d.missed){
+    showAirMsg('Аирдроп улетел… Возвращайся завтра в 0:00 МСК за новым!');
+    return;
+  }
+  startAir();
+}
+function showAirMsg(t){
+  document.getElementById('airMsg').textContent=t;
+  document.getElementById('airMsg').style.display='block';
+  document.getElementById('airdropEl').style.display='none';
+  document.getElementById('airHint').style.display='none';
+  document.getElementById('airHpBox').style.display='none';
+  document.getElementById('airFallTimer').textContent='⏱️ До упадения: —';
+}
+function startAir(){
+  if(air.running)return;
+  var m=me();if(!m)return;
+  var d=dailyState(m);
+  if(d.done||d.missed)return;
+  air.running=true;air.hp=AIR_MAX_HP;air.done=false;
+  var el=document.getElementById('airdropEl');
+  document.getElementById('airMsg').style.display='none';
+  el.style.display='block';
+  document.getElementById('airHint').style.display='block';
+  document.getElementById('airHpBox').style.display='block';
+  updateAirHp();
+  var sky=document.getElementById('sky');
+  var skyH=sky.offsetHeight, itemH=el.offsetHeight||110;
+  air.start=performance.now();
+  function frame(ts){
+    if(!air.running)return;
+    var p=Math.min(1,(ts-air.start)/AIR_FALL);
+    var y=-itemH-10+p*(skyH+itemH+10);
+    el.style.top=y+'px';
+    var left=Math.max(AIR_FALL-(ts-air.start),0)/1000;
+    document.getElementById('airFallTimer').textContent='⏱️ До упадения: '+left.toFixed(1)+' с';
+    if(p>=1){airMissed();return;}
+    air.raf=requestAnimationFrame(frame);
+  }
+  air.raf=requestAnimationFrame(frame);
+}
+function stopAir(){air.running=false;if(air.raf)cancelAnimationFrame(air.raf);air.raf=null;}
+function airMissed(){
+  stopAir();
+  var m=me();if(!m)return;
+  var d=dailyState(m);
+  if(d.done)return;
+  d.missed=true;saveMe(m);
+  sadTune();
+  showAirMsg('💨 Аирдроп улетел! Возвращайся завтра в 0:00 МСК за новым.');
+}
+function updateAirHp(){
+  document.getElementById('airHpFill').style.width=Math.max(0,air.hp/AIR_MAX_HP*100)+'%';
+  document.getElementById('airHpTxt').textContent=Math.max(0,air.hp)+' / '+AIR_MAX_HP;
+}
+function hitAirdrop(e){
+  if(e)e.preventDefault();
+  if(!air.running)return;
+  air.hp-=AIR_HIT;
+  var el=document.getElementById('airdropEl');
+  el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
+  tickSnd();
+  if(air.hp<=0){
+    air.running=false;if(air.raf)cancelAnimationFrame(air.raf);air.raf=null;
+    var m=me();
+    var d=dailyState(m);
+    d.done=true;saveMe(m);
+    fanfare();
+    document.getElementById('airHint').style.display='none';
+    document.getElementById('airFallTimer').textContent='⏱️ До упадения: сбит!';
+    var prize=pickDailyPrize();
+    m.inv[prize.id]=(m.inv[prize.id]||0)+1;
+    m.hist.unshift({n:prize.name+' (из аирдропа)',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    if(prize.id==='token'){jackpot();}else{coinSnd();}
+    if(FEED_IDS.indexOf(prize.id)>=0)pushFeed(prize);
+    saveMe(m);
+    toast('🎁 Аирдроп сбит! Приз: '+prize.name+(prize.v?' ('+fmt(prize.v)+' в-баксов)':'')+'!');
+    el.classList.add('shake');
+    setTimeout(function(){showAirMsg('🎉 Аирдроп сбит! Приз получен. Новый аирдроп завтра в 0:00 МСК.');},600);
+    renderAll();
+  }else{
+    updateAirHp();
+  }
+}
+function pickDailyPrize(){
+  var pool=[],tot=0;
+  ITEMS.forEach(function(i){if(i.v>0){pool.push(i);tot+=i.w;}});
+  var r=Math.random()*tot,a=0;
+  for(var i=0;i<pool.length;i++){a+=pool[i].w;if(r<=a)return pool[i];}
+  return pool[pool.length-1];
+}
+setInterval(function(){
+  var el=document.getElementById('airResetTimer');
+  if(!el||!cur)return;
+  var d=nextMskMidnight()-Date.now();
+  var h=Math.floor(d/3600000),mi=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+  el.textContent='🔄 Обновление через: '+h+' ч '+mi+' мин '+s+' сек';
+  var m=me();
+  if(m&&m.daily&&m.daily.date!==mskDate()){
+    if(document.getElementById('tab-daily').className.indexOf('act')>=0){stopAir();renderDaily();}
+  }
+},1000);
 
 /* --- feed: лента активностей --- */
 function getFeed(){try{return JSON.parse(localStorage.getItem('fts_feed')||'[]');}catch(e){return[];}}
@@ -583,6 +755,7 @@ function showImgs(){
   var h='<div class="imgrow"><span>Сундук (закрытый)</span><span class="'+(resolved['chest']?'ok':'no')+'">'+(resolved['chest']?'✓ '+resolved['chest']:'✗ не найден')+'</span></div>';
   h+='<div class="imgrow"><span>Сундук (открытый)</span><span class="'+(resolved['chest_open']?'ok':'no')+'">'+(resolved['chest_open']?'✓ '+resolved['chest_open']:'✗ не найден')+'</span></div>';
   h+='<div class="imgrow"><span>Иконка в-баксов</span><span class="'+(vbURL?'ok':'no')+'">'+(vbURL?'✓ '+vbURL:'✗ не найдена')+'</span></div>';
+  h+='<div class="imgrow"><span>Аирдроп</span><span class="'+(resolved['airdrop']?'ok':'no')+'">'+(resolved['airdrop']?'✓ '+resolved['airdrop']:'✗ images/airdrop.png')+'</span></div>';
   ITEMS.forEach(function(it){
     h+='<div class="imgrow"><span>'+it.name+'</span><span class="'+(resolved[it.id]?'ok':'no')+'">'+(resolved[it.id]?'✓ '+resolved[it.id]:'✗ '+it.imgs[0]+'.png')+'</span></div>';
   });
