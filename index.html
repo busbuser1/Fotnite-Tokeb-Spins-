@@ -176,11 +176,13 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 /* Админ */
 #tab-admin{background:linear-gradient(180deg,#fdf3d8,#f3e0a8)}
 .adm-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-#admPlayer{padding:8px;border:2px solid #8a6a1f;border-radius:8px;font-size:15px;background:#fffbe9}
-#admAmount{width:120px;padding:8px;border:2px solid #c9a23a;border-radius:8px;font-size:15px;background:#fffbe9}
+#admCmd{flex:1;min-width:260px;padding:10px;border:2px solid #8a6a1f;border-radius:8px;font-size:15px;background:#fffbe9;font-family:monospace}
+.cmd-hint{margin-top:12px;font-size:13px;color:#5a4208;background:#fffbe9;border:2px dashed #d9b95c;border-radius:10px;padding:10px 14px;line-height:1.7}
+.cmd-hint code{font-family:monospace;background:#f5e3ae;border-radius:5px;padding:1px 6px;color:#3a2600;white-space:nowrap}
 .adm-stat{font-size:14px}
 .adm-on{color:#1b7a1b;font-weight:bold}
 .adm-off{color:#8a8a8a;font-weight:bold}
+.adm-err{color:#b00020;font-weight:bold}
 #imgPanel{position:fixed;inset:0;background:rgba(30,20,0,.55);display:none;z-index:50;align-items:center;justify-content:center}
 #imgPanel .panel{background:#fffbe9;border:3px solid #8a6a1f;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow:auto;padding:18px}
 #imgPanel h3{color:#7a5a10;margin-bottom:10px}
@@ -356,19 +358,19 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 
       <section class="tab" id="tab-admin">
         <h2>🛠 Админ-панель</h2>
-        <div class="lvlinfo adm-stat">Ты вошёл как администратор. Выбери игрока по нику и управляй им — все команды действуют на него <b>в реальном времени</b>, даже если он сейчас в сети на своём устройстве.</div>
+        <div class="lvlinfo adm-stat">Пиши команду в строку и жми «Выполнить» или Enter. Все команды действуют на игрока <b>в реальном времени</b>.</div>
         <div class="adm-row" style="margin-top:0">
-          <select id="admPlayer" onchange="renderAdmInfo()"></select>
-          <button class="btn small" onclick="refreshAdmPlayers()">Обновить список</button>
+          <input id="admCmd" placeholder="/выдать 1000 в-баксов Ник" onkeydown="if(event.key==='Enter')admExec()">
+          <button class="btn" onclick="admExec()">Выполнить</button>
         </div>
-        <div id="admInfo" class="lvlinfo adm-stat" style="margin-top:14px;font-size:14px"></div>
-        <div class="adm-row">
-          <input id="admAmount" type="number" value="1000">
-          <button class="btn small" onclick="admAddBal()">💰 Начислить в-баксы</button>
-          <button class="btn small" onclick="admSetBal()">🎯 Установить баланс</button>
-          <button class="btn small" onclick="admAddXp(100)">⭐ +100 XP</button>
-          <button class="btn small" onclick="admGiveNft()">🖼️ Выдать NFT V-Bucks</button>
+        <div class="cmd-hint">
+          <b>Команды:</b><br>
+          <code>/выдать 1000 в-баксов Ник</code> — начислить в-баксы<br>
+          <code>/выдать Кирка Гольф Ник</code> — выдать предмет (пиши название целиком или начало)<br>
+          <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
+          <code>/выдать 100 XP Ник</code> — начислить опыт
         </div>
+        <div id="admInfo" class="lvlinfo adm-stat" style="margin-top:14px"></div>
       </section>
     </div>
 
@@ -493,8 +495,6 @@ function cloudWatchPlayers(){
   try{
     fbDB.ref('players').on('value',function(s){
       cloudPlayers=s.val()||{};
-      var tab=document.getElementById('tab-admin');
-      if(tab&&tab.className.indexOf('act')>=0)refreshAdmPlayers();
     });
   }catch(e){}
 }
@@ -524,9 +524,8 @@ function profileSignature(o){
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
   if(!m)return;
-  /* Своё эхо пропускаем: если облако совпадает с локальными данными — ничего не делаем */
+  /* Своё эхо пропускаем */
   if(profileSignature(c)===profileSignature(m))return;
-  /* Применяем облачные поля, локальный пароль сохраняем */
   var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
   var applied=[];
   keys.forEach(function(k){
@@ -535,7 +534,6 @@ function applyCloudProfile(nick,c){
       if(k==='bal'||k==='xp')applied.push(k);
     }
   });
-  /* Пишем только в localStorage — не в облако, чтобы не стереть чужие изменения */
   try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}
   if(applied.length){
     var txt=[];
@@ -576,7 +574,7 @@ function clearRef(){try{localStorage.removeItem('fts_ref');}catch(e){}}
 function inviteURL(){
   return SITE_URL+(cur?'?ref='+encodeURIComponent(cur):'');
 }
-/* Выдача NFT: возвращает true, если NFT получена впервые (нужна анимация) */
+/* Выдача NFT: возвращает true, если NFT получена впервые */
 function grantNft(m,reason){
   m.nfts=m.nfts||{};
   if((m.nfts['nft_vbucks']||0)>0)return false;
@@ -597,11 +595,12 @@ function awardInviter(){
   else{toast('🔗 Ссылка отправлена! NFT у тебя уже есть.');}
 }
 
-/* ============ АДМИН ============ */
+/* ============ АДМИН (командная строка) ============ */
 var ADMIN_NICKS=['bus_buser'];
 function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
 function showAdminBtn(){var ab=document.getElementById('btnAdmin');if(ab)ab.style.display=isAdmin()?'':'none';}
-/* Источник игроков: облачные профили (если есть сеть), иначе локальные */
+
+/* Источник игроков: облачные профили, иначе локальные */
 function admPlayers(){
   if(fbDB&&Object.keys(cloudPlayers).length)return cloudPlayers;
   return getUsers();
@@ -610,7 +609,7 @@ function admGet(nick){
   if(fbDB&&cloudPlayers[fbKey(nick)])return cloudPlayers[fbKey(nick)];
   return getUsers()[nick]||null;
 }
-/* Изменение игрока: пишем в облако (без пароля) — браузер игрока подхватит сам */
+/* Изменение игрока: пишем в облако — браузер игрока подхватит сам */
 function admMutate(nick,fn){
   var src=null;
   if(fbDB&&cloudPlayers[fbKey(nick)])src=cloudPlayers[fbKey(nick)];
@@ -631,40 +630,142 @@ function admMutate(nick,fn){
   }
   return true;
 }
-function refreshAdmPlayers(){
-  var sel=document.getElementById('admPlayer');if(!sel)return;
+
+/* Поиск ника: точное совпадение или однозначное начало */
+function normStr(s){return String(s||'').toLowerCase().replace(/ё/g,'е').trim();}
+function allNicknames(){
   var src=admPlayers(),names=[];
-  Object.keys(src).forEach(function(k){
-    var m=src[k];
-    if(!m)return;
-    names.push(m.nm||k);
-  });
-  names=names.filter(function(n,i,a){return a.indexOf(n)===i;}).sort();
-  var h='';
-  names.forEach(function(n){h+='<option'+(n===cur?' selected':'')+'>'+n+'</option>';});
-  sel.innerHTML=h||'<option>— нет игроков —</option>';
-  renderAdmInfo();
+  Object.keys(src).forEach(function(k){var m=src[k];if(m)names.push(m.nm||k);});
+  return names.filter(function(n,i,a){return a.indexOf(n)===i;});
 }
-function admTarget(){var sel=document.getElementById('admPlayer');return sel?sel.value:null;}
-function renderAdmInfo(){
+function resolveNick(str){
+  var q=normStr(str);
+  if(!q)return null;
+  var names=allNicknames();
+  var exact=names.filter(function(n){return normStr(n)===q;});
+  if(exact.length)return exact[0];
+  var part=names.filter(function(n){return normStr(n).indexOf(q)===0;});
+  if(part.length===1)return part[0];
+  if(part.length>1)return 'AMBIG:'+part.slice(0,3).join(', ');
+  return null;
+}
+
+/* Поиск предмета: строка начинается с названия предмета */
+function resolveItem(rest){
+  var q=normStr(rest);
+  if(!q)return null;
+  var sorted=ITEMS.slice().sort(function(a,b){return b.name.length-a.name.length;});
+  for(var i=0;i<sorted.length;i++){
+    var nn=normStr(sorted[i].name);
+    if(nn&&q===nn)return{item:sorted[i],nick:''};
+    if(nn&&q.indexOf(nn+' ')===0)return{item:sorted[i],nick:rest.slice(sorted[i].name.length).trim()};
+  }
+  /* по id */
+  for(var j=0;j<ITEMS.length;j++){
+    if(normStr(ITEMS[j].id)===q)return{item:ITEMS[j],nick:''};
+    var qid=normStr(ITEMS[j].id);
+    if(qid&&q.indexOf(qid+' ')===0)return{item:ITEMS[j],nick:rest.slice(ITEMS[j].id.length).trim()};
+  }
+  return null;
+}
+
+/* Вывод результата в панели */
+function admStats(nick){
   var el=document.getElementById('admInfo');if(!el)return;
-  var t=admTarget();
-  if(!t){el.textContent='Игрок не выбран.';return;}
-  var m=admGet(t);
-  if(!m){el.textContent='Игрок не найден.';return;}
+  if(!nick){el.textContent='';return;}
+  var m=admGet(nick);
+  if(!m){el.innerHTML='<span class="adm-err">Игрок «'+nick+'» не найден.</span>';return;}
   var nft=(m.nfts&&m.nfts['nft_vbucks']>0)?'есть ✓':'нет';
   var online=m.lastSeen&&(Date.now()-m.lastSeen<120000);
-  el.innerHTML='<b>'+t+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' ('+fmt(m.xp||0)+' XP) · 🎁 сундуков: '+fmt(m.opened||0)+' · 🖼️ NFT: '+nft+' · ⏱️ на сайте: '+fmtTime(m.playSec||0);
+  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' ('+fmt(m.xp||0)+' XP) · 🎁 сундуков: '+fmt(m.opened||0)+' · 🖼️ NFT: '+nft+' · ⏱️ на сайте: '+fmtTime(m.playSec||0);
 }
-function admAddBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=(m.bal||0)+n;});buySnd();toast('💰 '+t+': начислено '+fmt(n)+' в-баксов — действует сразу!');renderAdmInfo();renderAll();}
-function admSetBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=n;});coinSnd();toast('🎯 '+t+': баланс установлен на '+fmt(n)+' — действует сразу!');renderAdmInfo();renderAll();}
-function admAddXp(n){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}admMutate(t,function(m){m.xp=(m.xp||0)+n;});lvlUpSnd();toast('⭐ '+t+': +'+n+' XP — действует сразу!');renderAdmInfo();renderAll();}
-function admGiveNft(){
-  var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}
-  var m=admGet(t);
-  if(m.nfts&&m.nfts['nft_vbucks']>0){toast(t+' уже имеет эту NFT.');return;}
-  admMutate(t,function(x){x.nfts=x.nfts||{};x.nfts['nft_vbucks']=1;});
-  fanfare();toast('🖼️ NFT V-Bucks выдана: '+t+' — увидит сразу!');renderAdmInfo();
+function admError(msg){
+  var el=document.getElementById('admInfo');if(el)el.innerHTML='<span class="adm-err">'+msg+'</span>';
+  sadTune();
+  toast('❌ '+msg);
+}
+
+/* Главный обработчик команд */
+function admExec(){
+  var inp=document.getElementById('admCmd');
+  var line=(inp.value||'').trim();
+  if(!line)return;
+  inp.value='';
+  inp.focus();
+  if(!isAdmin()){admError('Только для админа.');return;}
+  /* допускаем /выдать, /Выдать, /ВЫДАТЬ */
+  if(normStr(line).indexOf('/выдать')!==0){
+    admError('Команда должна начинаться со слова «/выдать». Пример: /выдать 1000 в-баксов bus_buser');
+    return;
+  }
+  var rest=line.slice(7).trim();
+  if(!rest){
+    admError('Пустая команда. Пример: /выдать 1000 в-баксов bus_buser');
+    return;
+  }
+  var m, nick, num;
+
+  /* NFT */
+  m=rest.match(/^(?:NFT|nft)\s+(.+)$/i);
+  if(m){
+    nick=resolveNick(m[1]);
+    if(!nick){admError('Игрок не найден: «'+m[1]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    var cm=admGet(nick);
+    if(cm.nfts&&cm.nfts['nft_vbucks']>0){admError(nick+' уже имеет NFT V-Bucks.');admStats(nick);return;}
+    admMutate(nick,function(x){x.nfts=x.nfts||{};x.nfts['nft_vbucks']=1;});
+    fanfare();
+    toast('🖼️ NFT V-Bucks выдана: '+nick+' — увидит сразу!');
+    admStats(nick);
+    return;
+  }
+
+  /* в-баксы */
+  m=rest.match(/^([\d\s.,]+?)\s*(?:в-баксов|вбаксов|вбакс|в-бакс)\s+(.+)$/i);
+  if(m){
+    num=parseInt(m[1].replace(/[\s.,]/g,''),10);
+    if(!num||num<=0){admError('Укажи количество, например: /выдать 1000 в-баксов bus_buser');return;}
+    nick=resolveNick(m[2]);
+    if(!nick){admError('Игрок не найден: «'+m[2]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    admMutate(nick,function(x){x.bal=(x.bal||0)+num;});
+    buySnd();
+    toast('💰 '+nick+': начислено '+fmt(num)+' в-баксов — действует сразу!');
+    admStats(nick);
+    return;
+  }
+
+  /* XP */
+  m=rest.match(/^([\d\s.,]+?)\s*(?:XP|xp|ХР|хр)\s+(.+)$/);
+  if(m){
+    num=parseInt(m[1].replace(/[\s.,]/g,''),10);
+    if(!num||num<=0){admError('Укажи количество, например: /выдать 100 XP bus_buser');return;}
+    nick=resolveNick(m[2]);
+    if(!nick){admError('Игрок не найден: «'+m[2]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    admMutate(nick,function(x){x.xp=(x.xp||0)+num;});
+    lvlUpSnd();
+    toast('⭐ '+nick+': +'+fmt(num)+' XP — действует сразу!');
+    admStats(nick);
+    return;
+  }
+
+  /* предмет */
+  var ir=resolveItem(rest);
+  if(ir&&ir.item){
+    if(!ir.nick){admError('Не указан игрок. Пример: /выдать '+ir.item.name+' bus_buser');return;}
+    nick=resolveNick(ir.nick);
+    if(!nick){admError('Игрок не найден: «'+ir.nick+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    var it=ir.item;
+    admMutate(nick,function(x){x.inv=x.inv||{};x.inv[it.id]=(x.inv[it.id]||0)+1;});
+    winTune();
+    toast('🎁 Выдано: '+it.name+' → '+nick+'!');
+    admStats(nick);
+    return;
+  }
+
+  admError('Не понял команду. Форматы: /выдать 1000 в-баксов Ник · /выдать NFT Ник · /выдать 100 XP Ник · /выдать Кирка Гольф Ник');
 }
 
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
@@ -761,7 +862,7 @@ function showTab(t){
   var ss=document.querySelectorAll('section.tab');for(var j=0;j<ss.length;j++)ss[j].className='tab'+(ss[j].id==='tab-'+t?' act':'');
   if(t==='daily'&&cur)renderDaily();
   if(t==='nft'&&cur)renderNft();
-  if(t==='admin'&&cur)refreshAdmPlayers();
+  if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
 }
 function updateTabLocks(){
   var m=me();if(!m)return;
