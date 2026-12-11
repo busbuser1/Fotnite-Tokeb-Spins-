@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -29,7 +28,7 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 @keyframes feedin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .feed-it .fn{font-weight:bold;color:#5a4208}
 .feed-it .fu{color:#8a6a1f;margin-top:3px}
-.feed-it .fu .adm{display:inline-block;background:#2b6ea8;color:#fff;border-radius:10px;padding:2px 10px;font-weight:bold;cursor:pointer}
+.feed-it .fu .adm{display:inline-block;background:#2b6ea8;color:#fff;border-radius:10px;padding:2px 10px;font-weight:bold}
 .feed-it .rk{color:#7a5a10;font-weight:bold}
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
 .feed-it.sec{background:linear-gradient(180deg,#ffeef5,#ffd9e8);border-color:#b0265a}
@@ -268,7 +267,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
         <span class="logo">Fortnite Token Spins</span>
         <span class="hello" id="hello"></span>
         <div class="stat" title="Звание за открытые сундуки">🏅 <span id="rnkVal">—</span></div>
-        <div class="stat" title="Время на сайте">⏱️ <span id="tmVal">0 мин</span></div>
+        <div class="stat" title="Игроков онлайн">🟢 <span id="onlVal">0</span></div>
         <div class="lvlbox"><div class="lv">⭐ Уровень: <span id="lvlVal">0</span></div><div class="lvlbar"><div class="fill" id="lvlFill" style="width:0%"></div></div><div class="xt" id="lvlXt">XP: 0</div></div>
         <div class="stat">🎁 Открыто: <span id="cntVal">0</span></div>
         <div class="balance"><span id="balIc"></span><span id="balVal">0</span></div>
@@ -321,7 +320,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
           <div class="prof-info">
             <div class="pn" id="profNick">—</div>
             <div class="pr">🏅 <span id="profRank">—</span> · ⭐ ур. <span id="profLvl">0</span></div>
-            <div class="pst">💰 <span id="profBal">0</span> в-баксов · 🎁 сундуков: <span id="profChests">0</span> · ⏱️ на сайте: <span id="profTime">—</span> · 🖼️ NFT: <span id="profNft">—</span></div>
+            <div class="pst">💰 <span id="profBal">0</span> в-баксов · 🎁 сундуков: <span id="profChests">0</span> · 🖼️ NFT: <span id="profNft">—</span></div>
           </div>
         </div>
         <h3 style="color:#7a5a10;margin-bottom:10px">🏆 Самая дорогая находка из сундука</h3>
@@ -614,9 +613,7 @@ var EXTRA=[
 ];
 var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','jfif','jfif.png','avif','bmp'];
 var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50, BEX_MAX_ACTIVE=5;
-var LAMA_SPIN_PRICE=1500;
-var ICE_SPIN_PRICE=5500;
-var SKIN_SPIN_PRICE=7000;
+var LAMA_SPIN_PRICE=1500, ICE_SPIN_PRICE=5500, SKIN_SPIN_PRICE=7000;
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 
 var LVL_REQ={inv:3,rew:3,shop:5,bex:5,ice:10,skin:10,daily:50};
@@ -640,7 +637,7 @@ function cloudSave(nick,m){
 }
 function cloudWatchPlayers(){
   if(!fbDB)return;
-  try{fbDB.ref('players').on('value',function(s){cloudPlayers=s.val()||{};if(curTab==='profile')renderProfile();});}catch(e){}
+  try{fbDB.ref('players').on('value',function(s){cloudPlayers=s.val()||{};countOnline();if(curTab==='profile')renderProfile();});}catch(e){}
 }
 var ownWatched=null;
 function cloudWatchOwn(nick){
@@ -655,7 +652,7 @@ function cloudWatchOwn(nick){
     });
   }catch(e){}
 }
-var SYNC_KEYS=['bal','xp','opened','playSec','lamaOpened','skinOpened','inv','safe','own','nfts','hist','daily','inviteDone','avatar','best'];
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','inv','safe','own','nfts','hist','daily','inviteDone','avatar','best'];
 function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
@@ -684,7 +681,7 @@ var resolved={}, vbURL=null, nftGif={}, built=false, cur=null, spinning={gold:fa
 var STEP=118, spinDur=4200;
 var air={running:false,hp:AIR_MAX_HP,start:0,raf:null};
 
-/* ===== ПРОФИЛИ: клик по нику открывает профиль игрока ===== */
+/* ===== ПРОФИЛИ ===== */
 var profileView=null;
 var NICKS=[];
 function nickIdx(n){
@@ -1022,7 +1019,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,own:{},safe:{},daily:null,xp:0,playSec:0,nfts:{},avatar:null,best:null};
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null};
     var ref=storedRef();
     if(ref&&ref!==nick){gotRefNft=grantNft(u[nick],'по приглашению от '+ref);clearRef();}
     saveUsers(u);
@@ -1051,6 +1048,28 @@ function enter(nick){
 function logout(){flushTime();localStorage.removeItem('fts_cur');cur=null;profileView=null;stopAir();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
 function me(){return getUsers()[cur];}
 function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);cloudSave(cur,m);}
+
+/* ===== СЧЁТЧИК ИГРОКОВ ОНЛАЙН ===== */
+function countOnline(){
+  var n=0;
+  if(fbDB&&Object.keys(cloudPlayers).length){
+    Object.keys(cloudPlayers).forEach(function(k){
+      var p=cloudPlayers[k];
+      if(p&&p.lastSeen&&Date.now()-p.lastSeen<120000)n++;
+    });
+  }else if(cur){n=1;}
+  var el=document.getElementById('onlVal');
+  if(el)el.textContent=n;
+}
+setInterval(countOnline,2000);
+/* каждые 15 сек отмечаем себя живым */
+setInterval(function(){
+  if(!cur)return;
+  var m=me();
+  if(m){m.lastSeen=Date.now();saveMe(m);}
+},15000);
+
+function flushTime(){if(!cur)return;var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}}
 
 function showTab(t){
   var m=me();
@@ -1107,97 +1126,68 @@ function renderLvl(){
   updateTabLocks();
 }
 function renderRank(){var m=me(),el=document.getElementById('rnkVal');if(el)el.textContent=m?rankFor(m.opened||0):'—';}
-function fmtTime(sec){sec=Math.floor(sec||0);var h=Math.floor(sec/3600),mi=Math.floor(sec%3600/60);if(h>0)return h+' ч '+mi+' мин';if(sec<60)return 'меньше минуты';return mi+' мин';}
 
-var timeTick=null;
-function startTime(){
-  if(timeTick)return;
-  timeTick=setInterval(function(){
-    if(!cur)return;
-    var m=me();if(!m)return;
-    m.playSec=(m.playSec||0)+1;
-    if(m.playSec%15===0){m.lastSeen=Date.now();saveMe(m);}
-    var t=document.getElementById('tmVal');if(t)t.textContent=fmtTime(m.playSec);
-  },1000);
-}
-function flushTime(){if(!cur)return;var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}}
-
-/* ===== ОТМЕТКА СКИНА И РИСОВКА ПРОФИЛЯ ===== */
-function markSkin(id){
-  var m=me();if(!m)return;
-  if(id===null||id===undefined){
-    m.avatar=null;saveMe(m);
-    sadTune();toast('Отметка снята.');
-    renderAll();
-    return;
-  }
-  var it=itemById(id);
-  if(!it||!it.noSell){toast('Отметить можно только скин!');sadTune();return;}
-  if(!m.inv[id]||m.inv[id]<1){toast('У тебя нет этого скина!');sadTune();return;}
-  m.avatar=id;saveMe(m);
-  buySnd();toast('⭐ Скин отмечен: '+it.name+'!');
-  renderAll();
-}
-function avaHTML(id){
-  var it=id?itemById(id):null;
-  if(it){
-    return resolved[it.id]?'<img src="'+resolved[it.id]+'" alt="'+it.name+'">':'<span class="fe">'+it.e+'</span>';
-  }
-  return '<span class="fe">👤</span>';
-}
-function rememberBest(m,it){
-  if(!it||!it.v)return;
-  if(!m.best||(it.v>(m.best.v||0))){
-    m.best={id:it.id,v:it.v,r:it.r,t:new Date().toLocaleDateString('ru-RU')};
-  }
-}
+/* ===== ПРОФИЛЬ ===== */
 function renderProfile(){
-  if(!cur)return;
-  var viewNick=profileView||cur;
-  var p=admGet(viewNick);
-  if(!p){
-    if(viewNick!==cur){toast('Профиль игрока «'+viewNick+'» не найден.');profileView=null;viewNick=cur;p=admGet(cur);}
-    if(!p)return;
-  }
-  var isOwn=(viewNick===cur);
-  document.getElementById('profTitle').textContent=isOwn?'👤 Профиль':'👤 Профиль игрока';
-  document.getElementById('profBack').style.display=isOwn?'none':'';
-  document.getElementById('profAva').innerHTML=avaHTML(p.avatar);
-  document.getElementById('profNick').innerHTML=isOwn?nickTag(viewNick):(viewNick);
-  document.getElementById('profRank').textContent=rankFor(p.opened||0);
-  document.getElementById('profLvl').textContent=levelFor(p.xp||0);
-  document.getElementById('profBal').textContent=fmt(p.bal||0);
-  document.getElementById('profChests').textContent=fmt((p.opened||0)+(p.lamaOpened||0)+(p.skinOpened||0));
-  document.getElementById('profTime').textContent=fmtTime(p.playSec||0);
-  document.getElementById('profNft').textContent=(p.nfts&&p.nfts['nft_vbucks']>0)?'есть ✓':'нет';
-  var bw=document.getElementById('profBest');
-  if(p.best&&itemById(p.best.id)){
-    var b=itemById(p.best.id);
-    bw.innerHTML='<div class="best-card"><div class="bi">'+imgTag(b)+'</div><div><div class="bn">'+b.name+'</div><div class="bv"><span class="rtag" style="background:'+RAR[b.r].c+'">'+RAR[b.r].n+'</span> '+vbIcon()+' '+fmt(b.v||0)+' в-баксов'+(p.best.t?' · выпала '+p.best.t:'')+'</div></div></div>';
+  var nick=profileView||cur;
+  var el1=document.getElementById('profTitle');
+  if(!el1)return;
+  var back=document.getElementById('profBack');
+  if(nick&&nick!==cur){el1.textContent='👤 Профиль: '+nick;if(back)back.style.display='';}
+  else{el1.textContent='👤 Профиль';if(back)back.style.display='none';}
+  var m=admGet(nick);
+  var ava=document.getElementById('profAva');
+  var noData=!m;
+  document.getElementById('profNick').textContent=noData?'—':nick;
+  document.getElementById('profRank').textContent=noData?'—':rankFor(m.opened||0);
+  document.getElementById('profLvl').textContent=noData?'0':levelFor(m.xp||0);
+  document.getElementById('profBal').textContent=noData?'0':fmt(m.bal||0);
+  document.getElementById('profChests').textContent=noData?'0':fmt(m.opened||0);
+  var nftCnt=noData?'—':((m.nfts&&m.nfts['nft_vbucks']>0)?'есть':'нет');
+  document.getElementById('profNft').textContent=nftCnt;
+  var bestBox=document.getElementById('profBest');
+  var best=noData?null:m.best;
+  if(best){
+    var bit=itemById(best.id);
+    if(bit)bestBox.innerHTML='<div class="best-card"><div class="bi">'+imgTag(bit)+'</div><div><div class="bn">'+bit.name+'</div><div class="bv">'+vbIcon()+' '+fmt(bit.v)+' в-баксов · <span class="rtag" style="background:'+RAR[bit.r].c+'">'+RAR[bit.r].n+'</span></div></div></div>';
+    else bestBox.innerHTML='<div class="best-note">Лучшая находка не найдена.</div>';
   }else{
-    bw.innerHTML='<div class="best-note">'+(isOwn?'Пока нет находок из сундуков. Открой свой первый сундук — самая ценная находка появится здесь!':'У игрока пока нет находок из сундуков.')+'</div>';
+    bestBox.innerHTML='<div class="best-note">Пока ничего ценного не выбито. Открой сундук!</div>';
   }
-  var ps=document.getElementById('profSkins');
-  if(!isOwn){
-    ps.style.display='none';
-  }else{
-    ps.style.display='';
-    var g=document.getElementById('avaGrid');
-    var skins=ITEMS.filter(function(it){return it.noSell&&(p.inv&&p.inv[it.id]>0);});
-    if(!skins.length){
-      g.innerHTML='<div class="empty-note">У тебя пока нет скинов. Открой сундук скинов на вкладке «🎭 Скины» — выпавший скин можно будет отметить в профиле!</div>';
-    }else{
+  /* аватар = отмеченный скин */
+  var avId=noData?null:m.avatar;
+  if(avId){
+    var ait=itemById(avId);
+    if(ait)ava.innerHTML=imgTag(ait);
+  }else{ava.innerHTML='<span class="fe">👤</span>';}
+  /* сетка скинов: только на своём профиле */
+  var grid=document.getElementById('avaGrid');
+  var skinsWrap=document.getElementById('profSkins');
+  if(profileView){skinsWrap.style.display='none';}
+  else{
+    skinsWrap.style.display='';
+    var mm=me();
+    var ids=mm?Object.keys(mm.inv||{}).filter(function(k){return mm.inv[k]>0;}).map(itemById).filter(function(it){return it&&it.noSell;}):[];
+    if(!ids.length){grid.innerHTML='<div class="empty-note">Скинов пока нет — крути сундук скинов!</div>';}
+    else{
       var h='';
-      skins.forEach(function(it){
-        var isCur=p.avatar===it.id;
-        h+='<div class="ava-tile'+(isCur?' cur':'')+'"><div class="ai">'+imgTag(it)+'</div><div class="an">'+it.name+'</div>'+
-        '<div class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</div>'+
-        (isCur?'<span style="font-size:12px;font-weight:bold;color:#1b7a1b">✓ Отмечен</span><button class="btn small" onclick="markSkin(null)">✕ Снять</button>'
-        :'<button class="btn small" onclick="markSkin(\''+it.id+'\')">⭐ Отметить</button>')+'</div>';
+      ids.forEach(function(it){
+        var curMark=(mm.avatar===it.id)?' cur':'';
+        h+='<div class="ava-tile'+curMark+'" onclick="markSkin(\''+it.id+'\')"><div class="ai">'+imgTag(it)+'</div><div class="an">'+it.name+'</div></div>';
       });
-      g.innerHTML=h;
+      grid.innerHTML=h;
     }
   }
+}
+function markSkin(id){
+  var m=me();if(!m)return;
+  if(id===null){m.avatar=null;saveMe(m);toast('Отметка снята.');}
+  else{
+    var it=itemById(id);
+    if(!it||!m.inv[id]){sadTune();return;}
+    m.avatar=id;saveMe(m);coinSnd();toast('⭐ Скин «'+it.name+'» отмечен в профиле!');
+  }
+  renderAll();
 }
 
 function mskDate(){
@@ -1416,7 +1406,7 @@ function renderFeedList(f){
     var cls='';
     if(x.r==='impossible')cls=' tok';
     else if(x.r==='secret')cls=' sec';
-    var un=x.a?'<span class="adm" onclick="openNick('+nickIdx(x.u||'')+')" title="Открыть профиль">'+(x.u||'?')+'</span>':'👤 '+nickTag(x.u||'?');
+    var un=x.a?'<span class="adm" onclick="openNick('+nickIdx(x.u||'')+')" style="cursor:pointer">'+(x.u||'?')+'</span>':'👤 '+nickTag(x.u||'?');
     h+='<div class="feed-it'+cls+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">'+un+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
   });
   el.innerHTML=h;
@@ -1550,6 +1540,12 @@ function closeSkinChest(){
   }
 }
 function openChest(){spin('gold');}
+function rememberBest(m,it){
+  if(!it||!it.v)return;
+  if(!m.best||(it.v>(m.best.v||0))){
+    m.best={id:it.id,v:it.v,r:it.r,t:new Date().toLocaleDateString('ru-RU')};
+  }
+}
 function givePrize(it,ice,kind){
   var m=me();if(!m)return;
   var rankBefore=rankFor(m.opened||0);
@@ -1639,7 +1635,7 @@ function fromSafe(id){
 }
 
 function renderAll(){
-  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,showAdminBtn].forEach(function(f){
+  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,showAdminBtn,countOnline].forEach(function(f){
     try{f();}catch(e){}
   });
 }
@@ -1693,4 +1689,112 @@ function buildRewards(){
       var it=x.item;
       var ch=x.w/tot*100;
       var chs=it.r==='impossible'?ch.toFixed(3)+' %':(ch>=10?ch.toFixed(1):ch.toFixed(2))+' %';
-      h+='<tr class="'+(
+      h+='<tr class="'+(it.r==='impossible'?'tok':(it.r==='secret'?'sec':''))+'"><td>'+it.name+'</td><td><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></td><td>'+chs+'</td><td>'+(it.v?vbIcon()+' '+
+function buildRewards(){
+  function table(tbodyId,list){
+    var tot=0;list.forEach(function(x){tot+=x.w;});
+    var h='';
+    list.forEach(function(x){
+      var it=x.item;
+      var ch=x.w/tot*100;
+      var chs=it.r==='impossible'?ch.toFixed(3)+' %':(ch>=10?ch.toFixed(1):ch.toFixed(2))+' %';
+      h+='<tr class="'+(it.r==='impossible'?'tok':(it.r==='secret'?'sec':''))+'"><td>'+it.name+'</td><td><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></td><td>'+chs+'</td><td>'+(it.v?vbIcon()+' '+fmt(it.v):'—')+'</td></tr>';
+    });
+    var b=document.getElementById(tbodyId);if(b)b.innerHTML=h;
+  }
+  table('rewBody',wheelList('gold'));
+  table('iceRewBody',wheelList('ice'));
+  table('lamaRewBody',wheelList('lama'));
+  table('skinRewBody',wheelList('skin'));
+}
+
+function showImgs(){
+  var h='';
+  EXTRA.forEach(function(x){
+    h+='<div class="imgrow"><span>'+x.key+'</span><span class="'+(resolved[x.key]?'ok':'no')+'">'+(resolved[x.key]?'✓ '+resolved[x.key]:'✗ '+x.names[0]+'.png')+'</span></div>';
+  });
+  NFTS.forEach(function(n){
+    h+='<div class="imgrow"><span>NFT: '+n.name+'</span><span class="'+(nftGif[n.id]?'ok':'no')+'">'+(nftGif[n.id]?'✓ '+nftGif[n.id]:'✗ images/vbucks_nft.gif')+'</span></div>';
+  });
+  ITEMS.forEach(function(it){
+    h+='<div class="imgrow"><span>'+it.name+'</span><span class="'+(resolved[it.id]?'ok':'no')+'">'+(resolved[it.id]?'✓ '+resolved[it.id]:'✗ '+it.imgs[0]+'.png')+'</span></div>';
+  });
+  h+='<div style="margin-top:10px;font-size:12px;color:#8a6a1f">Все фото — в папку images. Проверяй статусы выше!</div>';
+  document.getElementById('imgList').innerHTML=h;
+  document.getElementById('imgPanel').style.display='flex';
+}
+function hideImgs(){document.getElementById('imgPanel').style.display='none';}
+
+var DEADLINE=new Date('2027-01-14T23:59:00');
+setInterval(function(){
+  var el=document.getElementById('iceTimer');if(!el)return;
+  var d=DEADLINE-new Date();
+  if(d<=0){el.textContent='Событие завершено! ❄️';document.getElementById('iceBtn').disabled=true;return;}
+  var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),mi=Math.floor(d%86400000/60000),s=Math.floor(d%60000/1000);
+  el.textContent='До удаления события: '+days+' дн '+h+' ч '+mi+' мин '+s+' сек';
+},1000);
+function snow(){
+  var tab=document.getElementById('tab-ice');
+  for(var i=0;i<34;i++){
+    var f=document.createElement('span');f.className='snow';f.textContent='❄';
+    f.style.left=(Math.random()*100)+'%';
+    f.style.animationDuration=(4+Math.random()*7)+'s';
+    f.style.animationDelay=(-Math.random()*8)+'s';
+    f.style.fontSize=(10+Math.random()*14)+'px';
+    f.style.opacity=0.5+Math.random()*0.5;
+    tab.appendChild(f);
+  }
+}
+
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function beep(f,d,type,vol,delay){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=vol||0.12;o.connect(g);g.connect(c.destination);var t=c.currentTime+(delay||0);g.gain.setValueAtTime(vol||0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.start(t);o.stop(t+d);}
+function tickSnd(){beep(1100,0.03,'square',0.04);}
+function clickSnd(){beep(620,0.06,'square',0.08);}
+function coinSnd(){beep(1567,0.08,'triangle',0.14);beep(2093,0.14,'triangle',0.14,0.09);}
+function buySnd(){beep(880,0.1,'triangle',0.14);beep(1319,0.16,'triangle',0.14,0.1);}
+function winTune(){[523,659,784,1047].forEach(function(f,i){beep(f,0.16,'triangle',0.15,i*0.12);});}
+function sadTune(){beep(330,0.18,'sine',0.1);beep(262,0.25,'sine',0.1,0.18);}
+function fanfare(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){beep(f,0.22,'triangle',0.18,i*0.16);});beep(1568,0.5,'triangle',0.2,1.15);}
+function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle',0.16,i*0.13);});}
+
+(function(){
+  rememberRef();
+  var pr=storedRef();
+  if(pr){
+    var note=document.getElementById('refNote');
+    note.textContent='🖼️ Ты пришёл по приглашению от '+pr+'! Зарегистрируйся — и получите NFT оба!';
+    note.style.display='block';
+    authMode('reg');
+  }
+  try{
+    var nick=localStorage.getItem('fts_cur');
+    var u=getUsers();
+    if(nick&&u[nick]){enter(nick);}else{document.getElementById('auth').style.display='block';}
+  }catch(e){document.getElementById('auth').style.display='block';}
+  buildStrip(document.getElementById('stripGold'),wheelList('gold').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripIce'),wheelList('ice').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripLama'),wheelList('lama').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripSkin'),wheelList('skin').map(function(x){return x.item;}));
+  document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
+  buildRewards();
+  initFeed();
+  cloudWatchPlayers();
+  watchTrades();
+  snow();
+  preload();
+  built=true;
+  try{enableBtns();}catch(e){}
+  window.addEventListener('beforeunload',flushTime);
+  var centerHack=setInterval(function(){
+    ['stripGold','stripIce','stripLama','stripSkin'].forEach(function(id){
+      var el=document.getElementById(id);
+      var per=parseInt(el.dataset.per||ITEMS.length,10);
+      var vw=el.parentNode.offsetWidth;
+      if(vw>0)el.style.transform='translateX('+centerOf(5*per,vw)+'px)';
+    });
+  },300);
+})();
+</script>
+</body>
+</html>
