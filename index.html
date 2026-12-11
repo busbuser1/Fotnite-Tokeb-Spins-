@@ -29,6 +29,7 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 .feed-it .fn{font-weight:bold;color:#5a4208}
 .feed-it .fv{color:#7a5a10;font-weight:bold;margin-top:2px}
 .feed-it .fu{color:#8a6a1f;margin-top:3px}
+.feed-it .fu .adm{display:inline-block;background:#2b6ea8;color:#fff;border-radius:6px;padding:1px 6px;font-weight:bold}
 .feed-it .rk{color:#7a5a10;font-weight:bold}
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
 .feed-empty{font-size:12px;color:#8a6a1f;padding:8px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:8px}
@@ -178,6 +179,8 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 #admPlayer{padding:8px;border:2px solid #8a6a1f;border-radius:8px;font-size:15px;background:#fffbe9}
 #admAmount{width:120px;padding:8px;border:2px solid #c9a23a;border-radius:8px;font-size:15px;background:#fffbe9}
 .adm-stat{font-size:14px}
+.adm-on{color:#1b7a1b;font-weight:bold}
+.adm-off{color:#8a8a8a;font-weight:bold}
 #imgPanel{position:fixed;inset:0;background:rgba(30,20,0,.55);display:none;z-index:50;align-items:center;justify-content:center}
 #imgPanel .panel{background:#fffbe9;border:3px solid #8a6a1f;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow:auto;padding:18px}
 #imgPanel h3{color:#7a5a10;margin-bottom:10px}
@@ -353,7 +356,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 
       <section class="tab" id="tab-admin">
         <h2>🛠 Админ-панель</h2>
-        <div class="lvlinfo adm-stat">Ты вошёл как администратор. Выбери игрока и управляй им.</div>
+        <div class="lvlinfo adm-stat">Ты вошёл как администратор. Выбери игрока по нику и управляй им. Все данные обновляются в реальном времени.</div>
         <div class="adm-row" style="margin-top:0">
           <select id="admPlayer" onchange="renderAdmInfo()"></select>
           <button class="btn small" onclick="refreshAdmPlayers()">Обновить список</button>
@@ -461,7 +464,7 @@ function rankFor(opened){
   return r.n;
 }
 
-/* ============ FIREBASE (лента активностей) ============ */
+/* ============ FIREBASE (лента активностей и профили игроков) ============ */
 var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
 var fbDB=null;
 try{
@@ -470,6 +473,28 @@ try{
     fbDB=firebase.database();
   }
 }catch(e){fbDB=null;}
+
+/* --- облачное хранилище профилей (для админ-панели) --- */
+var cloudPlayers={};
+function fbKey(n){return String(n).replace(/[.$#\[\]\/]/g,'_');}
+function cloudSave(nick,m){
+  if(!fbDB)return;
+  try{
+    m.nm=nick;
+    m.lastSeen=Date.now();
+    fbDB.ref('players/'+fbKey(nick)).set(m);
+  }catch(e){}
+}
+function cloudWatchPlayers(){
+  if(!fbDB)return;
+  try{
+    fbDB.ref('players').on('value',function(s){
+      cloudPlayers=s.val()||{};
+      var tab=document.getElementById('tab-admin');
+      if(tab&&tab.className.indexOf('act')>=0)refreshAdmPlayers();
+    });
+  }catch(e){}
+}
 
 var resolved={}, vbURL=null, nftGif={}, built=false, cur=null, spinning={gold:false,ice:false}, curTab='wheel';
 var STEP=118, spinDur=4200;
@@ -521,26 +546,62 @@ function awardInviter(){
 var ADMIN_NICKS=['bus_buser'];
 function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
 function showAdminBtn(){var ab=document.getElementById('btnAdmin');if(ab)ab.style.display=isAdmin()?'':'none';}
+/* Источник игроков: облачные профили (если есть сеть), иначе локальные */
+function admPlayers(){
+  if(fbDB&&Object.keys(cloudPlayers).length)return cloudPlayers;
+  return getUsers();
+}
+function admGet(nick){
+  if(fbDB&&cloudPlayers[fbKey(nick)])return cloudPlayers[fbKey(nick)];
+  return getUsers()[nick]||null;
+}
+/* Изменение игрока: пишем и в облако, и в локальную копию */
+function admMutate(nick,fn){
+  var m=null;
+  if(fbDB&&cloudPlayers[fbKey(nick)])m=cloudPlayers[fbKey(nick)];
+  else{var u0=getUsers();if(!u0[nick])return false;m=u0[nick];}
+  m=JSON.parse(JSON.stringify(m));
+  fn(m);
+  if(fbDB){try{cloudSave(nick,m);}catch(e){}}
+  var u=getUsers();
+  if(u[nick]){u[nick]=JSON.parse(JSON.stringify(m));saveUsers(u);}
+  return true;
+}
 function refreshAdmPlayers(){
   var sel=document.getElementById('admPlayer');if(!sel)return;
-  var u=getUsers(),h='';
-  Object.keys(u).forEach(function(n){h+='<option'+(n===cur?' selected':'')+'>'+n+'</option>';});
+  var src=admPlayers(),names=[];
+  Object.keys(src).forEach(function(k){
+    var m=src[k];
+    if(!m)return;
+    names.push(m.nm||k);
+  });
+  names=names.filter(function(n,i,a){return a.indexOf(n)===i;}).sort();
+  var h='';
+  names.forEach(function(n){h+='<option'+(n===cur?' selected':'')+'>'+n+'</option>';});
   sel.innerHTML=h||'<option>— нет игроков —</option>';
   renderAdmInfo();
 }
 function admTarget(){var sel=document.getElementById('admPlayer');return sel?sel.value:null;}
 function renderAdmInfo(){
   var el=document.getElementById('admInfo');if(!el)return;
-  var t=admTarget(),u=getUsers();
-  if(!t||!u[t]){el.textContent='Игрок не выбран.';return;}
-  var m=u[t];
+  var t=admTarget();
+  if(!t){el.textContent='Игрок не выбран.';return;}
+  var m=admGet(t);
+  if(!m){el.textContent='Игрок не найден.';return;}
   var nft=(m.nfts&&m.nfts['nft_vbucks']>0)?'есть ✓':'нет';
-  el.innerHTML='<b>'+t+'</b>: 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' ('+fmt(m.xp||0)+' XP) · 🎁 сундуков: '+fmt(m.opened||0)+' · 🖼️ NFT: '+nft+' · ⏱️ на сайте: '+fmtTime(m.playSec||0);
+  var online=m.lastSeen&&(Date.now()-m.lastSeen<120000);
+  el.innerHTML='<b>'+t+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' ('+fmt(m.xp||0)+' XP) · 🎁 сундуков: '+fmt(m.opened||0)+' · 🖼️ NFT: '+nft+' · ⏱️ на сайте: '+fmtTime(m.playSec||0);
 }
-function admAddBal(){var t=admTarget(),u=getUsers();if(!t||!u[t])return;var n=parseInt(document.getElementById('admAmount').value)||0;u[t].bal=(u[t].bal||0)+n;saveUsers(u);buySnd();toast('💰 '+t+': начислено '+fmt(n)+' в-баксов');renderAdmInfo();renderAll();}
-function admSetBal(){var t=admTarget(),u=getUsers();if(!t||!u[t])return;var n=parseInt(document.getElementById('admAmount').value)||0;u[t].bal=n;saveUsers(u);coinSnd();toast('🎯 '+t+': баланс установлен на '+fmt(n));renderAdmInfo();renderAll();}
-function admAddXp(n){var t=admTarget(),u=getUsers();if(!t||!u[t])return;u[t].xp=(u[t].xp||0)+n;saveUsers(u);lvlUpSnd();toast('⭐ '+t+': +'+n+' XP');renderAdmInfo();renderAll();}
-function admGiveNft(){var t=admTarget(),u=getUsers();if(!t||!u[t])return;var m=u[t];m.nfts=m.nfts||{};if((m.nfts['nft_vbucks']||0)>0){toast(t+' уже имеет эту NFT.');return;}m.nfts['nft_vbucks']=1;saveUsers(u);fanfare();toast('🖼️ NFT V-Bucks выдана: '+t);renderAdmInfo();renderAll();}
+function admAddBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=(m.bal||0)+n;});buySnd();toast('💰 '+t+': начислено '+fmt(n)+' в-баксов');renderAdmInfo();renderAll();}
+function admSetBal(){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}var n=parseInt(document.getElementById('admAmount').value)||0;admMutate(t,function(m){m.bal=n;});coinSnd();toast('🎯 '+t+': баланс установлен на '+fmt(n));renderAdmInfo();renderAll();}
+function admAddXp(n){var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}admMutate(t,function(m){m.xp=(m.xp||0)+n;});lvlUpSnd();toast('⭐ '+t+': +'+n+' XP');renderAdmInfo();renderAll();}
+function admGiveNft(){
+  var t=admTarget();if(!t||!admGet(t)){toast('Игрок не выбран.');return;}
+  var m=admGet(t);
+  if(m.nfts&&m.nfts['nft_vbucks']>0){toast(t+' уже имеет эту NFT.');return;}
+  admMutate(t,function(x){x.nfts=x.nfts||{};x.nfts['nft_vbucks']=1;});
+  fanfare();toast('🖼️ NFT V-Bucks выдана: '+t);renderAdmInfo();
+}
 
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
@@ -598,6 +659,7 @@ document.getElementById('aGo').onclick=function(){
       clearRef();
     }
     saveUsers(u);
+    cloudSave(nick,u[nick]);
   }else{
     if(!u[nick]){err.textContent='Такого игрока нет. Зарегистрируйся!';return;}
     if(u[nick].pass!==p){err.textContent='Неверный пароль.';return;}
@@ -605,10 +667,17 @@ document.getElementById('aGo').onclick=function(){
   localStorage.setItem('fts_cur',nick);enter(nick);
   if(gotRefNft){setTimeout(function(){showNftGet('NFT V-Bucks');},600);}
 };
-function enter(nick){cur=nick;document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('hello').textContent='Привет, '+nick+'!';renderAll();showTab('wheel');}
+function enter(nick){
+  cur=nick;
+  document.getElementById('auth').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('hello').textContent='Привет, '+nick+'!';
+  var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}
+  renderAll();showTab('wheel');
+}
 function logout(){flushTime();localStorage.removeItem('fts_cur');cur=null;stopAir();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
 function me(){var u=getUsers();return u[cur];}
-function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);}
+function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);cloudSave(cur,m);}
 
 /* --- вкладки с блокировкой по уровню --- */
 function showTab(t){
@@ -696,14 +765,14 @@ function startTime(){
     if(!cur)return;
     var m=me();if(!m)return;
     m.playSec=(m.playSec||0)+1;
-    if(m.playSec%15===0)saveMe(m);
+    if(m.playSec%15===0){m.lastSeen=Date.now();saveMe(m);}
     var t=document.getElementById('tmVal');
     if(t)t.textContent=fmtTime(m.playSec);
   },1000);
 }
 function flushTime(){
   if(!cur)return;
-  var m=me();if(m)saveMe(m);
+  var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}
 }
 
 /* --- daily airdrop --- */
@@ -928,7 +997,7 @@ function saveFeed(f){try{localStorage.setItem('fts_feed',JSON.stringify(f));}cat
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
 function pushFeed(it){
   var m=me();
-  var entry={n:it.name,r:it.r,v:it.v,u:cur,rk:m?rankFor(m.opened||0):'',t:new Date().toLocaleTimeString('ru-RU')};
+  var entry={n:it.name,r:it.r,v:it.v,u:cur,a:isAdmin()?1:0,rk:m?rankFor(m.opened||0):'',t:new Date().toLocaleTimeString('ru-RU')};
   if(fbDB){try{fbDB.ref('feed').push(entry);}catch(e){}return;}
   var f=getFeed();f.unshift(entry);if(f.length>30)f=f.slice(0,30);saveFeed(f);renderFeedList(f);
 }
@@ -955,7 +1024,8 @@ function renderFeedList(f){
     if(!x||!x.n)return;
     var rc=(x.r&&RAR[x.r])?RAR[x.r].c:'#8a8a8a';
     var rn=(x.r&&RAR[x.r])?RAR[x.r].n:'—';
-    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">👤 '+(x.u||'?')+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
+    var un=x.a?'<span class="adm">'+(x.u||'?')+'</span>':'👤 '+(x.u||'?');
+    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">'+un+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
   });
   el.innerHTML=h;
 }
@@ -1229,6 +1299,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   buildStrip(document.getElementById('stripIce'));
   buildRewards();
   initFeed();
+  cloudWatchPlayers();
   snow();
   preload();
   built=true;
@@ -1245,5 +1316,4 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
-
 
