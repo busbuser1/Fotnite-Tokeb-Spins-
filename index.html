@@ -17,7 +17,16 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 #auth input{width:100%;padding:10px;margin-bottom:10px;border:2px solid #c9a23a;border-radius:8px;font-size:15px;background:#fffbe9}
 #auth .err{color:#b00020;font-size:13px;min-height:16px;margin-bottom:6px}
 #auth .go{width:100%;padding:11px;border:none;border-radius:8px;background:linear-gradient(180deg,#ffd75e,#d9a521);font-weight:bold;font-size:16px;cursor:pointer;color:#3a2600;border:2px solid #8a6a1f}
-#app{display:none;max-width:980px;margin:0 auto;padding:14px}
+#app{display:none;max-width:1280px;margin:0 auto;padding:14px}
+.main-wrap{display:flex;gap:14px;align-items:flex-start}
+.feed{width:260px;flex:none;background:rgba(255,250,230,.92);border:3px solid #8a6a1f;border-radius:14px;padding:12px;position:sticky;top:12px;max-height:82vh;overflow:auto}
+.feed h3{color:#7a5a10;font-size:16px;margin-bottom:10px}
+.feed-it{background:#fffbe9;border:2px solid #d9b95c;border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:12px}
+.feed-it .fn{font-weight:bold;color:#5a4208}
+.feed-it .fv{color:#7a5a10;font-weight:bold;margin-top:2px}
+.feed-it .fu{color:#8a6a1f;margin-top:3px}
+.feed-empty{font-size:12px;color:#8a6a1f;padding:8px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:8px}
+.maincol{flex:1;min-width:0}
 header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,250,230,.92);border:3px solid #8a6a1f;border-radius:14px;padding:10px 14px;margin-bottom:12px}
 header.top .logo{font-weight:bold;font-size:20px;color:#7a5a10}
 .hello{font-size:14px;color:#5a4208}
@@ -41,6 +50,8 @@ h2{color:#7a5a10;margin-bottom:12px}
 .shake{animation:shake .12s linear 7}
 @keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
 .cnt{margin-top:10px;font-size:15px;font-weight:bold;color:#7a5a10}
+.auto-row{margin-top:8px;display:inline-flex;align-items:center;gap:8px;background:#fff6d8;border:2px solid #c9a23a;border-radius:10px;padding:7px 14px;font-weight:bold;color:#5a4208}
+.auto-row input{transform:scale(1.3);cursor:pointer}
 .wheel-zone{margin-top:16px}
 .wheel-view{position:relative;overflow:hidden;border:3px solid #8a6a1f;border-radius:12px;background:#fff6d8;height:170px}
 .needle{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #c62828;z-index:5}
@@ -85,6 +96,19 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 .inv-info .pr{font-size:13px;color:#7a5a10;margin-top:2px;font-weight:bold}
 .hist{margin-top:14px;font-size:13px;color:#5a4208}
 .hist b{color:#7a5a10}
+.shop-card{display:flex;align-items:center;gap:14px;background:#fffbe9;border:2px solid #d9b95c;border-radius:12px;padding:14px;margin-bottom:12px}
+.shop-card .ic{font-size:40px}
+.shop-card .info{flex:1}
+.shop-card .nm{font-weight:bold;font-size:16px;color:#5a4208}
+.shop-card .ds{font-size:13px;color:#8a6a1f;margin-top:4px}
+.shop-card .prc{font-weight:bold;font-size:16px;color:#7a5a10;margin-top:6px}
+.safe-panel{background:#fffbe9;border:2px solid #d9b95c;border-radius:12px;padding:14px;margin-top:14px}
+.safe-cap{background:#f5e3ae;border:2px solid #c9a23a;border-radius:8px;height:22px;position:relative;margin-bottom:12px;overflow:hidden}
+.safe-cap .fill{height:100%;background:linear-gradient(90deg,#ffd75e,#d9a521)}
+.safe-cap .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:#3a2600}
+.safe-it{display:flex;align-items:center;gap:10px;background:#fff6d8;border:2px solid #d9b95c;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px}
+.safe-it .si{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.safe-it .si img{max-width:100%;max-height:100%;object-fit:contain}
 #imgPanel{position:fixed;inset:0;background:rgba(30,20,0,.55);display:none;z-index:50;align-items:center;justify-content:center}
 #imgPanel .panel{background:#fffbe9;border:3px solid #8a6a1f;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow:auto;padding:18px}
 #imgPanel h3{color:#7a5a10;margin-bottom:10px}
@@ -96,6 +120,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 #jack .big{font-size:44px;color:#3a2600;font-weight:bold;text-shadow:0 2px 0 #fff}
 #jack .sub2{font-size:20px;color:#5a4208;margin-top:10px}
 .empty-note{color:#8a6a1f;font-size:14px;padding:14px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:10px}
+@media(max-width:900px){.main-wrap{flex-direction:column}.feed{width:100%;position:static;max-height:300px}}
 </style>
 </head>
 <body>
@@ -115,67 +140,109 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 </div>
 
 <div id="app">
-  <header class="top">
-    <span class="logo">Fortnite Token Spins</span>
-    <span class="hello" id="hello"></span>
-    <div class="stat">🎁 Открыто: <span id="cntVal">0</span></div>
-    <div class="balance"><span id="balIc"></span><span id="balVal">0</span></div>
-    <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
-    <button class="btn small" onclick="logout()">Выйти</button>
-  </header>
+  <div class="main-wrap">
 
-  <nav class="tabs">
-    <button class="act" data-t="wheel" onclick="showTab('wheel')">Рулетка🛞</button>
-    <button data-t="inv" onclick="showTab('inv')">Инвентарь</button>
-    <button data-t="rew" onclick="showTab('rew')">Награды</button>
-    <button data-t="ice" onclick="showTab('ice')">❄️ Новый год</button>
-  </nav>
+    <aside class="feed">
+      <h3>🔥 Активности</h3>
+      <div id="feedList"></div>
+    </aside>
 
-  <section class="tab act" id="tab-wheel">
-    <h2>Открой сундук и крути колесо!</h2>
-    <div class="chest-wrap">
-      <div class="chest-box" id="chestBox">
-        <span class="chest-emoji" id="chestEmoji">🎁</span>
-        <img id="chestImg" style="display:none" alt="Сундук">
-        <img id="chestOpenImg" style="display:none" alt="Открытый сундук">
-      </div>
-      <div style="margin-top:14px"><button class="btn" id="openBtn" disabled onclick="openChest()">Открыть сундук</button></div>
-      <div class="cnt" id="cntGold">Открыто сундуков: 0</div>
+    <div class="maincol">
+      <header class="top">
+        <span class="logo">Fortnite Token Spins</span>
+        <span class="hello" id="hello"></span>
+        <div class="stat">🎁 Открыто: <span id="cntVal">0</span></div>
+        <div class="balance"><span id="balIc"></span><span id="balVal">0</span></div>
+        <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
+        <button class="btn small" onclick="logout()">Выйти</button>
+      </header>
+
+      <nav class="tabs">
+        <button class="act" data-t="wheel" onclick="showTab('wheel')">Рулетка🛞</button>
+        <button data-t="inv" onclick="showTab('inv')">Инвентарь</button>
+        <button data-t="rew" onclick="showTab('rew')">Награды</button>
+        <button data-t="shop" onclick="showTab('shop')">Магазин</button>
+        <button data-t="ice" onclick="showTab('ice')">❄️ Новый год</button>
+      </nav>
+
+      <section class="tab act" id="tab-wheel">
+        <h2>Открой сундук и крути колесо!</h2>
+        <div class="chest-wrap">
+          <div class="chest-box" id="chestBox">
+            <span class="chest-emoji" id="chestEmoji">🎁</span>
+            <img id="chestImg" style="display:none" alt="Сундук">
+            <img id="chestOpenImg" style="display:none" alt="Открытый сундук">
+          </div>
+          <div style="margin-top:14px"><button class="btn" id="openBtn" disabled onclick="openChest()">Открыть сундук</button></div>
+          <div id="autoRow" class="auto-row" style="display:none">
+            <label><input type="checkbox" id="autoChk"> ⚙️ Автопрокрутка</label>
+          </div>
+          <div class="cnt" id="cntGold">Открыто сундуков: 0</div>
+        </div>
+        <div class="wheel-zone">
+          <div class="wheel-view" id="wheelView"><div class="needle"></div><div class="strip" id="stripGold"></div></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-inv">
+        <h2>Инвентарь</h2>
+        <div id="invList"></div>
+        <div class="hist" id="hist"></div>
+      </section>
+
+      <section class="tab" id="tab-rew">
+        <h2>Награды сундука</h2>
+        <table class="rew">
+          <thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead>
+          <tbody id="rewBody"></tbody>
+        </table>
+      </section>
+
+      <section class="tab" id="tab-shop">
+        <h2>🛒 Магазин</h2>
+        <div class="shop-card">
+          <div class="ic">⚙️</div>
+          <div class="info">
+            <div class="nm">Автопрокрутка</div>
+            <div class="ds">После покупки у сундука появится ползунок. Включишь — сундук будет открываться сам, без остановки.</div>
+            <div class="prc" id="autoPrice"></div>
+          </div>
+          <button class="btn" id="buyAutoBtn" onclick="buyAuto()">Купить</button>
+        </div>
+        <div class="shop-card">
+          <div class="ic">🔐</div>
+          <div class="info">
+            <div class="nm">Сейф</div>
+            <div class="ds">Хранилище для ценных предметов. Вместимость — до 50 предметов. Предметы в сейфе нельзя продать случайно.</div>
+            <div class="prc" id="safePrice"></div>
+          </div>
+          <button class="btn" id="buySafeBtn" onclick="buySafe()">Купить</button>
+        </div>
+        <div class="safe-panel" id="safePanel" style="display:none">
+          <h3 style="color:#7a5a10;margin-bottom:10px">🔐 Твой сейф</h3>
+          <div class="safe-cap"><div class="fill" id="safeFill" style="width:0%"></div><div class="txt" id="safeTxt">0 / 50</div></div>
+          <div id="safeList"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-ice">
+        <h2>❄️ Новогоднее событие: Ледяное колесо!</h2>
+        <div class="timer" id="iceTimer">До удаления события: …</div>
+        <div class="chest-wrap" style="margin-top:6px">
+          <div class="chest-box">
+            <span class="chest-emoji" id="iceEmoji">🧊</span>
+            <img id="iceChestImg" style="display:none" alt="Ледяной сундук">
+          </div>
+          <div style="margin-top:14px"><button class="btn" id="iceBtn" disabled onclick="spin('ice')">Открыть ледяной сундук</button></div>
+          <div class="cnt" id="cntIce">Открыто сундуков: 0</div>
+        </div>
+        <div class="wheel-zone">
+          <div class="wheel-view" id="wheelViewIce"><div class="needle"></div><div class="strip" id="stripIce"></div></div>
+        </div>
+      </section>
     </div>
-    <div class="wheel-zone">
-      <div class="wheel-view" id="wheelView"><div class="needle"></div><div class="strip" id="stripGold"></div></div>
-    </div>
-  </section>
 
-  <section class="tab" id="tab-inv">
-    <h2>Инвентарь</h2>
-    <div id="invList"></div>
-    <div class="hist" id="hist"></div>
-  </section>
-
-  <section class="tab" id="tab-rew">
-    <h2>Награды сундука</h2>
-    <table class="rew">
-      <thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead>
-      <tbody id="rewBody"></tbody>
-    </table>
-  </section>
-
-  <section class="tab" id="tab-ice">
-    <h2>❄️ Новогоднее событие: Ледяное колесо!</h2>
-    <div class="timer" id="iceTimer">До удаления события: …</div>
-    <div class="chest-wrap" style="margin-top:6px">
-      <div class="chest-box">
-        <span class="chest-emoji" id="iceEmoji">🧊</span>
-        <img id="iceChestImg" style="display:none" alt="Ледяной сундук">
-      </div>
-      <div style="margin-top:14px"><button class="btn" id="iceBtn" disabled onclick="spin('ice')">Открыть ледяной сундук</button></div>
-      <div class="cnt" id="cntIce">Открыто сундуков: 0</div>
-    </div>
-    <div class="wheel-zone">
-      <div class="wheel-view" id="wheelViewIce"><div class="needle"></div><div class="strip" id="stripIce"></div></div>
-    </div>
-  </section>
+  </div>
 </div>
 
 <div id="imgPanel" onclick="if(event.target===this)hideImgs()">
@@ -221,6 +288,8 @@ var ITEMS=[
 ];
 var EXTRA=[{key:'chest',names:['chest','сундук','chest_closed']},{key:'chest_open',names:['chest_open','chest_opened','open_chest','сундук_открытый']},{key:'vbucks',names:['vbucks','вбакс','vbucks_icon']}];
 var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','PNG.png','JPG.png','jfif','jfif.png','avif','bmp'];
+var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50;
+var FEED_IDS=['battle_pass','glider_trevis','anril','token'];
 var resolved={}, vbURL=null, built=false, cur=null, spinning={gold:false,ice:false};
 var STEP=118, spinDur=4200;
 
@@ -257,7 +326,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0};saveUsers(u);
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,own:{},safe:{}};saveUsers(u);
   }else{
     if(!u[nick]){err.textContent='Такого игрока нет. Зарегистрируйся!';return;}
     if(u[nick].pass!==p){err.textContent='Неверный пароль.';return;}
@@ -275,6 +344,26 @@ function showTab(t){
   var ss=document.querySelectorAll('section.tab');for(var j=0;j<ss.length;j++)ss[j].className='tab'+(ss[j].id==='tab-'+t?' act':'');
 }
 
+/* --- feed (активности) --- */
+function getFeed(){try{return JSON.parse(localStorage.getItem('fts_feed')||'[]');}catch(e){return[];}}
+function saveFeed(f){localStorage.setItem('fts_feed',JSON.stringify(f));}
+function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
+function pushFeed(it){
+  var f=getFeed();
+  f.unshift({n:it.name,r:it.r,v:it.v,u:cur,t:new Date().toLocaleTimeString('ru-RU')});
+  if(f.length>30)f=f.slice(0,30);
+  saveFeed(f);renderFeed();
+}
+function renderFeed(){
+  var f=getFeed(),el=document.getElementById('feedList');
+  if(!f.length){el.innerHTML='<div class="feed-empty">Пока никто не выбил редкий предмет. Крути колесо!</div>';return;}
+  var h='';
+  f.forEach(function(x){
+    h+='<div class="feed-it"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+RAR[x.r].c+'">'+RAR[x.r].n+'</span> '+vbIcon()+' '+fmt(x.v)+'</div><div class="fu">👤 '+x.u+' · '+x.t+'</div></div>';
+  });
+  el.innerHTML=h;
+}
+
 /* --- wheel --- */
 function cardHTML(it){return '<div class="cimg">'+imgTag(it)+'</div><div class="cname">'+it.name+'</div><div class="cval">'+(it.v?vbIcon()+fmt(it.v):'—')+'</div>';}
 function buildStrip(el){el.innerHTML='';for(var b=0;b<12;b++){for(var j=0;j<ITEMS.length;j++){var c=document.createElement('div');c.className='card r-'+ITEMS[j].r;c.innerHTML=cardHTML(ITEMS[j]);el.appendChild(c);}}}
@@ -289,14 +378,14 @@ function spin(kind){
   var strip=kind==='gold'?document.getElementById('stripGold'):document.getElementById('stripIce');
   var view=kind==='gold'?document.getElementById('wheelView'):document.getElementById('wheelViewIce');
   buildStrip(strip);
-  var reps=12, per=ITEMS.length;
+  var per=ITEMS.length;
   var base=5*per;
   var vw=view.offsetWidth;
   strip.style.transition='none';
   strip.style.transform='translateX('+centerOf(base,vw)+'px)';
   void strip.offsetWidth;
   var winnerIdx=pickWeighted();
-  var target=(5+2+Math.floor(Math.random()*3))*per+winnerIdx;
+  var target=(7+Math.floor(Math.random()*3))*per+winnerIdx;
   var startX=centerOf(base,vw), endX=centerOf(target,vw);
   var t0=null, lastTick=-1, done=false;
   function finish(){
@@ -309,7 +398,9 @@ function spin(kind){
       spinning[kind]=false;
       if(kind==='gold')closeChest();
       enableBtns();
-      if(kind==='gold')givePrize(it);else givePrize(it,true);
+      givePrize(it,kind==='ice');
+      var ac=document.getElementById('autoChk');
+      if(kind==='gold'&&ac&&ac.checked){setTimeout(function(){spin('gold');},450);}
     },700);
   }
   function frame(ts){
@@ -349,6 +440,7 @@ function givePrize(it,ice){
     if(m.hist.length>12)m.hist.pop();
     if(it.id==='token'){jackpot();}else{winTune();}
     toast((ice?'❄️ Ледяное колесо: ':'🎁 Выигрыш: ')+it.name+(it.v?' ('+fmt(it.v)+' в-баксов)':'')+'!');
+    if(FEED_IDS.indexOf(it.id)>=0)pushFeed(it);
   }else{
     sadTune();
     toast((ice?'❄️ ':'')+'Пусто! На этот раз ничего 🙈');
@@ -359,8 +451,65 @@ function givePrize(it,ice){
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(el._h);el._h=setTimeout(function(){el.style.display='none';},3500);}
 function jackpot(){var j=document.getElementById('jack');j.style.display='flex';fanfare();setTimeout(function(){j.style.display='none';},4000);}
 
+/* --- shop --- */
+function buyAuto(){
+  var m=me();
+  if(m.own&&m.own.autopin){toast('Автопрокрутка уже куплена!');return;}
+  if(m.bal<AUTO_PRICE){toast('Не хватает в-баксов! Нужно '+fmt(AUTO_PRICE)+'.');sadTune();return;}
+  m.bal-=AUTO_PRICE;m.own=m.own||{};m.own.autopin=true;saveMe(m);
+  buySnd();toast('⚙️ Автопрокрутка куплена! Ползунок у сундука включён.');
+  document.getElementById('autoChk').checked=true;
+  renderAll();
+}
+function buySafe(){
+  var m=me();
+  if(m.own&&m.own.safe){toast('Сейф уже куплен!');return;}
+  if(m.bal<SAFE_PRICE){toast('Не хватает в-баксов! Нужно '+fmt(SAFE_PRICE)+'.');sadTune();return;}
+  m.bal-=SAFE_PRICE;m.own=m.own||{};m.own.safe=true;m.safe=m.safe||{};saveMe(m);
+  buySnd();toast('🔐 Сейф куплен! Теперь можно класть предметы из инвентаря.');
+  renderAll();
+}
+function safeTotal(m){var s=0,k;for(k in(m.safe||{}))s+=m.safe[k];return s;}
+function renderShop(){
+  var m=me();if(!m)return;
+  document.getElementById('autoPrice').innerHTML=vbIcon()+' '+fmt(AUTO_PRICE)+' в-баксов';
+  document.getElementById('safePrice').innerHTML=vbIcon()+' '+fmt(SAFE_PRICE)+' в-баксов';
+  var ab=document.getElementById('buyAutoBtn'),sb=document.getElementById('buySafeBtn');
+  var ownAuto=!!(m.own&&m.own.autopin), ownSafe=!!(m.own&&m.own.safe);
+  ab.textContent=ownAuto?'Куплено ✓':'Купить';ab.disabled=ownAuto;
+  sb.textContent=ownSafe?'Куплено ✓':'Купить';sb.disabled=ownSafe;
+  document.getElementById('autoRow').style.display=ownAuto?'inline-flex':'none';
+  document.getElementById('safePanel').style.display=ownSafe?'block':'none';
+  if(ownSafe)renderSafe();
+}
+function renderSafe(){
+  var m=me(),el=document.getElementById('safeList');if(!el)return;
+  var tot=safeTotal(m);
+  document.getElementById('safeFill').style.width=Math.min(100,tot/SAFE_MAX*100)+'%';
+  document.getElementById('safeTxt').textContent=tot+' / '+SAFE_MAX+' предметов';
+  var ids=Object.keys(m.safe||{}).filter(function(k){return m.safe[k]>0;});
+  if(!ids.length){el.innerHTML='<div class="empty-note">Сейф пуст. В инвентаре нажми «📦 В сейф», чтобы положить предмет.</div>';return;}
+  var h='';
+  ids.forEach(function(id){
+    var it=itemById(id);if(!it)return;
+    h+='<div class="safe-it"><div class="si">'+imgTag(it)+'</div><div style="flex:1"><b>'+it.name+'</b> × '+m.safe[id]+' <span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></div><button class="btn small" onclick="fromSafe(\''+id+'\')">Забрать</button></div>';
+  });
+  el.innerHTML=h;
+}
+function toSafe(id){
+  var m=me();if(!m.inv[id]||m.inv[id]<1)return;
+  if(safeTotal(m)>=SAFE_MAX){toast('Сейф полон! Максимум '+SAFE_MAX+' предметов.');sadTune();return;}
+  m.safe=m.safe||{};m.safe[id]=(m.safe[id]||0)+1;m.inv[id]--;if(m.inv[id]<=0)delete m.inv[id];
+  saveMe(m);buySnd();toast('📦 Предмет убран в сейф.');renderAll();
+}
+function fromSafe(id){
+  var m=me();if(!m.safe[id]||m.safe[id]<1)return;
+  m.safe[id]--;if(m.safe[id]<=0)delete m.safe[id];
+  m.inv[id]=(m.inv[id]||0)+1;saveMe(m);coinSnd();toast('Предмет забран из сейфа.');renderAll();
+}
+
 /* --- inventory & balance --- */
-function renderAll(){renderBal();renderCnt();renderInv();buildRewards();}
+function renderAll(){renderBal();renderCnt();renderInv();buildRewards();renderShop();renderFeed();}
 function renderBal(){var m=me();document.getElementById('balVal').textContent=fmt(m?m.bal:0);document.getElementById('balIc').innerHTML=vbIcon();}
 function renderCnt(){
   var v=me()?(me().opened||0):0;
@@ -371,23 +520,24 @@ function renderCnt(){
 function renderInv(){
   var m=me(),el=document.getElementById('invList');
   if(!m)return;
+  var ownSafe=!!(m.own&&m.own.safe);
   var ids=Object.keys(m.inv).filter(function(k){return m.inv[k]>0;});
   if(!ids.length){el.innerHTML='<div class="empty-note">Пока пусто! Открой сундук на вкладке «Рулетка🛞».</div>';}
   else{
     var h='';
     ids.forEach(function(id){
-      var it=null;for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)it=ITEMS[i];
-      if(!it)return;
+      var it=itemById(id);if(!it)return;
       var pr=Math.round(it.v*0.6);
-      h+='<div class="inv-item"><div class="iimg">'+imgTag(it)+'</div><div class="inv-info"><div class="nm">'+it.name+' × '+m.inv[id]+'</div><div class="rt"><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></div><div class="pr">Продажа: '+vbIcon()+' '+fmt(pr)+' за штуку</div></div><div style="display:flex;gap:6px"><button class="btn small" onclick="sellOne(\''+id+'\')">Продать 1</button><button class="btn small" onclick="sellAll(\''+id+'\')">Продать все</button></div></div>';
+      var safeBtn=ownSafe?'<button class="btn small" onclick="toSafe(\''+id+'\')">📦 В сейф</button>':'';
+      h+='<div class="inv-item"><div class="iimg">'+imgTag(it)+'</div><div class="inv-info"><div class="nm">'+it.name+' × '+m.inv[id]+'</div><div class="rt"><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></div><div class="pr">Продажа: '+vbIcon()+' '+fmt(pr)+' за штуку</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" onclick="sellOne(\''+id+'\')">Продать 1</button><button class="btn small" onclick="sellAll(\''+id+'\')">Продать все</button>'+safeBtn+'</div></div>';
     });
     el.innerHTML=h;
   }
   var hs=document.getElementById('hist');
   if(m.hist&&m.hist.length){var s='<b>Последние выигрыши:</b><br>';m.hist.forEach(function(x){s+='• '+x.n+(x.ice?' ❄️':'')+' — '+x.t+'<br>';});hs.innerHTML=s;}else hs.innerHTML='';
 }
-function sellOne(id){var m=me();if(!m.inv[id]||m.inv[id]<1)return;var it=null;for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)it=ITEMS[i];m.inv[id]--;m.bal+=Math.round(it.v*0.6);saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(Math.round(it.v*0.6))+' в-баксов');renderAll();}
-function sellAll(id){var m=me(),c=m.inv[id]||0;if(c<1)return;var it=null;for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)it=ITEMS[i];var sum=c*Math.round(it.v*0.6);m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum)+' в-баксов');renderAll();}
+function sellOne(id){var m=me();if(!m.inv[id]||m.inv[id]<1)return;var it=itemById(id);m.inv[id]--;m.bal+=Math.round(it.v*0.6);saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(Math.round(it.v*0.6))+' в-баксов');renderAll();}
+function sellAll(id){var m=me(),c=m.inv[id]||0;if(c<1)return;var it=itemById(id);var sum=c*Math.round(it.v*0.6);m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum)+' в-баксов');renderAll();}
 
 /* --- rewards --- */
 function buildRewards(){
@@ -444,6 +594,7 @@ function beep(f,d,type,vol,delay){var c=ac();if(!c)return;var o=c.createOscillat
 function tickSnd(){beep(1100,0.03,'square',0.04);}
 function clickSnd(){beep(620,0.06,'square',0.08);}
 function coinSnd(){beep(1567,0.08,'triangle',0.14);beep(2093,0.14,'triangle',0.14,0.09);}
+function buySnd(){beep(880,0.1,'triangle',0.14);beep(1319,0.16,'triangle',0.14,0.1);}
 function winTune(){[523,659,784,1047].forEach(function(f,i){beep(f,0.16,'triangle',0.15,i*0.12);});}
 function sadTune(){beep(330,0.18,'sine',0.1);beep(262,0.25,'sine',0.1,0.18);}
 function fanfare(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){beep(f,0.22,'triangle',0.18,i*0.16);});beep(1568,0.5,'triangle',0.2,1.15);}
@@ -456,6 +607,7 @@ function fanfare(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){beep(f
   buildStrip(document.getElementById('stripGold'));
   buildStrip(document.getElementById('stripIce'));
   buildRewards();
+  renderFeed();
   snow();
   preload();
   var centerHack=setInterval(function(){
