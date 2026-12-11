@@ -32,6 +32,7 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 .feed-it .fu .adm{display:inline-block;background:#2b6ea8;color:#fff;border-radius:10px;padding:2px 10px;font-weight:bold;box-shadow:0 2px 6px rgba(43,110,168,.4)}
 .feed-it .rk{color:#7a5a10;font-weight:bold}
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
+.feed-it.sec{background:linear-gradient(180deg,#ffeef5,#ffd9e8);border-color:#b0265a}
 .feed-empty{font-size:12px;color:#8a6a1f;padding:8px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:8px}
 .maincol{flex:1;min-width:0}
 header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,250,230,.92);border:3px solid #8a6a1f;border-radius:14px;padding:10px 14px;margin-bottom:12px}
@@ -52,6 +53,7 @@ nav.tabs button.act{background:linear-gradient(180deg,#ffd75e,#d9a521);color:#3a
 section.tab{display:none;background:rgba(255,250,230,.92);border:3px solid #8a6a1f;border-radius:0 14px 14px 14px;padding:18px;min-height:420px;position:relative;overflow:hidden}
 section.tab.act{display:block}
 h2{color:#7a5a10;margin-bottom:12px}
+h3.ll{color:#a44bfa;margin-top:24px;margin-bottom:10px}
 .btn{padding:11px 22px;border:2px solid #8a6a1f;border-radius:10px;background:linear-gradient(180deg,#ffd75e,#d9a521);font-weight:bold;font-size:16px;cursor:pointer;color:#3a2600}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.small{padding:6px 12px;font-size:13px}
@@ -98,6 +100,7 @@ table.rew{width:100%;border-collapse:collapse;background:#fffbe9}
 table.rew th,table.rew td{border:1px solid #d9b95c;padding:7px 9px;font-size:14px;text-align:left}
 table.rew th{background:#f5e3ae;color:#5a4208}
 table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:bold}
+table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
 .inv-item{display:flex;align-items:center;gap:12px;background:#fffbe9;border:2px solid #d9b95c;border-radius:10px;padding:10px;margin-bottom:10px}
 .inv-item .iimg{width:58px;height:58px;flex:none;display:flex;align-items:center;justify-content:center}
 .inv-item .iimg img{max-width:100%;max-height:100%;object-fit:contain}
@@ -267,7 +270,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
 
       <section class="tab act" id="tab-wheel">
         <h2>Открой сундук и крути колесо!</h2>
-        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз. За сундуки ты также получаешь 🏅 звания — их видно всем в ленте активностей!</div>
+        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Секретные предметы (🦙 Ламы, Кирка Левиафан) попадают в ленту активностей!</div>
         <div class="chest-wrap">
           <div class="chest-box" id="chestBox">
             <span class="chest-emoji" id="chestEmoji">🎁</span>
@@ -297,6 +300,11 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
           <thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead>
           <tbody id="rewBody"></tbody>
         </table>
+        <h3 class="ll">🦙 Шансы рулетки с ламами (в магазине)</h3>
+        <table class="rew">
+          <thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead>
+          <tbody id="lamaRewBody"></tbody>
+        </table>
       </section>
 
       <section class="tab" id="tab-shop">
@@ -323,6 +331,20 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
           <h3 style="color:#7a5a10;margin-bottom:10px">🔐 Твой сейф</h3>
           <div class="safe-cap"><div class="fill" id="safeFill" style="width:0%"></div><div class="txt" id="safeTxt">0 / 50</div></div>
           <div id="safeList"></div>
+        </div>
+
+        <h3 class="ll">🦙 Рулетка с ламами</h3>
+        <div class="lvlinfo">Один прокрут — <b id="lamaPriceTxt"></b> в-баксов. Пусто выпадает чаще всего. Из лам: <b>Лама Нету</b> (900), <b>Лама Золотая</b> (1200), <b>Лама Золотисто-Серебряная</b> (1500), <b>Лама Переливающаяся</b> (1800), <b>Лама Золотисто-Цветная</b> (2400, секретная!).</div>
+        <div class="chest-wrap">
+          <div class="chest-box" id="lamaBox">
+            <span class="chest-emoji" id="lamaEmoji">🦙</span>
+            <img id="lamaImg" style="display:none" alt="Лама">
+          </div>
+          <div style="margin-top:14px"><button class="btn" id="lamaBtn" onclick="spin('lama')">🦙 Прокрутить за 1500</button></div>
+          <div class="cnt" id="cntLama">Прокручено лам: 0</div>
+        </div>
+        <div class="wheel-zone">
+          <div class="wheel-view" id="wheelViewLama"><div class="needle"></div><div class="strip" id="stripLama"></div></div>
         </div>
       </section>
 
@@ -426,7 +448,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         <div class="cmd-hint">
           <b>Команды:</b><br>
           <code>/выдать 1000 в-баксов Ник</code> — начислить в-баксы<br>
-          <code>/выдать Кирка Гольф Ник</code> — выдать предмет<br>
+          <code>/выдать Кирка Гольф Ник</code> — выдать предмет (можно и ламу: <code>/выдать Лама Золотая Ник</code>)<br>
           <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
           <code>/выдать 100 XP Ник</code> — начислить опыт
         </div>
@@ -474,7 +496,7 @@ var ITEMS=[
 {id:'pick_star',name:'Кирка Жезл Звезды',r:'uncommon',v:500,w:4,e:'✨',imgs:['pick_star','wand','star_wand','pick_wand','star','zvezd','zhezl']},
 {id:'pick_eye',name:'Кирка Всевидящее око',r:'uncommon',v:500,w:4,e:'👁️',imgs:['pick_eye','eye','oko']},
 {id:'pick_golf',name:'Кирка Гольф',r:'uncommon',v:500,w:4,e:'⛳',imgs:['pick_golf','golf']},
-{id:'pick_leviathan',name:'Кирка Левиафан',r:'secret',v:1600,w:1.5,e:'🐉',imgs:['pick_leviathan','leviathan','левиафан']},
+{id:'pick_leviathan',name:'Кирка Левиафан',r:'secret',v:1600,w:1,e:'🐉',imgs:['pick_leviathan','leviathan','левиафан']},
 {id:'sp_leshiy',name:'Дух Леший',r:'rare',v:800,w:3,e:'🌲',imgs:['spirit_leshiy','leshiy','леший']},
 {id:'sp_demon',name:'Дух Демон',r:'rare',v:800,w:3,e:'😈',imgs:['spirit_demon','demon','демон']},
 {id:'sp_punk',name:'Дух Панк',r:'rare',v:800,w:3,e:'🎸',imgs:['spirit_punk','punk','панк']},
@@ -486,16 +508,31 @@ var ITEMS=[
 {id:'battle_pass',name:'Боевой пропуск',r:'legendary',v:1000,w:1.2,e:'🎫',imgs:['battle_pass','battl_pass','боевой_пропуск']},
 {id:'glider_trevis',name:'Дельтаплан Trevis',r:'legendary',v:1000,w:1.2,e:'🪂',imgs:['glider_trevis','trevis','glider','дельтаплан']},
 {id:'anril',name:'Анрил',r:'legendary',v:1000,w:1.2,e:'💎',imgs:['anril','анрил']},
-{id:'token',name:'Токен',r:'impossible',v:2000000,w:0.05,e:'🪙',imgs:['token','токен']}
+{id:'token',name:'Токен',r:'impossible',v:2000000,w:0.05,e:'🪙',imgs:['token','токен']},
+/* ===== Новые ламы ===== */
+{id:'lama_gold',name:'Лама Золотая',r:'epic',v:1200,w:1.2,e:'🦙',imgs:['lama_gold','lama_golden','золотая_лама','lama']},
+{id:'lama_none',name:'Лама Нету',r:'epic',v:900,w:1.5,e:'🦙',imgs:['lama_none','lama_plain','лама','lama']},
+{id:'lama_shiny',name:'Лама Переливающаяся',r:'epic',v:1800,w:1,e:'🦙',imgs:['lama_shiny','lama_shine','переливающаяся_лама','lama']},
+{id:'lama_goldsilver',name:'Лама Золотисто-Серебряная',r:'epic',v:1500,w:1.1,e:'🦙',imgs:['lama_goldsilver','золотисто_серебряная_лама','lama']},
+{id:'lama_secret',name:'Лама Золотисто-Цветная',r:'secret',v:2400,w:0.7,e:'🦙',imgs:['lama_secret','lama_color','золотисто_цветная_лама','lama']}
+];
+/* Колесо с ламами (в магазине): id -> вес */
+var LAMA_WHEEL=[
+{id:'empty',w:60},
+{id:'lama_none',w:10},
+{id:'lama_gold',w:8},
+{id:'lama_goldsilver',w:5},
+{id:'lama_shiny',w:4},
+{id:'lama_secret',w:0.8}
 ];
 /* ============ NFT ============ */
 var NFTS=[
 {id:'nft_vbucks',name:'NFT V-Bucks',r:'rare',v:1488,e:'🪙',imgs:['vbucks_nft','nft_vbucks','nft'],sellable:false}
 ];
-var EXTRA=[{key:'chest',names:['chest','сундук','chest_closed']},{key:'chest_open',names:['chest_open','chest_opened','open_chest','сундук_открытый']},{key:'vbucks',names:['vbucks','вбакс','vbucks_icon']},{key:'airdrop',names:['airdrop','аирдроп','airdrop_img','aerdrop']}];
+var EXTRA=[{key:'chest',names:['chest','сундук','chest_closed']},{key:'chest_open',names:['chest_open','chest_opened','open_chest','сундук_открытый']},{key:'vbucks',names:['vbucks','вбакс','vbucks_icon']},{key:'airdrop',names:['airdrop','аирдроп','airdrop_img','aerdrop']},{key:'lama_chest',names:['lama','lama_chest','лама']}];
 var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','PNG.png','JPG.png','jfif','jfif.png','avif','bmp'];
 var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50, BEX_MAX_ACTIVE=5;
-var FEED_IDS=['battle_pass','glider_trevis','anril','token'];
+var LAMA_SPIN_PRICE=1500;
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 
 /* ============ УРОВНИ ============ */
@@ -572,7 +609,7 @@ function cloudWatchOwn(nick){
 }
 function profileSignature(o){
   var c=o||{};
-  var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
+  var keys=['bal','xp','opened','playSec','lamaOpened','inv','safe','own','nfts','hist','daily','inviteDone'];
   var out={};
   keys.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});
   return JSON.stringify(out);
@@ -581,7 +618,7 @@ function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
   if(!m)return;
   if(profileSignature(c)===profileSignature(m))return;
-  var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
+  var keys=['bal','xp','opened','playSec','lamaOpened','inv','safe','own','nfts','hist','daily','inviteDone'];
   var applied=[];
   keys.forEach(function(k){
     if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(m[k])){
@@ -604,7 +641,7 @@ function applyCloudProfile(nick,c){
   renderAll();
 }
 
-var resolved={}, vbURL=null, nftGif={}, built=false, cur=null, spinning={gold:false,ice:false}, curTab='wheel';
+var resolved={}, vbURL=null, nftGif={}, built=false, cur=null, spinning={gold:false,ice:false,lama:false}, curTab='wheel';
 var STEP=118, spinDur=4200;
 var air={running:false, hp:AIR_MAX_HP, start:0, raf:null, done:false};
 
@@ -672,7 +709,7 @@ function admMutate(nick,fn){
   if(nick===cur){
     var u=getUsers();
     if(u[nick]){
-      var keys=['bal','xp','opened','playSec','inv','safe','own','nfts','hist','daily','inviteDone'];
+      var keys=['bal','xp','opened','playSec','lamaOpened','inv','safe','own','nfts','hist','daily','inviteDone'];
       keys.forEach(function(k){if(m[k]!==undefined)u[nick][k]=m[k];});
       saveUsers(u);
     }
@@ -795,11 +832,10 @@ function admExec(){
     admStats(nick);
     return;
   }
-  admError('Не понял команду. Форматы: /выдать 1000 в-баксов Ник · /выдать NFT Ник · /выдать 100 XP Ник · /выдать Кирка Гольф Ник');
+  admError('Не понял команду. Форматы: /выдать 1000 в-баксов Ник · /выдать NFT Ник · /выдать 100 XP Ник · /выдать Лама Золотая Ник');
 }
 
 /* ============ БИРЖА ============ */
-/* curTrades: ключ -> {u, give, get, t, rk} */
 var curTrades={};
 function getBexLocal(){try{return JSON.parse(localStorage.getItem('fts_trades')||'{}');}catch(e){return{};}}
 function saveBexLocal(t){try{localStorage.setItem('fts_trades',JSON.stringify(t));}catch(e){}}
@@ -907,7 +943,6 @@ function bexAccept(key){
   if(!author){bexRemove(key);toast('Автор обмена уже не найден. Обмен удалён.');renderBex();return;}
   if(!hasAsset(author,tr.give)){bexRemove(key);toast('У автора уже нет предложенного. Обмен удалён.');sadTune();renderBex();return;}
   if(!hasAsset(m,tr.get)){toast('У тебя нет того, что просит автор!');sadTune();return;}
-  /* применяем обмен */
   var am=JSON.parse(JSON.stringify(author));delete am.pass;
   takeAsset(am,tr.give);addAsset(am,tr.get);
   am.hist.unshift({n:'Биржа: обмен с '+cur,t:new Date().toLocaleTimeString('ru-RU')});
@@ -950,6 +985,18 @@ function renderBex(){
   el.innerHTML=h;
 }
 
+/* ============ РУЛЕТКИ (общая логика) ============ */
+var WHEELS={
+  gold:{items:ITEMS,strip:'stripGold',view:'wheelView',chest:'chestBox',openImg:'chestOpenImg'},
+  ice:{items:ITEMS,strip:'stripIce',view:'wheelViewIce',chest:null,openImg:null},
+  lama:{items:null,strip:'stripLama',view:'wheelViewLama',chest:'lamaBox',openImg:null}
+};
+function lamaItems(){
+  return LAMA_WHEEL.map(function(e){
+    var it=itemById(e.id);
+    return {item:it,w:e.w};
+  });
+}
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
 
@@ -970,6 +1017,7 @@ function applyChestImgs(){
   if(resolved['chest']){var ci=document.getElementById('chestImg');ci.src=resolved['chest'];ci.style.display='block';document.getElementById('chestEmoji').style.display='none';}
   if(resolved['chest_open']){var co=document.getElementById('chestOpenImg');co.src=resolved['chest_open'];}
   if(resolved['chest_open']){var ic=document.getElementById('iceChestImg');ic.src=resolved['chest_open'];document.getElementById('iceEmoji').style.display='none';}
+  if(resolved['lama_chest']){var li=document.getElementById('lamaImg');li.src=resolved['lama_chest'];li.style.display='block';var le=document.getElementById('lamaEmoji');if(le)le.style.display='none';}
 }
 function applyAirdropImg(){
   if(resolved['airdrop']){var ai=document.getElementById('airImg');ai.src=resolved['airdrop'];ai.style.display='block';var ae=document.getElementById('airEmoji');if(ae)ae.style.display='none';}
@@ -979,7 +1027,12 @@ function updateAdGif(){
   if(!wrap||!img)return;
   if(nftGif['nft_vbucks']){img.src=nftGif['nft_vbucks'];img.style.display='block';wrap.querySelector('.fe').style.display='none';}
 }
-function enableBtns(){document.getElementById('openBtn').disabled=false;var d=new Date()>=DEADLINE;document.getElementById('iceBtn').disabled=d;}
+function enableBtns(){
+  document.getElementById('openBtn').disabled=false;
+  document.getElementById('lamaBtn').disabled=false;
+  var d=new Date()>=DEADLINE;
+  document.getElementById('iceBtn').disabled=d;
+}
 function vbIcon(){return vbURL?'<img class="vbic" src="'+vbURL+'">':'<span class="vbe">🪙</span>';}
 function imgTag(it){return resolved[it.id]?'<img src="'+resolved[it.id]+'">':'<span class="fe">'+it.e+'</span>';}
 function nftTag(n){return nftGif[n.id]?'<img src="'+nftGif[n.id]+'" alt="'+n.name+'">':'<span class="fe">'+n.e+'</span>';}
@@ -999,7 +1052,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,own:{},safe:{},daily:null,xp:0,playSec:0,nfts:{}};
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,own:{},safe:{},daily:null,xp:0,playSec:0,nfts:{}};
     var ref=storedRef();
     if(ref&&ref!==nick){
       gotRefNft=grantNft(u[nick],'по приглашению от '+ref);
@@ -1045,6 +1098,7 @@ function showTab(t){
   if(t==='daily'&&cur)renderDaily();
   if(t==='nft'&&cur)renderNft();
   if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');bexShow('list');}
+  if(t==='shop'&&cur)document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
   if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
 }
 function updateTabLocks(){
@@ -1372,33 +1426,60 @@ function renderFeedList(f){
     if(!x||!x.n)return;
     var rc=(x.r&&RAR[x.r])?RAR[x.r].c:'#8a8a8a';
     var rn=(x.r&&RAR[x.r])?RAR[x.r].n:'—';
+    /* Секретные — отдельным ярким стилем в ленте */
+    var cls='';
+    if(x.r==='impossible')cls=' tok';
+    else if(x.r==='secret')cls=' sec';
     var un=x.a?'<span class="adm">'+(x.u||'?')+'</span>':'👤 '+(x.u||'?');
-    h+='<div class="feed-it'+(x.r==='impossible'?' tok':'')+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">'+un+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
+    h+='<div class="feed-it'+cls+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">'+un+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
   });
   el.innerHTML=h;
 }
 
-/* --- wheel --- */
+/* --- колесо --- */
 function cardHTML(it){return '<div class="cimg">'+imgTag(it)+'</div><div class="cname">'+it.name+'</div><div class="cval">'+(it.v?vbIcon()+fmt(it.v):'—')+'</div>';}
-function buildStrip(el){el.innerHTML='';for(var b=0;b<12;b++){for(var j=0;j<ITEMS.length;j++){var c=document.createElement('div');c.className='card r-'+ITEMS[j].r;c.innerHTML=cardHTML(ITEMS[j]);el.appendChild(c);}}}
+function buildStrip(el,items){el.innerHTML='';for(var b=0;b<12;b++){for(var j=0;j<items.length;j++){var c=document.createElement('div');c.className='card r-'+items[j].r;c.innerHTML=cardHTML(items[j]);el.appendChild(c);}}}
 function centerOf(idx,vw){return (vw/2)-(idx*STEP+STEP/2);}
-function pickWeighted(){var tot=0;ITEMS.forEach(function(i){tot+=i.w;});var r=Math.random()*tot,a=0;for(var i=0;i<ITEMS.length;i++){a+=ITEMS[i].w;if(r<=a)return i;}return ITEMS.length-1;}
+function pickWeighted(list){
+  var tot=0;list.forEach(function(i){tot+=i.w;});
+  var r=Math.random()*tot,a=0;
+  for(var i=0;i<list.length;i++){a+=list[i].w;if(r<=a)return i;}
+  return list.length-1;
+}
 function spin(kind){
   if(spinning[kind]||!cur)return;
+  var m=me();if(!m)return;
+  /* Плата за прокрут ламы */
+  if(kind==='lama'){
+    if((m.bal||0)<LAMA_SPIN_PRICE){toast('Не хватает в-баксов! Прокрут ламы стоит '+fmt(LAMA_SPIN_PRICE)+'.');sadTune();return;}
+    m.bal-=LAMA_SPIN_PRICE;saveMe(m);
+  }
   spinning[kind]=true;
-  document.getElementById('openBtn').disabled=true;document.getElementById('iceBtn').disabled=true;
+  document.getElementById('openBtn').disabled=true;
+  document.getElementById('iceBtn').disabled=true;
+  document.getElementById('lamaBtn').disabled=true;
   clickSnd();
-  if(kind==='gold')doChestShake();
-  var strip=kind==='gold'?document.getElementById('stripGold'):document.getElementById('stripIce');
-  var view=kind==='gold'?document.getElementById('wheelView'):document.getElementById('wheelViewIce');
-  buildStrip(strip);
-  var per=ITEMS.length;
+  if(kind==='gold')doChestShake('gold');
+  if(kind==='lama')doChestShake('lama');
+  var w=WHEELS[kind];
+  var items=kind==='lama'?lamaItems().map(function(x){return x.item;}):w.items;
+  var strip=document.getElementById(w.strip);
+  var view=document.getElementById(w.view);
+  buildStrip(strip,items);
+  var per=items.length;
   var base=5*per;
   var vw=view.offsetWidth;
   strip.style.transition='none';
   strip.style.transform='translateX('+centerOf(base,vw)+'px)';
   void strip.offsetWidth;
-  var winnerIdx=pickWeighted();
+  var winnerIdx;
+  if(kind==='lama'){
+    var pool=lamaItems();
+    var wi=pickWeighted(pool);
+    winnerIdx=items.indexOf(pool[wi].item);
+  }else{
+    winnerIdx=pickWeighted(items);
+  }
   var target=(7+Math.floor(Math.random()*3))*per+winnerIdx;
   var startX=centerOf(base,vw), endX=centerOf(target,vw);
   var t0=null, lastTick=-1, done=false;
@@ -1407,12 +1488,12 @@ function spin(kind){
     var cards=strip.children;
     for(var i=0;i<cards.length;i++)cards[i].className=cards[i].className.replace(' win','');
     var wc=cards[target];if(wc)wc.className+=' win';
-    var it=ITEMS[winnerIdx];
+    var it=items[winnerIdx];
     setTimeout(function(){
       spinning[kind]=false;
       if(kind==='gold')closeChest();
       enableBtns();
-      try{givePrize(it,kind==='ice');}catch(e){}
+      try{givePrize(it,kind==='ice',kind);}catch(e){}
       var ac=document.getElementById('autoChk');
       if(kind==='gold'&&ac&&ac.checked){setTimeout(function(){spin('gold');},450);}
     },700);
@@ -1432,12 +1513,15 @@ function spin(kind){
   requestAnimationFrame(frame);
   setTimeout(finish,spinDur+1500);
 }
-function doChestShake(){
-  var box=document.getElementById('chestBox');box.className='chest-box shake';
+function doChestShake(kind){
+  var boxId=kind==='lama'?'lamaBox':'chestBox';
+  var box=document.getElementById(boxId);box.className='chest-box shake';
   setTimeout(function(){
     box.className='chest-box';
-    var ci=document.getElementById('chestImg');
-    if(resolved['chest_open']&&resolved['chest']){ci.style.display='none';document.getElementById('chestOpenImg').style.display='block';}
+    if(kind==='gold'){
+      var ci=document.getElementById('chestImg');
+      if(resolved['chest_open']&&resolved['chest']){ci.style.display='none';document.getElementById('chestOpenImg').style.display='block';}
+    }
   },850);
 }
 function closeChest(){
@@ -1445,20 +1529,27 @@ function closeChest(){
   if(resolved['chest']){co.style.display='none';ci.style.display='block';}
 }
 function openChest(){spin('gold');}
-function givePrize(it,ice){
+function givePrize(it,ice,kind){
   var m=me();if(!m)return;
   var rankBefore=rankFor(m.opened||0);
-  m.opened=(m.opened||0)+1;
+  var isLama=kind==='lama';
+  if(isLama){
+    m.lamaOpened=(m.lamaOpened||0)+1;
+    saveMe(m);
+  }else{
+    m.opened=(m.opened||0)+1;
+  }
   if(it.v>0){
     m.inv[it.id]=(m.inv[it.id]||0)+1;
-    m.hist.unshift({n:it.name,t:new Date().toLocaleTimeString('ru-RU'),ice:!!ice});
+    m.hist.unshift({n:it.name+(isLama?' 🦙':''),t:new Date().toLocaleTimeString('ru-RU'),ice:!!ice});
     if(m.hist.length>12)m.hist.pop();
     if(it.id==='token'){jackpot();}else{winTune();}
-    toast((ice?'❄️ Ледяное колесо: ':'🎁 Выигрыш: ')+it.name+(it.v?' ('+fmt(it.v)+' в-баксов)':'')+'! +'+XP_PER_CHEST+' XP');
-    if(FEED_IDS.indexOf(it.id)>=0)pushFeed(it);
+    toast((ice?'❄️ Ледяное колесо: ':(isLama?'🦙 Лама-рулетка: ':'🎁 Выигрыш: '))+it.name+' ('+fmt(it.v)+' в-баксов)! +'+XP_PER_CHEST+' XP');
+    /* Секретные предметы всегда попадают в ленту активностей */
+    if(FEED_IDS.indexOf(it.id)>=0||it.r==='secret')pushFeed(it);
   }else{
     sadTune();
-    toast((ice?'❄️ ':'')+'Пусто! На этот раз ничего 🙈 +'+XP_PER_CHEST+' XP');
+    toast((ice?'❄️ ':(isLama?'🦙 ':''))+'Пусто! На этот раз ничего 🙈 +'+XP_PER_CHEST+' XP');
   }
   saveMe(m);
   addXp(XP_PER_CHEST);
@@ -1536,17 +1627,20 @@ function renderAll(){
 }
 function renderBal(){var m=me();document.getElementById('balVal').textContent=fmt(m?m.bal:0);document.getElementById('balIc').innerHTML=vbIcon();}
 function renderCnt(){
-  var v=me()?(me().opened||0):0;
+  var m=me();
+  var v=m?(m.opened||0):0;
+  var lama=m?(m.lamaOpened||0):0;
   var h=document.getElementById('cntVal');if(h)h.textContent=fmt(v);
   var g=document.getElementById('cntGold');if(g)g.textContent='Открыто сундуков: '+fmt(v);
   var i=document.getElementById('cntIce');if(i)i.textContent='Открыто сундуков: '+fmt(v);
+  var lm=document.getElementById('cntLama');if(lm)lm.textContent='Прокручено лам: '+fmt(lama);
 }
 function renderInv(){
   var m=me(),el=document.getElementById('invList');
   if(!m)return;
   var ownSafe=!!(m.own&&m.own.safe);
   var ids=Object.keys(m.inv||{}).filter(function(k){return m.inv[k]>0;});
-  if(!ids.length){el.innerHTML='<div class="empty-note">Пока пусто! Открой сундук на вкладке «Рулетка🛞».</div>';}
+  if(!ids.length){el.innerHTML='<div class="empty-note">Пока пусто! Открой сундук на вкладке «Рулетка🛞» или прокрути лам в магазине.</div>';}
   else{
     var h='';
     ids.forEach(function(id){
@@ -1570,9 +1664,19 @@ function buildRewards(){
   ITEMS.forEach(function(it){
     var ch=it.v?(it.w/tot*100):100;
     var chs=it.r==='impossible'?ch.toFixed(3)+' %':(ch>=10?ch.toFixed(1):ch.toFixed(2))+' %';
-    h+='<tr class="'+(it.r==='impossible'?'tok':'')+'"><td>'+it.name+'</td><td><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></td><td>'+chs+'</td><td>'+(it.v?vbIcon()+' '+fmt(it.v):'—')+'</td></tr>';
+    h+='<tr class="'+(it.r==='impossible'?'tok':(it.r==='secret'?'sec':''))+'"><td>'+it.name+'</td><td><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></td><td>'+chs+'</td><td>'+(it.v?vbIcon()+' '+fmt(it.v):'—')+'</td></tr>';
   });
   document.getElementById('rewBody').innerHTML=h;
+  /* шансы лама-рулетки */
+  var lt=0;lamaItems().forEach(function(i){lt+=i.w;});
+  var lh='';
+  lamaItems().forEach(function(e){
+    var it=itemById(e.id);if(!it)return;
+    var ch=e.w/lt*100;
+    var chs=ch>=10?ch.toFixed(1)+' %':ch.toFixed(2)+' %';
+    lh+='<tr class="'+(it.r==='secret'?'sec':'')+'"><td>'+it.name+'</td><td><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></td><td>'+chs+'</td><td>'+(it.v?vbIcon()+' '+fmt(it.v):'—')+'</td></tr>';
+  });
+  var lb=document.getElementById('lamaRewBody');if(lb)lb.innerHTML=lh;
 }
 
 /* --- images panel --- */
@@ -1581,13 +1685,14 @@ function showImgs(){
   h+='<div class="imgrow"><span>Сундук (открытый)</span><span class="'+(resolved['chest_open']?'ok':'no')+'">'+(resolved['chest_open']?'✓ '+resolved['chest_open']:'✗ не найден')+'</span></div>';
   h+='<div class="imgrow"><span>Иконка в-баксов</span><span class="'+(vbURL?'ok':'no')+'">'+(vbURL?'✓ '+vbURL:'✗ не найдена')+'</span></div>';
   h+='<div class="imgrow"><span>Аирдроп</span><span class="'+(resolved['airdrop']?'ok':'no')+'">'+(resolved['airdrop']?'✓ '+resolved['airdrop']:'✗ images/airdrop.png')+'</span></div>';
+  h+='<div class="imgrow"><span>Лама (сундук лама-рулетки)</span><span class="'+(resolved['lama_chest']?'ok':'no')+'">'+(resolved['lama_chest']?'✓ '+resolved['lama_chest']:'✗ images/lama.png')+'</span></div>';
   NFTS.forEach(function(n){
     h+='<div class="imgrow"><span>NFT: '+n.name+'</span><span class="'+(nftGif[n.id]?'ok':'no')+'">'+(nftGif[n.id]?'✓ '+nftGif[n.id]:'✗ images/vbucks_nft.gif')+'</span></div>';
   });
   ITEMS.forEach(function(it){
     h+='<div class="imgrow"><span>'+it.name+'</span><span class="'+(resolved[it.id]?'ok':'no')+'">'+(resolved[it.id]?'✓ '+resolved[it.id]:'✗ '+it.imgs[0]+'.png')+'</span></div>';
   });
-  h+='<div style="margin-top:10px;font-size:12px;color:#8a6a1f">Гифку NFT сохрани как images/vbucks_nft.gif — она показывается и в рекламе, и в анимации получения</div>';
+  h+='<div style="margin-top:10px;font-size:12px;color:#8a6a1f">Фото лам положи в папку images как: lama_gold.png, lama_none.png, lama_shiny.png, lama_goldsilver.png, lama_secret.png (или общее lama.png). Гифку NFT — images/vbucks_nft.gif</div>';
   document.getElementById('imgList').innerHTML=h;
   document.getElementById('imgPanel').style.display='flex';
 }
@@ -1643,8 +1748,10 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
     var u=getUsers();
     if(nick&&u[nick]){enter(nick);}else{document.getElementById('auth').style.display='block';}
   }catch(e){document.getElementById('auth').style.display='block';}
-  buildStrip(document.getElementById('stripGold'));
-  buildStrip(document.getElementById('stripIce'));
+  buildStrip(document.getElementById('stripGold'),ITEMS);
+  buildStrip(document.getElementById('stripIce'),ITEMS);
+  buildStrip(document.getElementById('stripLama'),lamaItems().map(function(x){return x.item;}));
+  document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
   buildRewards();
   initFeed();
   cloudWatchPlayers();
@@ -1656,7 +1763,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   startTime();
   window.addEventListener('beforeunload',flushTime);
   var centerHack=setInterval(function(){
-    ['stripGold','stripIce'].forEach(function(id){
+    ['stripGold','stripIce','stripLama'].forEach(function(id){
       var el=document.getElementById(id),vw=el.parentNode.offsetWidth;
       if(vw>0)el.style.transform='translateX('+centerOf(5*ITEMS.length,vw)+'px)';
     });
