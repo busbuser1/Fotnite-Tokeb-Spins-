@@ -22,6 +22,7 @@ header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rg
 header.top .logo{font-weight:bold;font-size:20px;color:#7a5a10}
 .hello{font-size:14px;color:#5a4208}
 .balance{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:bold;font-size:18px;background:#fff6d8;border:2px solid #c9a23a;border-radius:10px;padding:6px 12px}
+.stat{display:flex;align-items:center;gap:6px;font-weight:bold;font-size:16px;background:#fff6d8;border:2px solid #c9a23a;border-radius:10px;padding:6px 12px}
 .vbic{width:20px;height:20px;vertical-align:middle}
 .vbe{font-size:18px}
 nav.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -39,6 +40,7 @@ h2{color:#7a5a10;margin-bottom:12px}
 .chest-emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px}
 .shake{animation:shake .12s linear 7}
 @keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.cnt{margin-top:10px;font-size:15px;font-weight:bold;color:#7a5a10}
 .wheel-zone{margin-top:16px}
 .wheel-view{position:relative;overflow:hidden;border:3px solid #8a6a1f;border-radius:12px;background:#fff6d8;height:170px}
 .needle{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #c62828;z-index:5}
@@ -65,6 +67,7 @@ h2{color:#7a5a10;margin-bottom:12px}
 #iceTab .card.r-impossible{background:linear-gradient(180deg,#e8f7ff,#bfe4ff)}
 #iceTab .needle{border-top-color:#1a5f96}
 #iceTab .btn{background:linear-gradient(180deg,#bfe6ff,#5aa8dd);border-color:#2b6ea8;color:#0d3a5c}
+#iceTab .cnt{color:#134a73}
 .timer{background:#0d3a5c;color:#cfeaff;border-radius:10px;padding:10px 14px;font-weight:bold;font-size:15px;display:inline-block;margin-bottom:14px}
 .snow{position:absolute;top:-20px;color:#fff;font-size:16px;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 4px #9fd0ff}
 @keyframes fall{to{transform:translateY(460px) rotate(360deg)}}
@@ -115,6 +118,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
   <header class="top">
     <span class="logo">Fortnite Token Spins</span>
     <span class="hello" id="hello"></span>
+    <div class="stat">🎁 Открыто: <span id="cntVal">0</span></div>
     <div class="balance"><span id="balIc"></span><span id="balVal">0</span></div>
     <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
     <button class="btn small" onclick="logout()">Выйти</button>
@@ -136,6 +140,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         <img id="chestOpenImg" style="display:none" alt="Открытый сундук">
       </div>
       <div style="margin-top:14px"><button class="btn" id="openBtn" disabled onclick="openChest()">Открыть сундук</button></div>
+      <div class="cnt" id="cntGold">Открыто сундуков: 0</div>
     </div>
     <div class="wheel-zone">
       <div class="wheel-view" id="wheelView"><div class="needle"></div><div class="strip" id="stripGold"></div></div>
@@ -165,6 +170,7 @@ table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:b
         <img id="iceChestImg" style="display:none" alt="Ледяной сундук">
       </div>
       <div style="margin-top:14px"><button class="btn" id="iceBtn" disabled onclick="spin('ice')">Открыть ледяной сундук</button></div>
+      <div class="cnt" id="cntIce">Открыто сундуков: 0</div>
     </div>
     <div class="wheel-zone">
       <div class="wheel-view" id="wheelViewIce"><div class="needle"></div><div class="strip" id="stripIce"></div></div>
@@ -251,7 +257,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[]};saveUsers(u);
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0};saveUsers(u);
   }else{
     if(!u[nick]){err.textContent='Такого игрока нет. Зарегистрируйся!';return;}
     if(u[nick].pass!==p){err.textContent='Неверный пароль.';return;}
@@ -336,25 +342,32 @@ function closeChest(){
 function openChest(){spin('gold');}
 function givePrize(it,ice){
   var m=me();
+  m.opened=(m.opened||0)+1;
   if(it.v>0){
     m.inv[it.id]=(m.inv[it.id]||0)+1;
     m.hist.unshift({n:it.name,t:new Date().toLocaleTimeString('ru-RU'),ice:!!ice});
     if(m.hist.length>12)m.hist.pop();
-    saveMe(m);
     if(it.id==='token'){jackpot();}else{winTune();}
     toast((ice?'❄️ Ледяное колесо: ':'🎁 Выигрыш: ')+it.name+(it.v?' ('+fmt(it.v)+' в-баксов)':'')+'!');
   }else{
     sadTune();
     toast((ice?'❄️ ':'')+'Пусто! На этот раз ничего 🙈');
   }
+  saveMe(m);
   renderAll();
 }
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(el._h);el._h=setTimeout(function(){el.style.display='none';},3500);}
 function jackpot(){var j=document.getElementById('jack');j.style.display='flex';fanfare();setTimeout(function(){j.style.display='none';},4000);}
 
 /* --- inventory & balance --- */
-function renderAll(){renderBal();renderInv();buildRewards();}
+function renderAll(){renderBal();renderCnt();renderInv();buildRewards();}
 function renderBal(){var m=me();document.getElementById('balVal').textContent=fmt(m?m.bal:0);document.getElementById('balIc').innerHTML=vbIcon();}
+function renderCnt(){
+  var v=me()?(me().opened||0):0;
+  var h=document.getElementById('cntVal');if(h)h.textContent=fmt(v);
+  var g=document.getElementById('cntGold');if(g)g.textContent='Открыто сундуков: '+fmt(v);
+  var i=document.getElementById('cntIce');if(i)i.textContent='Открыто сундуков: '+fmt(v);
+}
 function renderInv(){
   var m=me(),el=document.getElementById('invList');
   if(!m)return;
