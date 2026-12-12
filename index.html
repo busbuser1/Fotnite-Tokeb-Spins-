@@ -45,6 +45,7 @@ nav.tabs{display:flex;flex-direction:column;gap:6px}
 nav.tabs button{display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;border-radius:12px;background:transparent;font-weight:bold;font-size:14px;cursor:pointer;color:#e9c25c;text-align:left;transition:all .18s}
 nav.tabs button:hover{background:#ffffff14;color:#ffd75e;transform:translateX(3px)}
 nav.tabs button.act{background:linear-gradient(180deg,#ffd75e,#d9a521);color:#3a2600;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+nav.tabs button.blocked{opacity:.55}
 .side-foot{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff22;font-size:11px;color:#c9a95c;text-align:center;line-height:1.7}
 .side-foot b{color:#ffd75e}
 .main-wrap{flex:1;display:flex;gap:16px;padding:14px;min-width:0;align-items:flex-start}
@@ -124,6 +125,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .cnt{margin-top:10px;font-size:14px;font-weight:bold;color:#7a5a10}
 .auto-row{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:#fff6d8;border:2px solid #c9a23a;border-radius:999px;padding:8px 16px;font-weight:bold;color:#5a4208}
 .auto-row input{transform:scale(1.3);cursor:pointer}
+.auto-row.off{opacity:.4;pointer-events:none}
 .wheel-zone{margin-top:18px}
 .wheel-view{position:relative;overflow:hidden;border:2px solid #c9a23a;border-radius:16px;background:linear-gradient(180deg,#fff6d8,#f5e3ae);height:176px;box-shadow:inset 0 4px 14px rgba(150,100,0,.18),0 4px 12px rgba(150,100,0,.15)}
 .needle{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #c62828;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
@@ -140,6 +142,83 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .rtag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:bold;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .old-price{text-decoration:line-through;color:#9a8a5a;margin-right:8px;font-size:13px}
 .lvlinfo{background:#fff6d8;border:2px dashed #d9b95c;border-radius:14px;padding:11px 15px;font-size:13px;color:#5a4208;margin-bottom:14px;line-height:1.7}
+
+/* ===== ИГРЫ: ОБЩЕЕ ===== */
+#tab-games{background:linear-gradient(160deg,#1c1633 0%,#2c1f52 55%,#3a2a08 100%);border-color:#5a4a9a}
+#tab-games h2{color:#ffd75e}
+.game-card{background:rgba(255,251,233,.08);border:2px solid #5a4a9a;border-radius:20px;padding:20px;margin-bottom:18px;backdrop-filter:blur(2px)}
+.game-card .gtitle{font-size:20px;font-weight:bold;color:#ffd75e;margin-bottom:6px}
+.game-card .gds{font-size:13px;color:#d8d0f0;line-height:1.7;margin-bottom:14px}
+.bet-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bet-row input{width:190px;padding:12px 15px;border:2px solid #7a6ac0;border-radius:12px;font-size:16px;font-weight:bold;background:#14102a;color:#ffd75e;transition:all .15s}
+.bet-row input:focus{outline:none;border-color:#a895ff;box-shadow:0 0 0 4px rgba(168,149,255,.25)}
+.bet-row .vbr{color:#d8d0f0;font-weight:bold}
+.bet-chips{display:flex;gap:6px;flex-wrap:wrap}
+.bet-chips button{padding:6px 12px;border:2px solid #7a6ac0;border-radius:999px;background:transparent;color:#c8bdf5;font-weight:bold;cursor:pointer;font-size:12px;transition:all .15s}
+.bet-chips button:hover{background:rgba(168,149,255,.2);color:#fff}
+
+/* ===== ИГРЫ: БОЛЬШЕ-МЕНЬШЕ ===== */
+.gm-stage{background:#14102a;border:2px solid #7a6ac0;border-radius:20px;padding:22px 16px;text-align:center;box-shadow:inset 0 4px 24px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.35)}
+.gm-big{font-size:104px;font-weight:bold;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;transition:color .2s;text-shadow:0 0 28px rgba(168,149,255,.55);min-height:118px}
+.gm-big.roll{animation:gmroll .09s linear infinite}
+@keyframes gmroll{0%{transform:translateY(-3px);filter:blur(1.2px)}50%{transform:translateY(3px);filter:blur(0)}100%{transform:translateY(-3px);filter:blur(1.2px)}}
+.gm-big.stop{color:#ffd75e;animation:gmpop .45s ease-out}
+@keyframes gmpop{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
+.gm-big.resultwin{color:#5ad35a;text-shadow:0 0 34px rgba(90,211,90,.8)}
+.gm-big.resultlose{color:#ff5a7a;text-shadow:0 0 34px rgba(255,90,122,.7)}
+.gm-cap{font-size:13px;color:#a99ee0;margin-top:6px;min-height:20px;font-weight:bold}
+.gm-timerbox{margin-top:14px;min-height:46px}
+.gm-timer{background:#0d0a1e;border:2px solid #7a6ac0;border-radius:14px;height:26px;position:relative;overflow:hidden}
+.gm-timer .fill{height:100%;background:linear-gradient(90deg,#a895ff,#5a4ae0);border-radius:11px;transition:width .12s linear}
+.gm-timer.urgent .fill{background:linear-gradient(90deg,#ff9a4a,#ff5a3a)}
+.gm-timer .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff}
+.gm-btns{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap;min-height:52px}
+.gm-btn{flex:1;min-width:150px;max-width:240px;padding:14px 20px;border:0;border-radius:16px;font-size:19px;font-weight:bold;cursor:pointer;color:#fff;transition:all .15s;font-family:inherit;box-shadow:0 5px 14px rgba(0,0,0,.4)}
+.gm-btn:hover{transform:translateY(-2px)}
+.gm-btn.bigger{background:linear-gradient(180deg,#5ad37a,#1b7a3a)}
+.gm-btn.bigger:hover{box-shadow:0 8px 20px rgba(40,180,90,.5)}
+.gm-btn.smaller{background:linear-gradient(180deg,#ff7a9a,#c62a4a)}
+.gm-btn.smaller:hover{box-shadow:0 8px 20px rgba(220,60,100,.5)}
+.gm-btn.chosen{outline:3px solid #ffd75e;transform:scale(1.04)}
+.gm-result{margin-top:14px;font-size:16px;font-weight:bold;min-height:24px;color:#d8d0f0}
+.gm-result.w{color:#5ad35a}
+.gm-result.l{color:#ff5a7a}
+.gm-quickstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.gm-quickstats .qs{background:rgba(255,255,255,.07);border:2px solid #5a4a9a;border-radius:12px;padding:8px 14px;font-size:13px;color:#d8d0f0;font-weight:bold}
+.gm-quickstats .qs b{color:#ffd75e}
+
+/* ===== ИГРЫ: СИНИЙ И КРАСНЫЙ ПРОВОДА ===== */
+.wire-lobby{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.wire-rooms{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.wire-room{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:2px solid #5a4a9a;border-radius:14px;padding:10px 14px;color:#d8d0f0;font-weight:bold;font-size:14px;flex-wrap:wrap}
+.wire-room .wp{color:#ffd75e}
+.wire-room .ws{margin-left:auto}
+.wire-room .nicklink{color:#a8c6ff}
+.wire-stage{background:#14102a;border:2px solid #7a6ac0;border-radius:20px;padding:20px 16px;text-align:center;box-shadow:inset 0 4px 24px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.35)}
+.wire-vs{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.wire-player{background:rgba(255,255,255,.07);border:2px solid #5a4a9a;border-radius:14px;padding:9px 18px;font-weight:bold;color:#d8d0f0;text-align:center;min-width:150px;transition:all .2s}
+.wire-player.me{border-color:#ffd75e}
+.wire-player .wpn{font-size:15px;display:block}
+.wire-player.me .wpn{color:#ffd75e}
+.wire-player .wps{font-size:12px;color:#a99ee0;display:block;margin-top:3px}
+.wire-vs .vs{font-size:28px;font-weight:bold;color:#ffd75e;text-shadow:0 0 18px rgba(255,215,94,.6)}
+.wire-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wire-btn{width:190px;height:190px;border-radius:22px;border:0;cursor:pointer;font-size:19px;font-weight:bold;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:all .18s;box-shadow:0 6px 18px rgba(0,0,0,.45);font-family:inherit}
+.wire-btn .wl{font-size:23px}
+.wire-btn .wcable{width:120px;height:8px;border-radius:4px}
+.wire-btn.blue{background:linear-gradient(180deg,#3d7bfa,#1a4ec0)}
+.wire-btn.blue .wcable{background:linear-gradient(90deg,#8fb8ff,#1a4ec0)}
+.wire-btn.red{background:linear-gradient(180deg,#ff5a5a,#b02020)}
+.wire-btn.red .wcable{background:linear-gradient(90deg,#ffb0a0,#b02020)}
+.wire-btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.wire-btn:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none}
+.wire-btn.chosen{outline:4px solid #ffd75e;transform:scale(1.05)}
+.wire-cap{font-size:13px;color:#a99ee0;margin-top:12px;min-height:20px;font-weight:bold}
+.wire-result{margin-top:12px;font-size:17px;font-weight:bold;min-height:24px;color:#d8d0f0}
+.wire-result.w{color:#5ad35a}
+.wire-result.l{color:#ff5a7a}
+.wire-note{font-size:12px;color:#a99ee0;background:rgba(255,255,255,.05);border:2px dashed #5a4a9a;border-radius:12px;padding:8px 11px;margin-top:12px;line-height:1.7}
+.gm-lock-note{display:none;background:rgba(255,90,122,.14);border:2px solid #ff5a7a;border-radius:12px;padding:8px 12px;color:#ff9ab0;font-size:12px;font-weight:bold;margin-top:12px}
 /* ===== ПРОФИЛЬ ===== */
 #tab-profile{background:linear-gradient(180deg,#eaf4ff,#cfe6fa)}
 #tab-profile h2{color:#134a73}
@@ -384,10 +463,12 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
   .feed{width:100%;position:static;max-height:260px}
   header.top{position:static}
   .prof-stats{grid-template-columns:1fr 1fr}
+  .wire-btn{width:150px;height:150px}
 }
 @media(max-width:560px){
   .prof-stats{grid-template-columns:1fr}
   .inv-act{max-width:none;justify-content:flex-start}
+  .gm-big{font-size:76px;min-height:90px}
 }
 </style>
 </head>
@@ -415,6 +496,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
       <div class="side-logo">Fortnite Token Spins<small>TOKEN PLAY</small></div>
       <nav class="tabs" id="tabsNav">
         <button class="act" data-t="wheel" onclick="showTab('wheel')">🛞 Рулетка</button>
+        <button data-t="games" onclick="showTab('games')">🎮 Игры</button>
         <button data-t="events" onclick="showTab('events')">🎪 Ивенты</button>
         <button data-t="profile" onclick="openProfile(cur)">👤 Профиль</button>
         <button data-t="inv" onclick="showTab('inv')">🎒 Инвентарь</button>
@@ -468,6 +550,76 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
         </div>
         <div class="wheel-zone">
           <div class="wheel-view" id="wheelView"><div class="needle"></div><div class="strip" id="stripGold"></div></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-games">
+        <h2>🎮 Игры на награды</h2>
+        <div class="gm-lock-note" id="gamesLockNote">🔒 Игра идёт! Переход между вкладками и автопрокрутка отключены до конца игры.</div>
+
+        <div class="game-card">
+          <div class="gtitle">🔢 Больше-Меньше</div>
+          <div class="gds">Сделай ставку. Число крутится и останавливается — у тебя <b>13 секунд</b>, чтобы решить: следующее число будет <b>больше</b> или <b>меньше</b>. Угадал — твоя ставка <b>удваивается</b>! Не угадал — ставка сгорает. Диапазон чисел: 1–100.</div>
+          <div class="bet-row" id="gmBetRow">
+            <input id="gmBet" type="number" min="100" placeholder="Ставка, в-баксов">
+            <span class="vbr">в-баксов</span>
+            <div class="bet-chips">
+              <button onclick="gmChip(500)">500</button>
+              <button onclick="gmChip(1000)">1 000</button>
+              <button onclick="gmChip(5000)">5 000</button>
+              <button onclick="gmChip(10000)">10 000</button>
+              <button onclick="gmChip(50000)">50 000</button>
+            </div>
+            <button class="btn" id="gmStartBtn" onclick="gmStart()">🎲 Играть!</button>
+          </div>
+          <div class="gm-stage">
+            <div class="gm-big" id="gmBig">?</div>
+            <div class="gm-cap" id="gmCap">Сделай ставку и жми «Играть!»</div>
+            <div class="gm-timerbox" id="gmTimerBox" style="display:none">
+              <div class="gm-timer" id="gmTimer"><div class="fill" id="gmTimerFill" style="width:100%"></div><div class="txt" id="gmTimerTxt">13.0 с</div></div>
+            </div>
+            <div class="gm-btns" id="gmBtns" style="visibility:hidden">
+              <button class="gm-btn bigger" id="gmBtnBig" onclick="gmChoose('big')">⬆ Больше</button>
+              <button class="gm-btn smaller" id="gmBtnSmall" onclick="gmChoose('small')">⬇ Меньше</button>
+            </div>
+            <div class="gm-result" id="gmResult"></div>
+          </div>
+          <div class="gm-quickstats">
+            <div class="qs">🏆 Побед: <b id="gmWins">0</b></div>
+            <div class="qs">💀 Поражений: <b id="gmLosses">0</b></div>
+            <div class="qs">🤔 Текущая ставка: <b id="gmCurBet">—</b></div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="gtitle">🔌 Синий и красный провода</div>
+          <div class="gds">Игра на двоих! Создай комнату или войди в чужую — ставки должны совпадать. Генерируется <b>правильный провод</b>: красный или синий. Каждый игрок выбирает провод, <b>одинаковые нельзя!</b> Кто выбрал правильно — забирает <b>обе ставки</b>. Кто ошибся — остаётся ни с чем. Вход в комнату не позже 60 секунд!</div>
+          <div class="wire-lobby" id="wireLobby">
+            <input id="wireBet" type="number" min="100" placeholder="Ставка, в-баксов">
+            <span class="vbr">в-баксов</span>
+            <div class="bet-chips">
+              <button onclick="wireChip(500)">500</button>
+              <button onclick="wireChip(1000)">1 000</button>
+              <button onclick="wireChip(5000)">5 000</button>
+              <button onclick="wireChip(10000)">10 000</button>
+            </div>
+            <button class="btn" onclick="wireCreateRoom()">🔌 Создать комнату</button>
+          </div>
+          <div class="wire-rooms" id="wireRooms"><div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div></div>
+          <div class="wire-stage" id="wireStage" style="display:none">
+            <div class="wire-vs">
+              <div class="wire-player" id="wireP1"><span class="wpn">—</span><span class="wps">—</span></div>
+              <div class="vs">VS</div>
+              <div class="wire-player" id="wireP2"><span class="wpn">—</span><span class="wps">—</span></div>
+            </div>
+            <div class="wire-btns">
+              <button class="wire-btn blue" id="wireBtnBlue" onclick="wirePick('blue')"><span class="wl">СИНИЙ</span><span class="wcable"></span></button>
+              <button class="wire-btn red" id="wireBtnRed" onclick="wirePick('red')"><span class="wl">КРАСНЫЙ</span><span class="wcable"></span></button>
+            </div>
+            <div class="wire-cap" id="wireCap"></div>
+            <div class="wire-result" id="wireResult"></div>
+            <div class="wire-note">Правильный провод генерируется случайно и скрыт до выбора обоих игроков. Победитель забирает банк: обе ставки. Ничья невозможна — провода разные по правилам игры!</div>
+          </div>
         </div>
       </section>
 
@@ -559,7 +711,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <div class="ic">⚙️</div>
           <div class="info">
             <div class="nm">Автопрокрутка</div>
-            <div class="ds">После покупки у сундука появится ползунок. Включишь — сундук будет открываться сам.</div>
+            <div class="ds">После покупки у сундука появится ползунок. Включишь — сундук будет открываться сам. Во время игры в разделе «Игры» автопрокрутка ставится на паузу!</div>
             <div class="prc" id="autoPrice"></div>
           </div>
           <button class="btn" id="buyAutoBtn" onclick="buyAuto()">Купить</button>
@@ -871,6 +1023,8 @@ var AUTO_PRICE=15000, SAFE_PRICE=7500, SAFE_MAX=50, BEX_MAX_ACTIVE=5;
 var LAMA_SPIN_PRICE=1500, ICE_SPIN_PRICE=5500, SKIN_SPIN_PRICE=7000, HUNT_SPIN_PRICE=5000;
 var CROWN_ODDS=500000;
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
+var GM_MIN_BET=100, GM_ROLL1=2400, GM_TIME=13, GM_ROLL2=2000;
+var WIRE_JOIN_TIMEOUT=60, WIRE_PICK_TIMEOUT=60;
 
 var LVL_REQ={inv:3,rew:3,shop:5,bex:5,ice:10,skin:10,daily:50};
 var TAB_NAMES={inv:'Инвентарь',rew:'Награды',shop:'Магазин',bex:'Биржа',daily:'Дневной приз',ice:'Новый год',skin:'Скины'};
@@ -919,7 +1073,7 @@ function cloudWatchOwn(nick){
     });
   }catch(e){}
 }
-var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','avatar','best'];
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','gmWins','gmLosses','avatar','best'];
 function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
@@ -962,6 +1116,7 @@ function nickIdx(n){
 }
 function openNick(i){openProfile(NICKS[i]);}
 function openProfile(nick){
+  if(gameLock&&nick!==cur){toast('🔒 Игра идёт! Заверши её, чтобы перейти.');sadTune();return;}
   profileView=(nick&&nick!==cur)?nick:null;
   showTab('profile');
 }
@@ -1281,6 +1436,398 @@ function renderBex(){
   el.innerHTML=h;
 }
 
+/* ===== ИГРЫ: БЛОКИРОВКА ВКЛАДОК И АВТОПРОКРУТКИ ===== */
+var gameLock=false;
+function setGameLock(on){
+  gameLock=on;
+  var note=document.getElementById('gamesLockNote');
+  if(note)note.style.display=on?'block':'none';
+  var bs=document.querySelectorAll('nav.tabs button');
+  for(var i=0;i<bs.length;i++){
+    var t=bs[i].getAttribute('data-t');
+    if(on&&t!=='games')bs[i].classList.add('blocked');
+    else bs[i].classList.remove('blocked');
+  }
+  var ar=document.getElementById('autoRow');
+  var ac=document.getElementById('autoChk');
+  if(ar)ar.classList.toggle('off',on);
+  if(ac){
+    ac.disabled=on;
+    if(on&&ac.checked){ac.checked=false;toast('⚙️ Автопрокрутка поставлена на паузу!');}
+  }
+}
+
+/* ===== ИГРА 1: БОЛЬШЕ-МЕНЬШЕ ===== */
+var gm={st:'idle',num:0,bet:0,raf:null,startT:0,lastBeep:-1,dir:null};
+function gmChip(v){var el=document.getElementById('gmBet');if(el)el.value=v;}
+function renderGmStats(){
+  var m=me();
+  var w=document.getElementById('gmWins'),l=document.getElementById('gmLosses'),b=document.getElementById('gmCurBet');
+  if(w)w.textContent=m?fmt(m.gmWins||0):'0';
+  if(l)l.textContent=m?fmt(m.gmLosses||0):'0';
+  if(b)b.textContent=gm.bet?fmt(gm.bet):'—';
+}
+function gmStart(){
+  if(gameLock||!cur)return;
+  var m=me();if(!m)return;
+  if(gm.st!=='idle')return;
+  var b=parseInt(document.getElementById('gmBet').value,10);
+  if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  m.bal-=b;saveMe(m);
+  gm.bet=b;gm.st='rolling';gm.num=0;gm.dir=null;gm.lastBeep=-1;
+  setGameLock(true);
+  clickSnd();renderAll();
+  var big=document.getElementById('gmBig'),cap=document.getElementById('gmCap');
+  var res=document.getElementById('gmResult');
+  res.textContent='';res.className='gm-result';
+  document.getElementById('gmTimerBox').style.display='none';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  var sb=document.getElementById('gmStartBtn');sb.disabled=true;
+  cap.textContent='Крутим число…';
+  big.className='gm-big roll';
+  var start=performance.now();
+  function roll(ts){
+    if(gm.st!=='rolling')return;
+    var p=(ts-start)/GM_ROLL1;
+    if(p>=1){
+      gm.num=1+Math.floor(Math.random()*100);
+      big.textContent=gm.num;
+      big.className='gm-big stop';
+      beep(880,0.14,'triangle',0.16);
+      gm.st='choosing';gm.startT=Date.now();
+      cap.textContent='Число остановлено: '+gm.num+'. Больше или меньше?';
+      document.getElementById('gmTimerBox').style.display='block';
+      document.getElementById('gmBtns').style.visibility='visible';
+      document.getElementById('gmBtnBig').disabled=false;
+      document.getElementById('gmBtnSmall').disabled=false;
+      document.getElementById('gmBtnBig').className='gm-btn bigger';
+      document.getElementById('gmBtnSmall').className='gm-btn smaller';
+      gmTick();
+      return;
+    }
+    big.textContent=1+Math.floor(Math.random()*100);
+    if(p>0.8)tickSnd();
+    gm.raf=requestAnimationFrame(roll);
+  }
+  gm.raf=requestAnimationFrame(roll);
+}
+function gmTick(){
+  if(gm.st!=='choosing')return;
+  var left=GM_TIME-(Date.now()-gm.startT)/1000;
+  if(left<=0){gmResolve();return;}
+  var tm=document.getElementById('gmTimer');
+  document.getElementById('gmTimerFill').style.width=(left/GM_TIME*100)+'%';
+  document.getElementById('gmTimerTxt').textContent=Math.ceil(left)+' с';
+  tm.className='gm-timer'+(left<=4?' urgent':'');
+  var c=Math.ceil(left);
+  if(c<=3&&c!==gm.lastBeep){gm.lastBeep=c;tickSnd();}
+  setTimeout(gmTick,100);
+}
+function gmChoose(dir){
+  if(gm.st!=='choosing')return;
+  gm.st='reveal';gm.dir=dir;
+  var btn=document.getElementById(dir==='big'?'gmBtnBig':'gmBtnSmall');
+  var other=document.getElementById(dir==='big'?'gmBtnSmall':'gmBtnBig');
+  btn.className+=' chosen';other.disabled=true;btn.disabled=true;
+  document.getElementById('gmTimerBox').style.display='none';
+  var big=document.getElementById('gmBig'),cap=document.getElementById('gmCap');
+  cap.textContent='Крутим второе число…';
+  big.className='gm-big roll';
+  beep(620,0.08,'square',0.1);
+  var ref=gm.num;
+  var start=performance.now();
+  function roll(ts){
+    var p=(ts-start)/GM_ROLL2;
+    if(p>=1){
+      var n;
+      do{n=1+Math.floor(Math.random()*100);}while(n===ref);
+      big.textContent=n;
+      big.className='gm-big stop';
+      gmFinish(dir==='big'?n>ref:n<ref,n,ref);
+      return;
+    }
+    big.textContent=1+Math.floor(Math.random()*100);
+    if(p>0.7)tickSnd();
+    gm.raf=requestAnimationFrame(roll);
+  }
+  gm.raf=requestAnimationFrame(roll);
+}
+function gmResolve(){
+  if(gm.st!=='choosing')return;
+  gm.st='idle';
+  setGameLock(false);
+  sadTune();
+  var m=me();
+  if(m){m.gmLosses=(m.gmLosses||0)+1;m.hist.unshift({n:'Больше-Меньше: не успел выбрать (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});if(m.hist.length>12)m.hist.pop();saveMe(m);}
+  document.getElementById('gmResult').textContent='⏰ Время вышло! Ставка сгорела.';
+  document.getElementById('gmResult').className='gm-result l';
+  document.getElementById('gmCap').textContent='Число: '+gm.num+'. Ставка потеряна.';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  document.getElementById('gmTimerBox').style.display='none';
+  document.getElementById('gmStartBtn').disabled=false;
+  gm.bet=0;
+  renderAll();
+}
+function gmFinish(won,n,ref){
+  var m=me();if(!m){return;}
+  var big=document.getElementById('gmBig');
+  var res=document.getElementById('gmResult'),cap=document.getElementById('gmCap');
+  big.className=big.className.replace(' roll','')+(won?' resultwin':' resultlose');
+  if(won){
+    var prize=gm.bet*2;
+    m.bal=(m.bal||0)+prize;
+    m.gmWins=(m.gmWins||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: победа (+'+fmt(prize)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    fanfare();tgConfetti();
+    res.textContent='🎉 Угадал! Ставка удвоена: +'+fmt(prize)+' в-баксов!';
+    res.className='gm-result w';
+  }else{
+    m.gmLosses=(m.gmLosses||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: проигрыш (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    sadTune();
+    res.textContent='💀 Не угадал! Ставка сгорела.';
+    res.className='gm-result l';
+  }
+  cap.textContent='Было: '+ref+' → стало: '+n+'. Ты выбрал: '+(gm.dir==='big'?'⬆ Больше':'⬇ Меньше')+'.';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  setTimeout(function(){
+    gm.st='idle';gm.bet=0;
+    setGameLock(false);
+    document.getElementById('gmStartBtn').disabled=false;
+    renderAll();
+  },1600);
+}
+
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА ===== */
+var wire={rooms:{},cur:null,botT1:null,botT2:null};
+function writeRoom(k,r){
+  if(fbDB){try{fbDB.ref('wireRooms/'+k).set(r);}catch(e){}}
+  else{wire.rooms[k]=r;renderWire();}
+}
+function watchWireRooms(){
+  if(!fbDB)return;
+  try{fbDB.ref('wireRooms').on('value',function(s){
+    wire.rooms=s.val()||{};
+    if(curTab==='games')renderWire();
+  });}catch(e){}
+}
+function wireChip(v){var el=document.getElementById('wireBet');if(el)el.value=v;}
+function wireCreateRoom(){
+  if(!cur)return;
+  if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
+  var m=me();if(!m)return;
+  var b=parseInt(document.getElementById('wireBet').value,10);
+  if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  m.bal-=b;saveMe(m);
+  var r={p1:cur,host:cur,bet:b,created:Date.now(),status:'waiting'};
+  if(fbDB){var k;try{k=fbDB.ref('wireRooms').push().key;}catch(e){k='r'+Date.now();}wire.cur=k;writeRoom(k,r);}
+  else{
+    var k2='r'+Date.now();
+    wire.rooms[k2]=r;wire.cur=k2;
+    buySnd();toast('🔌 Комната создана! Ищем соперника…');
+    renderWire();
+    /* Локальный режим: через пару секунд приходит бот-соперник */
+    wire.botT1=setTimeout(function(){
+      var rr=wire.rooms[k2];
+      if(!rr||rr.status!=='waiting')return;
+      rr.p2='Соперник-бот';rr.started=Date.now();rr.status='choosing';
+      rr.correct=Math.random()<0.5?'blue':'red';
+      coinSnd();toast('🤖 К комнате присоединился Соперник-бот! Выбирай провод!');
+      renderWire();
+      wire.botT2=setTimeout(function(){
+        var rr2=wire.rooms[k2];
+        if(!rr2||rr2.status!=='choosing')return;
+        rr2['pk_2']=Math.random()<0.5?'blue':'red';
+        renderWire();
+      },1800+Math.floor(Math.random()*2200));
+    },2200+Math.floor(Math.random()*2200));
+    return;
+  }
+  buySnd();toast('🔌 Комната создана! Ждём соперника…');renderWire();
+}
+function wireLeave(){
+  if(!wire.cur)return;
+  var r=wire.rooms[wire.cur];
+  if(r){
+    if(r.status==='waiting'&&r.host===cur){
+      var m=me();
+      if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('Ставка вернулась на счёт.');}
+    }
+    if(fbDB){try{fbDB.ref('wireRooms/'+wire.cur).remove();}catch(e){}}
+    else{delete wire.rooms[wire.cur];}
+  }
+  clearTimeout(wire.botT1);clearTimeout(wire.botT2);
+  wire.cur=null;
+  sadTune();renderWire();renderAll();
+}
+function wireJoin(k){
+  if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
+  var r=wire.rooms[k];
+  if(!r||r.status!=='waiting'){toast('Комната уже неактивна.');sadTune();renderWire();return;}
+  if(r.host===cur){toast('Это твоя комната 🙂');return;}
+  if(Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderWire();return;}
+  var m=me();if(!m)return;
+  if((m.bal||0)<r.bet){toast('💰 Не хватает в-баксов на ставку '+fmt(r.bet)+'!');sadTune();return;}
+  m.bal-=r.bet;saveMe(m);
+  r.p2=cur;r.started=Date.now();r.status='choosing';
+  r.correct=Math.random()<0.5?'blue':'red';
+  writeRoom(k,r);
+  wire.cur=k;
+  buySnd();toast('🔌 Ты в игре! Выбирай провод!');
+  renderWire();
+}
+function wirePick(color){
+  if(!wire.cur)return;
+  var r=wire.rooms[wire.cur];
+  if(!r||r.status!=='choosing')return;
+  var mineKey=cur===r.p1?'pk_1':'pk_2';
+  var oppKey=cur===r.p1?'pk_2':'pk_1';
+  if(r[mineKey]){toast('Ты уже выбрал!');return;}
+  if(r[oppKey]&&r[oppKey]===color){toast('⛔ Этот провод уже занял соперник — одинаковые нельзя!');sadTune();return;}
+  r[mineKey]=color;
+  writeRoom(wire.cur,r);
+  beep(440,0.12,'triangle',0.15);
+  renderWire();
+  wireCheckDone(r,wire.cur);
+}
+function wireCheckDone(r,k){
+  if(r.status!=='choosing')return;
+  if(!(r.pk1&&r.pk2))return;
+  var winner=(r.pk1===r.correct)?r.p1:r.p2;
+  wirePayout(r,k,winner);
+}
+function wirePayout(r,k,winner){
+  var loser=winner===r.p1?r.p2:r.p1;
+  r.status='done';r.winner=winner;
+  writeRoom(k,r);
+  /* Начисление победителю */
+  if(winner===cur){
+    var m=me();
+    if(m){m.bal=(m.bal||0)+r.bet*2;m.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});if(m.hist.length>12)m.hist.pop();saveMe(m);}
+  }else if(fbDB){
+    var p=admGet(winner);
+    if(p){p.bal=(p.bal||0)+r.bet*2;p.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});if(p.hist&&p.hist.length>12)p.hist.pop();cloudSave(winner,p);cloudPlayers[fbKey(winner)]=p;}
+  }
+  /* Запись в историю проигравшему */
+  function noteLoser(nick){
+    if(nick===cur){var m=me();if(m){m.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});if(m.hist.length>12)m.hist.pop();saveMe(m);}}
+    else if(fbDB&&nick&&nick!=='Соперник-бот'){
+      var q=admGet(nick);
+      if(q){q.hist=q.hist||[];q.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});if(q.hist.length>12)q.hist.pop();cloudSave(nick,q);cloudPlayers[fbKey(nick)]=q;}
+    }
+  }
+  noteLoser(loser);
+  if(winner===cur){fanfare();tgConfetti();toast('🔌 Победа! Забираешь банк: +'+fmt(r.bet*2)+' в-баксов!');}
+  else if(loser===cur){sadTune();toast('🔌 Поражение… Твоя ставка ушла сопернику.');}
+  renderAll();renderWire();
+  setTimeout(function(){if(wire.cur===k){wire.cur=null;renderWire();}},4500);
+}
+function renderWire(){
+  var roomsEl=document.getElementById('wireRooms');
+  var lobbyEl=document.getElementById('wireLobby');
+  var stageEl=document.getElementById('wireStage');
+  if(!roomsEl)return;
+  var m=me();
+  /* Игровая сцена */
+  var r=wire.cur?wire.rooms[wire.cur]:null;
+  if(r){renderWireStage(r);if(stageEl)stageEl.style.display='block';if(lobbyEl)lobbyEl.style.display='none';}
+  else{if(stageEl)stageEl.style.display='none';if(lobbyEl)lobbyEl.style.display='flex';}
+  /* Список комнат */
+  var h='';
+  if(r&&r.status==='waiting'){
+    h+='<div class="wire-room" style="border-color:#ffd75e"><span>🔌 Твоя комната</span><span class="wp">'+vbIcon()+' '+fmt(r.bet)+'</span><span class="ws">⏳ ждём соперника…</span><button class="btn small" onclick="wireLeave()">✖ Закрыть</button></div>';
+  }
+  Object.keys(wire.rooms||{}).forEach(function(k){
+    var rr=wire.rooms[k];
+    if(!rr||rr.status!=='waiting')return;
+    if(Date.now()-(rr.created||0)>WIRE_JOIN_TIMEOUT*1000)return;
+    if(rr.host===cur)return;
+    h+='<div class="wire-room"><span>🔌 Комната</span><span class="wp">'+vbIcon()+' '+fmt(rr.bet)+'</span><span>хост: '+nickTag(rr.host)+'</span><button class="btn small" onclick="wireJoin(\''+k+'\')">Войти</button></div>';
+  });
+  if(!h)h='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div>';
+  roomsEl.innerHTML=h;
+}
+function renderWireStage(r){
+  var p1=document.getElementById('wireP1'),p2=document.getElementById('wireP2');
+  p1.className='wire-player'+(cur===r.p1?' me':'');
+  p1.innerHTML='<span class="wpn">👤 '+r.p1+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>';
+  p2.className='wire-player'+(r.p2===cur?' me':'');
+  p2.innerHTML=r.p2?'<span class="wpn">👤 '+r.p2+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>':'<span class="wpn">— ждём —</span><span class="wps">вход: '+WIRE_JOIN_TIMEOUT+' сек</span>';
+  var bbtn=document.getElementById('wireBtnBlue'),rbtn=document.getElementById('wireBtnRed');
+  var mineKey=cur===r.p1?'pk_1':'pk_2';
+  var oppKey=cur===r.p1?'pk_2':'pk_1';
+  var myPick=r[mineKey],oppPick=r[oppKey]||null;
+  var cap=document.getElementById('wireCap'),res=document.getElementById('wireResult');
+  bbtn.className='wire-btn blue';rbtn.className='wire-btn red';
+  bbtn.style.outline='';rbtn.style.outline='';bbtn.style.opacity='';rbtn.style.opacity='';
+  if(r.status==='choosing'){
+    bbtn.disabled=true;rbtn.disabled=true;
+    if(myPick){
+      (myPick==='blue'?bbtn:rbtn).className+=' chosen';
+      cap.textContent='Ты выбрал '+(myPick==='blue'?'СИНИЙ':'КРАСНЫЙ')+' — ждём соперника…';
+    }else{
+      bbtn.disabled=(oppPick==='blue');
+      rbtn.disabled=(oppPick==='red');
+      cap.textContent=oppPick?'Соперник выбрал провод — тебе остался другой!':'Выбирай провод!';
+    }
+    res.textContent='';res.className='wire-result';
+  }else if(r.status==='done'){
+    bbtn.disabled=true;rbtn.disabled=true;
+    (r.correct==='blue'?bbtn:rbtn).style.outline='4px solid #5ad35a';
+    (r.correct==='blue'?rbtn:bbtn).style.opacity='0.35';
+    if(myPick)(myPick==='blue'?bbtn:rbtn).className+=' chosen';
+    if(r.winner===cur){
+      res.textContent='🏆 Победа! Правильный был '+(r.correct==='blue'?'СИНИЙ':'КРАСНЫЙ')+'. Банк твой: +'+fmt(r.bet*2)+' в-баксов!';
+      res.className='wire-result w';
+    }else{
+      res.textContent='💀 Поражение. Правильный был '+(r.correct==='blue'?'СИНИЙ':'КРАСНЫЙ')+'.';
+      res.className='wire-result l';
+    }
+    cap.textContent='Раунд завершён.';
+  }
+}
+/* Таймеры комнат: истёкший вход — возврат ставки; истёкший выбор — победа выбравшему */
+setInterval(function(){
+  if(!cur)return;
+  Object.keys(wire.rooms||{}).forEach(function(k){
+    var r=wire.rooms[k];
+    if(!r)return;
+    if(r.status==='waiting'&&Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){
+      r.status='expired';
+      writeRoom(k,r);
+      if(r.host===cur){var m=me();if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}}
+      else if(fbDB){var hm=admGet(r.host);if(hm){hm.bal=(hm.bal||0)+r.bet;cloudSave(r.host,hm);}}
+      if(wire.cur===k){clearTimeout(wire.botT1);clearTimeout(wire.botT2);wire.cur=null;renderWire();}
+    }
+    if(r.status==='choosing'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000){
+      if(r.pk1&&!r.pk2){wirePayout(r,k,r.p1);}
+      else if(r.pk2&&!r.pk1){wirePayout(r,k,r.p2);}
+      else{
+        r.status='expired';
+        writeRoom(k,r);
+        if(fbDB){
+          [r.p1,r.p2].forEach(function(nick){
+            var p=admGet(nick);
+            if(p){p.bal=(p.bal||0)+r.bet;cloudSave(nick,p);cloudPlayers[fbKey(nick)]=p;}
+          });
+        }
+        if(r.p1===cur||r.p2===cur){var m=me();if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}}
+        if(wire.cur===k){wire.cur=null;renderWire();}
+      }
+    }
+    if(r.status==='done'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000*2+10000){
+      if(fbDB){try{fbDB.ref('wireRooms/'+k).remove();}catch(e){}}
+      else{delete wire.rooms[k];if(wire.cur===k)wire.cur=null;renderWire();}
+    }
+  });
+},1000);
+
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
 
@@ -1294,6 +1841,7 @@ function preload(){
     try{applyAirdropImg();}catch(e){}
     try{rebuildStrips();}catch(e){}
     try{renderTgAd();}catch(e){}
+    try{renderWire();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
     try{enableBtns();}catch(e){}
     try{renderAll();}catch(e){}
@@ -1350,7 +1898,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false};
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false,gmWins:0,gmLosses:0};
     var ref=storedRef();
     if(ref&&ref!==nick){gotRefNft=grantNft(u[nick],'по приглашению от '+ref);clearRef();}
     saveUsers(u);
@@ -1375,13 +1923,20 @@ function enter(nick){
     if(m.trades===undefined)m.trades=0;
     if(m.huntOpened===undefined)m.huntOpened=0;
     if(m.tgDone===undefined)m.tgDone=false;
+    if(m.gmWins===undefined)m.gmWins=0;
+    if(m.gmLosses===undefined)m.gmLosses=0;
     if(!m.msAwd)m.msAwd={};
     m.lastSeen=Date.now();saveMe(m);
   }
   cloudWatchOwn(nick);
   renderAll();showTab('wheel');
 }
-function logout(){flushTime();localStorage.removeItem('fts_cur');cur=null;profileView=null;stopAir();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';}
+function logout(){
+  if(gameLock){toast('🔒 Сначала заверши игру!');sadTune();return;}
+  flushTime();localStorage.removeItem('fts_cur');cur=null;profileView=null;stopAir();
+  if(wire.cur)wireLeave();
+  document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';
+}
 function me(){return getUsers()[cur];}
 function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);cloudSave(cur,m);}
 
@@ -1407,6 +1962,7 @@ setInterval(function(){
 function flushTime(){if(!cur)return;var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}}
 
 function showTab(t){
+  if(gameLock&&t!=='games'){toast('🔒 Игра идёт! Заверши её, чтобы перейти в другой раздел.');sadTune();return;}
   var m=me();
   if(t==='admin'&&!isAdmin())return;
   if(m&&LVL_REQ[t]){
@@ -1422,6 +1978,7 @@ function showTab(t){
   if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');fillNftSelect('bexGiveNft');fillNftSelect('bexGetNft');bexShow('list');}
   if(t==='shop'&&cur)document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
   if(t==='skin'&&cur)renderFreeSkins();
+  if(t==='games'&&cur){renderGmStats();renderWire();}
   if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
 }
 function updateTabLocks(){
@@ -1430,7 +1987,7 @@ function updateTabLocks(){
   var bs=document.querySelectorAll('nav.tabs button');
   for(var i=0;i<bs.length;i++){
     var t=bs[i].getAttribute('data-t');
-    var base=bs[i].getAttribute('data-label')||bs[i].textContent;
+    var base=bs[i].getAttribute('data-label')||bs[i].textContent.replace('🔒 ','');
     bs[i].setAttribute('data-label',base);
     if(LVL_REQ[t]&&lvl<LVL_REQ[t])bs[i].textContent='🔒 '+base;
     else bs[i].textContent=base;
@@ -1991,7 +2548,7 @@ function wheelList(kind){
   return src.map(function(e){var it=itemById(e.id);return it?{item:it,w:e.w}:null;}).filter(Boolean);
 }
 function spin(kind){
-  if(spinning[kind]||!cur)return;
+  if(spinning[kind]||!cur||gameLock)return;
   var m=me();if(!m)return;
   var price=kind==='lama'?LAMA_SPIN_PRICE:(kind==='ice'?ICE_SPIN_PRICE:(kind==='skin'?SKIN_SPIN_PRICE:(kind==='hunt'?HUNT_SPIN_PRICE:0)));
   var freeUsed=false;
@@ -2002,6 +2559,7 @@ function spin(kind){
     renderFreeSkins();
   }
   if(price>0&&!freeUsed){
+    if((m.bal||0
     if((m.bal||0)<price){toast('Не хватает в-баксов! Прокрут стоит '+fmt(price)+'.');sadTune();return;}
     m.bal-=price;saveMe(m);
   }
@@ -2024,14 +2582,12 @@ function spin(kind){
   /* текущая позиция ленты: следующий прокрут начинается с места остановки */
   var curIdx=stripIdx[kind];
   if(curIdx==null)curIdx=5*per;
-  /* если лента подошла к концу — незаметно перескочить на эквивалент в начале */
   if(curIdx>10*per){
     curIdx-=8*per;
     stripIdx[kind]=curIdx;
     applyTx(kind,curIdx,false);
     void strip.offsetWidth;
   }
-  /* цель: пройти 1-2 цикла и встать ровно на карту-победителя */
   var travel=per+8+Math.floor(Math.random()*per);
   var target=curIdx+travel;
   var diff=((winnerLocal-target)%per+per)%per;
@@ -2058,7 +2614,7 @@ function spin(kind){
       enableBtns();
       try{givePrize(it,kind==='ice',kind);}catch(e){}
       var ac=document.getElementById('autoChk');
-      if(kind==='gold'&&ac&&ac.checked){setTimeout(function(){spin('gold');},450);}
+      if(kind==='gold'&&ac&&ac.checked&&!gameLock){setTimeout(function(){spin('gold');},450);}
     },700);
   }
   function frame(ts){
@@ -2252,7 +2808,7 @@ function renderFreeSkins(){
 }
 
 function renderAll(){
-  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,renderFreeSkins,showAdminBtn,renderTgAd,countOnline,updateAdBanner].forEach(function(f){
+  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,renderFreeSkins,renderGmStats,showAdminBtn,renderTgAd,countOnline,updateAdBanner].forEach(function(f){
     try{f();}catch(e){}
   });
 }
@@ -2398,6 +2954,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   initFeed();
   cloudWatchPlayers();
   watchTrades();
+  watchWireRooms();
   snow();
   preload();
   enableBtns();
@@ -2406,6 +2963,3 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
-
-
-
