@@ -143,8 +143,6 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .pstat.chests .pv{color:#1b7a1b}
 .pstat.trades{border-left-color:#2b6ea8;background:linear-gradient(135deg,#f4faff,#e3f0ff)}
 .pstat.trades .pv{color:#1a5f96}
-.pstat.nft{border-left-color:#8a2be2;background:linear-gradient(135deg,#faf4ff,#ecdcff)}
-.pstat.nft .pv{color:#6a1aa8;font-size:16px}
 .best-card{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid #ffd54a;border-radius:16px;padding:12px 16px;margin-bottom:16px;max-width:560px;box-shadow:0 4px 12px rgba(200,150,0,.18)}
 .best-card .bi{width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(180deg,#fff8d8,#ffe98a);border:2px dashed #c9a23a;overflow:hidden}
 .best-card .bi img{max-width:100%;max-height:100%;object-fit:contain}
@@ -177,6 +175,8 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 #tab-skin .btn{background:linear-gradient(180deg,#e2c2ff,#a855e0);border-color:#6a1aa8;color:#2a0845}
 #tab-skin .cnt{color:#5b1a8a}
 .timer{background:#0d3a5c;color:#cfeaff;border-radius:14px;padding:11px 16px;font-weight:bold;font-size:15px;display:inline-block;margin-bottom:14px;box-shadow:0 4px 12px rgba(10,50,90,.3)}
+.timer.gold{background:linear-gradient(180deg,#7a5a10,#3a2600);color:#ffd75e;border:2px solid #c79a00}
+.timer.expired{background:linear-gradient(180deg,#b0265a,#6a1030);color:#ffd9e8;border:2px solid #d40078}
 .snow{position:absolute;top:-20px;color:#fff;font-size:16px;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 4px #9fd0ff}
 @keyframes fall{to{transform:translateY(460px) rotate(360deg)}}
 
@@ -193,6 +193,25 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .ev-badge.soon{background:linear-gradient(180deg,#a8a8a8,#6a6a6a)}
 .event-desc{font-size:14px;color:#5a4208;line-height:1.7;margin-bottom:10px}
 .event-lock{text-align:center;font-weight:bold;font-size:15px;color:#6a5a3a;background:#f5ecd8;border:2px dashed #c9a23a;border-radius:14px;padding:18px}
+
+/* ===== МАГАЗИН NFT (НОВОЕ) ===== */
+.nft-sale{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#fffdf4 0%,#fff3c4 55%,#ffe98a 100%);border:3px solid #ffa02e;border-radius:20px;padding:18px;margin-bottom:16px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(200,140,0,.28);position:relative;overflow:hidden}
+.nft-sale::before{content:"";position:absolute;inset:-60% -20%;background:radial-gradient(circle,rgba(255,215,94,.35),transparent 60%);animation:adGlow 3s ease-in-out infinite;pointer-events:none}
+.nft-sale .gif{width:150px;height:150px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(255,255,255,.65);border:2px dashed #d9a521;overflow:hidden;z-index:1}
+.nft-sale .gif img{width:100%;height:100%;object-fit:contain}
+.nft-sale .gif .fe{font-size:76px}
+.nft-sale .info{flex:1;min-width:240px;z-index:1}
+.nft-sale .nm{font-size:22px;font-weight:bold;color:#3a2600}
+.nft-sale .rt{margin-top:6px}
+.nft-sale .prc{font-size:18px;font-weight:bold;color:#9a6b00;margin-top:8px}
+.nft-sale .ds{font-size:13px;color:#5a4208;margin-top:8px;line-height:1.7}
+.nft-timerbox{margin-top:10px;display:inline-block;z-index:1}
+.nft-salebtn{font-size:17px;padding:13px 30px;margin-top:12px;background:linear-gradient(180deg,#ffa02e,#d97b06);color:#fff;z-index:1;position:relative}
+.nft-salebtn:hover{box-shadow:0 8px 20px rgba(200,110,0,.5)}
+.nft-expired{background:#f5ecd8;border:2px dashed #b0265a;border-radius:14px;padding:10px 16px;font-weight:bold;font-size:14px;color:#b0265a;display:inline-block;margin-top:12px}
+.nft-owned{background:#eaffd8;border:2px solid #1b7a1b;border-radius:14px;padding:10px 16px;font-weight:bold;font-size:14px;color:#1b7a1b;display:inline-block;margin-top:12px}
+.nft-onlytrade{margin-top:8px;font-size:12px;font-weight:bold;color:#6a1aa8;background:#ecdcff;border:2px dashed #8a2be2;border-radius:12px;padding:6px 11px;display:inline-block}
+.nft-own-cnt{margin-top:8px;font-size:13px;font-weight:bold;color:#1b7a1b}
 
 /* ===== ТАБЛИЦЫ И ИНВЕНТАРЬ ===== */
 table.rew{width:100%;border-collapse:collapse;background:#fffbe9;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(150,100,0,.15)}
@@ -251,6 +270,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 /* ===== NFT ===== */
 .nft-collection{display:flex;flex-direction:column;gap:14px}
 .nft-card{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#fffbe9,#fff3c4);border:2px solid #3d7bfa;border-radius:18px;padding:14px 18px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(20,80,140,.18)}
+.nft-card.leg{border-color:#ffa02e}
 .nft-card .gif{width:120px;height:120px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,255,255,.6);border:2px dashed #d9b95c;overflow:hidden}
 .nft-card .gif img{width:100%;height:100%;object-fit:contain}
 .nft-card .gif .fe{font-size:60px}
@@ -485,7 +505,6 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <div class="pstat money"><span class="pi">💰</span><div><div class="pv" id="profBal">0</div><div class="pl">в-баксов</div></div></div>
           <div class="pstat chests"><span class="pi">🎁</span><div><div class="pv" id="profChests">0</div><div class="pl">сундуков открыто</div></div></div>
           <div class="pstat trades"><span class="pi">🔁</span><div><div class="pv" id="profTrades">0</div><div class="pl">обменов совершено</div></div></div>
-          <div class="pstat nft"><span class="pi">🖼️</span><div><div class="pv" id="profNft">—</div><div class="pl">NFT V-Bucks</div></div></div>
         </div>
         <h3 style="color:#7a5a10;margin-bottom:10px">🏆 Самая дорогая находка из сундука</h3>
         <div id="profBest"></div>
@@ -571,6 +590,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
               <option value="nft">NFT</option>
             </select>
             <select id="bexGiveItem"></select>
+            <select id="bexGiveNft" style="display:none"></select>
             <input id="bexGiveAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
           </div>
           <div class="bex-flow"><span class="bex-arrow">⇄</span><span class="bex-note">обмен</span><span class="bex-arrow">⇄</span></div>
@@ -582,12 +602,13 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
               <option value="nft">NFT</option>
             </select>
             <select id="bexGetItem"></select>
+            <select id="bexGetNft" style="display:none"></select>
             <input id="bexGetAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
           </div>
           <button class="btn" onclick="bexCreate()">📊 Создать обмен</button>
         </div>
         <div class="bex-part" id="bex-list">
-          <div class="lvlinfo">Все обмены игроков. Нашёл подходящий — жми <b>«Готов»</b>. Нажми на ник автора — увидишь его профиль. Скины в обменах помечены 🎭.</div>
+          <div class="lvlinfo">Все обмены игроков. Нашёл подходящий — жми <b>«Готов»</b>. Нажми на ник автора — увидишь его профиль. Скины в обменах помечены 🎭, NFT — 🖼️.</div>
           <div id="bexListWrap"><div class="empty-note">Загрузка…</div></div>
         </div>
       </section>
@@ -651,7 +672,25 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 
       <section class="tab" id="tab-nft">
         <h2>🖼️ NFT</h2>
+
+        <div class="nft-sale" id="nftSaleBox">
+          <div class="gif">
+            <span class="fe" id="nftSaleEmoji" style="display:none">🪙</span>
+            <img id="nftSaleImg" style="display:none" alt="NFT Token">
+          </div>
+          <div class="info">
+            <div class="nm">🪙 NFT Token</div>
+            <div class="rt"><span class="rtag" style="background:#ffa02e">Легендарная</span></div>
+            <div class="prc" id="nftSalePrice"></div>
+            <div class="ds">Уникальная NFT с твоей гифкой! Её нельзя продать за в-баксы — только обменять на бирже. <b>Продажа временная: всего 10 дней!</b> После окончания купить Token будет нельзя — останется только обмен.</div>
+            <div class="nft-timerbox" id="nftSaleTimer"></div>
+            <div id="nftSaleAction"></div>
+          </div>
+        </div>
+
+        <h3 style="color:#7a5a10;margin:20px 0 10px">🎨 Твоя коллекция NFT</h3>
         <div class="nft-collection" id="nftCollection"></div>
+
         <div class="ad-banner" id="adBanner">
           <div class="ad-gif" id="adGifWrap"><span class="fe">🪙</span><img id="adGifImg" style="display:none" alt="NFT V-Bucks"></div>
           <div class="ad-t">🎁 Пригласи друга — и получите NFT V-Bucks ОБА!</div>
@@ -674,6 +713,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <code>/выдать Кратос Ник</code> — выдать предмет или скин<br>
           <code>/выдать Корона Ник</code> — выдать предмет или скин (корона тоже тут)<br>
           <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
+          <code>/выдать NFT Token Ник</code> — выдать NFT Token (мимо таймера, без оплаты)<br>
           <code>/выдать 100 XP Ник</code> — начислить опыт<br>
           <code>/выдать 5 сундуков скинов Ник</code> — выдать бесплатные прокруты
         </div>
@@ -772,8 +812,21 @@ var SKIN_WHEEL=[
 ];
 var NFTS=[
 {id:'nft_vbucks',name:'NFT V-Bucks',r:'rare',v:1488,e:'🪙',imgs:['vbucks_nft','nft_vbucks','nft'],sellable:false},
-{id:'nft_token',name:'Token',r:'legendary',v:7500000,e:'🪙',imgs:['token_nft','nft_token','token_gif'],sellable:false}
+{id:'nft_token',name:'Token',r:'legendary',v:10000000,e:'🪙',imgs:['token_nft','nft_token','token_gif'],sellable:true,buyable:true}
 ];
+/* ===== ОКНО ПРОДАЖИ NFT TOKEN: РОВНО 10 ДНЕЙ ===== */
+var NFT_SALE_DAYS=10;
+/* Начало продаж — дата запуска. Если нужно перенести — поменяй дату ниже. */
+var NFT_SALE_START=new Date('2026-12-12T20:00:00');
+var NFT_SALE_END=new Date(NFT_SALE_START.getTime()+NFT_SALE_DAYS*86400000);
+function nftSaleActive(){return new Date()<NFT_SALE_END;}
+function nftSaleLeftMs(){return Math.max(0,NFT_SALE_END-Date.now());}
+function saleLeftText(){
+  var d=nftSaleLeftMs();
+  var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),mi=Math.floor(d%86400000/60000),s=Math.floor(d%60000/1000);
+  if(days>0)return days+' дн '+h+' ч '+mi+' мин '+s+' сек';
+  return h+' ч '+mi+' мин '+s+' сек';
+}
 var EXTRA=[
 {key:'chest',names:['chest','сундук']},
 {key:'chest_open',names:['chest_open','chest_opened','сундук_открытый']},
@@ -1084,9 +1137,16 @@ function fillItemSelect(id){
   ITEMS.forEach(function(it){if(it.id!=='empty')h+='<option value="'+it.id+'">'+(it.noSell?'🎭 ':'')+it.e+' '+it.name+'</option>';});
   sel.innerHTML=h;
 }
+function fillNftSelect(id){
+  var sel=document.getElementById(id);if(!sel)return;
+  var h='<option value="">— выбери NFT —</option>';
+  NFTS.forEach(function(n){h+='<option value="'+n.id+'">'+n.e+' '+n.name+'</option>';});
+  sel.innerHTML=h;
+}
 function bexTypeChange(side){
   var type=document.getElementById('bex'+side+'Type').value;
   document.getElementById('bex'+side+'Item').style.display=type==='item'?'':'none';
+  document.getElementById('bex'+side+'Nft').style.display=type==='nft'?'':'none';
   document.getElementById('bex'+side+'Amt').style.display=type==='vb'?'':'none';
 }
 function bexReadSide(side){
@@ -1096,7 +1156,11 @@ function bexReadSide(side){
     if(!n||n<=0){toast('Укажи сумму в-баксов.');sadTune();return null;}
     return{t:'vb',amt:n};
   }
-  if(type==='nft')return{t:'nft'};
+  if(type==='nft'){
+    var nid=document.getElementById('bex'+side+'Nft').value;
+    if(!nid){toast('Выбери NFT.');sadTune();return null;}
+    return{t:'nft',id:nid};
+  }
   var id=document.getElementById('bex'+side+'Item').value;
   if(!id){toast('Выбери предмет или скин.');sadTune();return null;}
   return{t:'item',id:id};
@@ -1327,7 +1391,7 @@ function showTab(t){
   if(t==='daily'&&cur)renderDaily();
   if(t==='nft'&&cur)renderNft();
   if(t==='profile'&&cur)renderProfile();
-  if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');bexShow('list');}
+  if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');fillNftSelect('bexGiveNft');fillNftSelect('bexGetNft');bexShow('list');}
   if(t==='shop'&&cur)document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
   if(t==='skin'&&cur)renderFreeSkins();
   if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
@@ -1408,7 +1472,7 @@ function renderLvl(){
 }
 function renderRank(){var m=me(),el=document.getElementById('rnkVal');if(el)el.textContent=m?rankFor(m.opened||0):'—';}
 
-/* ===== ПРОФИЛЬ ===== */
+/* ===== ПРОФИЛЬ (БЕЗ ПЛИТКИ NFT) ===== */
 function renderProfile(){
   var nick=profileView||cur;
   var el1=document.getElementById('profTitle');
@@ -1425,8 +1489,6 @@ function renderProfile(){
   document.getElementById('profBal').textContent=noData?'0':fmt(m.bal||0);
   document.getElementById('profChests').textContent=noData?'0':fmt(m.opened||0);
   document.getElementById('profTrades').textContent=noData?'0':fmt(m.trades||0);
-  var nftCnt=noData?'—':((m.nfts&&m.nfts['nft_vbucks']>0)?'есть':'нет');
-  document.getElementById('profNft').textContent=nftCnt;
   var bestBox=document.getElementById('profBest');
   var best=noData?null:m.best;
   if(best){
@@ -1585,28 +1647,93 @@ setInterval(function(){
 },1000);
 
 function nftById(id){for(var i=0;i<NFTS.length;i++)if(NFTS[i].id===id)return NFTS[i];return null;}
+
+/* ===== МАГАЗИН И КОЛЛЕКЦИЯ NFT ===== */
+function buyNftToken(){
+  var m=me();if(!m)return;
+  if(m.nfts&&m.nfts['nft_token']>0){toast('🪙 NFT Token у тебя уже есть!');sadTune();return;}
+  if(!nftSaleActive()){toast('⏰ Время продажи истекло! Token теперь только на бирже.');sadTune();renderNft();return;}
+  if((m.bal||0)<NFTS[1].v){toast('💰 Не хватает в-баксов! Нужно '+fmt(NFTS[1].v)+'.');sadTune();return;}
+  m.bal-=NFTS[1].v;
+  m.nfts=m.nfts||{};
+  m.nfts['nft_token']=1;
+  m.hist.unshift({n:'Покупка NFT Token ('+fmt(NFTS[1].v)+' в-баксов)',t:new Date().toLocaleTimeString('ru-RU')});
+  if(m.hist.length>12)m.hist.pop();
+  saveMe(m);
+  fanfare();
+  showNftGet('nft_token');
+  renderAll();
+}
 function renderNft(){
   var el=document.getElementById('nftCollection');if(!el)return;
   updateAdBanner();
-  var m=me();
-  if(!m){el.innerHTML='<div class="nft-empty">Войди, чтобы увидеть свою коллекцию NFT.</div>';return;}
-  var ids=Object.keys(m.nfts||{}).filter(function(k){return m.nfts[k]>0;});
+  /* ===== МАГАЗИН: NFT TOKEN ===== */
+  var saleImg=document.getElementById('nftSaleImg');
+  var saleEm=document.getElementById('nftSaleEmoji');
+  if(saleImg&&saleEm){
+    var turl=nftGif['nft_token'];
+    if(turl){saleImg.src=turl;saleImg.style.display='block';saleEm.style.display='none';}
+    else{saleImg.style.display='none';saleEm.style.display='block';}
+  }
+  var prc=document.getElementById('nftSalePrice');
+  if(prc)prc.innerHTML='Цена: '+vbIcon()+' <b>'+fmt(10000000)+'</b> в-баксов';
+  var timerBox=document.getElementById('nftSaleTimer');
+  var actBox=document.getElementById('nftSaleAction');
+  if(timerBox&&actBox){
+    var m=me();
+    var owned=!!(m&&m.nfts&&m.nfts['nft_token']>0);
+    var active=nftSaleActive();
+    if(owned){
+      timerBox.style.display='none';
+      actBox.innerHTML='<div class="nft-owned">✅ Token у тебя! Обменять — на бирже.</div>';
+    }else if(active){
+      timerBox.style.display='';
+      timerBox.innerHTML='<span class="timer gold">⏰ Продажа ещё '+saleLeftText()+'</span>';
+      actBox.innerHTML='<button class="btn nft-salebtn" onclick="buyNftToken()">🪙 Купить Token за '+fmt(1000000+9000000)+'</button>';
+    }else{
+      timerBox.style.display='';
+      timerBox.innerHTML='<span class="timer expired">⏰ Продажа завершена</span>';
+      actBox.innerHTML='<div class="nft-expired">Купить Token больше нельзя. Ищи его на «📊 Бирже»!</div>';
+    }
+  }
+  /* ===== КОЛЛЕКЦИЯ ===== */
+  var mc=me();
+  if(!mc){el.innerHTML='<div class="nft-empty">Войди, чтобы увидеть свою коллекцию NFT.</div>';return;}
+  var ids=Object.keys(mc.nfts||{}).filter(function(k){return mc.nfts[k]>0;});
   var h='';
-  if(!ids.length){h='<div class="nft-empty">Твоя коллекция NFT пока пуста. Пригласи друга — и получишь NFT V-Bucks!</div>';}
+  if(!ids.length){h='<div class="nft-empty">Твоя коллекция NFT пока пуста. Пригласи друга — получишь NFT V-Bucks! Или купи Token, пока идёт продажа.</div>';}
   ids.forEach(function(id){
     var n=nftById(id);if(!n)return;
-    h+='<div class="nft-card"><div class="gif">'+nftTag(n)+'</div><div class="info">'+
+    h+='<div class="nft-card'+(n.r==='legendary'?' leg':'')+'"><div class="gif">'+nftTag(n)+'</div><div class="info">'+
     '<div class="nm">'+n.name+'</div>'+
     '<div class="rt"><span class="rtag" style="background:'+RAR[n.r].c+'">'+RAR[n.r].n+'</span></div>'+
     '<div class="prc">Ценность: '+vbIcon()+' '+fmt(n.v)+' в-баксов</div>'+
     '<div class="nosell">🔒 Продажа NFT пока недоступна</div>'+
-    '<div class="own">✓ У тебя есть эта NFT × '+m.nfts[id]+'</div>'+
+    '<div class="own">✓ У тебя есть эта NFT × '+mc.nfts[id]+'</div>'+
     '<div class="nftds">Обменять NFT можно на вкладке «📊 Биржа»!</div>'+
     '</div></div>';
   });
   el.innerHTML=h;
   var al=document.getElementById('adLink');if(al)al.textContent=inviteURL();
 }
+/* Таймер окна продаж — обновление каждую секунду, в 0:00 переход в «продажа завершена» */
+setInterval(function(){
+  if(curTab!=='nft'||!cur)return;
+  var timerBox=document.getElementById('nftSaleTimer');
+  var actBox=document.getElementById('nftSaleAction');
+  if(!timerBox||!actBox)return;
+  var m=me();
+  var owned=!!(m&&m.nfts&&m.nfts['nft_token']>0);
+  var active=nftSaleActive();
+  if(owned){timerBox.style.display='none';actBox.innerHTML='<div class="nft-owned">✅ Token у тебя! Обменять — на бирже.</div>';return;}
+  if(active){
+    timerBox.innerHTML='<span class="timer gold">⏰ Продажа ещё '+saleLeftText()+'</span>';
+  }else{
+    timerBox.innerHTML='<span class="timer expired">⏰ Продажа завершена</span>';
+    actBox.innerHTML='<div class="nft-expired">Купить Token больше нельзя. Ищи его на «📊 Бирже»!</div>';
+  }
+},1000);
+
 function showNftGet(nidOrName){
   var o=document.getElementById('nftGet');
   if(!o)return;
@@ -2105,7 +2232,7 @@ function showImgs(){
     h+='<div class="imgrow"><span>'+x.key+'</span><span class="'+(resolved[x.key]?'ok':'no')+'">'+(resolved[x.key]?'✓ '+resolved[x.key]:'✗ '+x.names[0]+'.png')+'</span></div>';
   });
   NFTS.forEach(function(n){
-    h+='<div class="imgrow"><span>NFT: '+n.name+'</span><span class="'+(nftGif[n.id]?'ok':'no')+'">'+(nftGif[n.id]?'✓ '+nftGif[n.id]:'✗ images/'+n.imgs[0]+'.gif')+'</span></div>';
+    h+='<div class="imgrow"><span>NFT: '+n.name+'</span><span class="'+(nftGif[n.id]?'ok':'no')+'">'+(nftGif[n.id]?'✓ '+nftGif[n.id]:'✗ images/'+n.imgs[0]+'.png или .gif')+'</span></div>';
   });
   ITEMS.forEach(function(it){
     h+='<div class="imgrow"><span>'+it.name+'</span><span class="'+(resolved[it.id]?'ok':'no')+'">'+(resolved[it.id]?'✓ '+resolved[it.id]:'✗ '+it.imgs[0]+'.png')+'</span></div>';
@@ -2170,6 +2297,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   buildStrip(document.getElementById('stripHunt'),wheelList('hunt').map(function(x){return x.item;}));
   recenterAll();
   document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
+  fillNftSelect('bexGiveNft');fillNftSelect('bexGetNft');
   buildRewards();
   initFeed();
   cloudWatchPlayers();
@@ -2182,6 +2310,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
+
 
 
 
