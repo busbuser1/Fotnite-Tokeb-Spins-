@@ -72,7 +72,6 @@ header.top .logo{font-weight:bold;font-size:19px;background:linear-gradient(180d
 @keyframes feedin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .feed-it .fn{font-weight:bold;color:#5a4208}
 .feed-it .fu{color:#8a6a1f;margin-top:4px}
-.feed-it .fu .adm{display:inline-block;background:linear-gradient(180deg,#4b96d4,#2b6ea8);color:#fff;border-radius:999px;padding:2px 11px;font-weight:bold;box-shadow:0 2px 5px rgba(20,70,120,.3)}
 .feed-it .rk{color:#7a5a10;font-weight:bold}
 .feed-it .fuava{width:20px;height:20px;vertical-align:middle;border-radius:6px;margin-right:4px;border:1px solid #d9b95c;background:#fff;object-fit:contain}
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
@@ -350,6 +349,24 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 .safe-it .si{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px}
 .safe-it .si img{max-width:100%;max-height:100%;object-fit:contain}
 
+/* ===== ФОНЫ НИКНЕЙМА ===== */
+.nickstyled{padding:2px 11px;border-radius:999px;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);text-decoration:none;display:inline-block}
+.nickstyled:hover{color:#fff;text-decoration:none;filter:brightness(1.1)}
+.nb-bg_black{background:linear-gradient(180deg,#333,#111)}
+.nb-bg_gray{background:linear-gradient(180deg,#9aa3ab,#6d757c)}
+.nb-bg_green{background:linear-gradient(180deg,#3fbf5f,#1e7a33)}
+.nb-bg_blue{background:linear-gradient(180deg,#4b96d4,#1a4ec0)}
+.nb-bg_purple{background:linear-gradient(180deg,#b45cff,#7a2bd4)}
+.nb-bg_yellow{background:linear-gradient(180deg,#ffd75e,#d9a521);color:#3a2600!important;text-shadow:none}
+.nb-bg_pink{background:linear-gradient(180deg,#e34a8c,#b0265a)}
+.nb-bg_red{background:linear-gradient(180deg,#ff5a5a,#b02020);box-shadow:0 0 10px rgba(255,60,60,.6)}
+.bg-tile{background:#fff;border:2px solid #7db8dd;border-radius:14px;padding:10px;width:118px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.bg-tile:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(20,80,140,.25)}
+.bg-tile.cur{border-color:#1b7a1b;background:#eaffd8;outline:2px solid #1b7a1b}
+.bg-tile.locked{opacity:.55;cursor:default}
+.bg-chip{width:64px;height:26px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;color:#fff}
+.bg-chip.darktext{color:#3a2600}
+
 /* ===== АИРДРОП ===== */
 .air-info{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .air-timer{background:#0d3a5c;color:#cfeaff;border-radius:14px;padding:10px 15px;font-weight:bold;font-size:14px}
@@ -476,7 +493,6 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 </style>
 </head>
 <body>
-
 <div id="auth">
   <h1>Fortnite Token Spins</h1>
   <div class="sub">Вход или регистрация игрока</div>
@@ -536,6 +552,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
           <button class="btn small" onclick="logout()">Выйти</button>
         </header>
+
         <section class="tab act" id="tab-wheel">
           <h2>Открой сундук и крути колесо!</h2>
           <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События и Скины · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Мега-награды: <b>Ур. 100 (50 000 XP)</b> — 5 сундуков скинов · <b>Ур. 250 (100 000 XP)</b> — предмет с шансом ×3 · <b>Ур. 500 (500 000 XP)</b> — 1 000 000 в-баксов · <b>Ур. 1000 (1 000 000 XP)</b> — 100 сундуков скинов!</div>
@@ -666,7 +683,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <div class="prof-top">
             <div class="prof-ava" id="profAva"><span class="fe">👤</span></div>
             <div class="prof-info">
-              <div class="pn"><span id="profNick">—</span>
+              <div class="pn"><span id="profNickWrap"></span>
                 <span class="prof-badges">
                   <span class="pbadge rank" id="profRankBadge">🏅 —</span>
                   <span class="pbadge lvl" id="profLvlBadge">⭐ ур. 0</span>
@@ -686,6 +703,9 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле, ленте и на бирже)</h3>
             <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле и в ленте активностей. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
             <div class="ava-grid" id="avaGrid"></div>
+            <h3 style="color:#7a5a10;margin:22px 0 10px">🎨 Фон никнейма</h3>
+            <div class="lvlinfo">Фон одевается на твой ник и виден <b>везде</b>, где он появляется: в профиле, ленте активностей, на бирже и в комнатах «Проводов». Фоны покупаются в «🛒 Магазине».</div>
+            <div class="ava-grid" id="bgGrid"></div>
           </div>
         </section>
 
@@ -707,6 +727,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <h3 class="ll">🎭 Шансы сундука скинов</h3>
           <table class="rew"><thead><tr><th>Скин</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="skinRewBody"></tbody></table>
         </section>
+
         <section class="tab" id="tab-shop">
           <h2>🛒 Магазин</h2>
           <div class="shop-card">
@@ -732,6 +753,9 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             <div class="safe-cap"><div class="fill" id="safeFill" style="width:0%"></div><div class="txt" id="safeTxt">0 / 50</div></div>
             <div id="safeList"></div>
           </div>
+          <h3 class="ll">🎨 Фоны никнейма</h3>
+          <div class="lvlinfo">Купи фон и одень его на свой ник в профиле — он будет виден везде, где отображается ник. Красный — по <b>супер-скидке</b>: вместо 1 000 000 всего <b>500 500 500</b> в-баксов!</div>
+          <div id="bgShopList"></div>
           <h3 class="ll">🦙 Рулетка с ламами</h3>
           <div class="lvlinfo">Один прокрут — <b id="lamaPriceTxt"></b> в-баксов. Пусто выпадает чаще всего. Выпавшая лама идёт прямо в инвентарь.</div>
           <div class="chest-wrap">
@@ -933,6 +957,37 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 </div>
 <script>
 var RAR={none:{n:'—',c:'#8a8a8a'},common:{n:'Обычная',c:'#7ec850'},uncommon:{n:'Необычная',c:'#3fa34d'},rare:{n:'Редкая',c:'#3d7bfa'},epic:{n:'Эпическая',c:'#a44bfa'},legendary:{n:'Легендарная',c:'#ffa02e'},secret:{n:'Секретная',c:'#b0265a'},impossible:{n:'Невозможно',c:'#c79a00'},imsecret:{n:'Невозможно-Секретная',c:'#d40078'}};
+
+/* ===== ФОНЫ НИКНЕЙМА: ДАННЫЕ ===== */
+var NIC_BGS=[
+{id:'bg_black', name:'Чёрный (админ)',    price:0,         admin:true},
+{id:'bg_gray',  name:'Серый',             price:1500},
+{id:'bg_green', name:'Зелёный',           price:2600},
+{id:'bg_blue',  name:'Синий',             price:5000},
+{id:'bg_purple',name:'Фиолетовый',        price:7400},
+{id:'bg_yellow',name:'Жёлтый',            price:15000,     dark:true},
+{id:'bg_pink',  name:'Тёмно-Розовый',     price:50000},
+{id:'bg_red',   name:'Красный (скидка!)', price:500500500, old:1000000}
+];
+function bgById(id){for(var i=0;i<NIC_BGS.length;i++)if(NIC_BGS[i].id===id)return NIC_BGS[i];return null;}
+/* Какой фон сейчас одет на ник:
+   админ bus_buser по умолчанию — чёрный, но может сменить на купленный;
+   обычный игрок — только тот, что он купил и одел. */
+function bgForNick(nick){
+  var m=admGet(nick)||(getUsers()[nick]||null);
+  var isAdm=ADMIN_NICKS.indexOf(nick)>=0;
+  if(m&&m.nickbg&&bgById(m.nickbg)){
+    if(isAdm||((m.ownedBgs||{})[m.nickbg]))return m.nickbg;
+  }
+  if(isAdm)return 'bg_black';
+  return null;
+}
+function nickHTML(n){
+  var bg=bgForNick(n);
+  if(bg)return '<span class="nickstyled nb-bg_'+bg+'">'+(n||'?')+'</span>';
+  return '<span>'+(n||'?')+'</span>';
+}
+
 var ITEMS=[
 {id:'empty',name:'Пусто',r:'none',v:0,w:20,e:'⬛',imgs:['empty','pusto']},
 {id:'st_smile',name:'Стикер Смайл',r:'common',v:100,w:10,e:'🙂',imgs:['sticker_smile','smile']},
@@ -1076,7 +1131,7 @@ function cloudWatchOwn(nick){
     });
   }catch(e){}
 }
-var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','gmWins','gmLosses','avatar','best'];
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','gmWins','gmLosses','avatar','best','ownedBgs','nickbg'];
 function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
@@ -1124,8 +1179,9 @@ function openProfile(nick){
   profileView=(nick&&nick!==cur)?nick:null;
   showTab('profile');
 }
+/* Ник с фоном (если фон одет) — работает везде: лента, биржа, комнаты, профиль */
 function nickTag(n){
-  return '<span class="nicklink" onclick="openNick('+nickIdx(n||'?')+')">'+(n||'?')+'</span>';
+  return '<span class="nicklink" onclick="openNick('+nickIdx(n||'?')+')">'+nickHTML(n)+'</span>';
 }
 
 var SITE_URL='https://busbuser1.github.io/Fotnite-Tokeb-Spins-/';
@@ -1169,7 +1225,7 @@ var ADMIN_NICKS=['bus_buser'];
 function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
 function showAdminBtn(){var ab=document.getElementById('btnAdmin');if(ab)ab.style.display=isAdmin()?'':'none';}
 function admPlayers(){return (fbDB&&Object.keys(cloudPlayers).length)?cloudPlayers:getUsers();}
-function admGet(nick){return (fbDB&&cloudPlayers[fbKey(nick)])?cloudPlayers[fbKey(nick)]:(getUsers()[nick]||null);}
+function admGet(nick){return (fbDB&&cloudPlayers[fbKey(nick)])?cloudPlayers[fbKey(nick)]:((getUsers()[nick])||null);}
 function admMutate(nick,fn){
   var src=(fbDB&&cloudPlayers[fbKey(nick)])?cloudPlayers[fbKey(nick)]:getUsers()[nick];
   if(!src)return false;
@@ -1217,8 +1273,10 @@ function admStats(nick){
   if(!m){el.innerHTML='<span class="adm-err">Игрок «'+nick+'» не найден.</span>';return;}
   var nft=(m.nfts&&m.nfts['nft_vbucks']>0)?'есть ✓':'нет';
   var tok=(m.nfts&&m.nfts['nft_token']>0)?'есть ✓':'нет';
+  var bg=bgForNick(nick);
+  var bgT=bg?bgById(bg).name:'нет';
   var online=m.lastSeen&&(Date.now()-m.lastSeen<120000);
-  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' · 🎁 сундуков: '+fmt(m.opened||0)+' · 🏹 охотничьих: '+fmt(m.huntOpened||0)+' · 🔁 обменов: '+fmt(m.trades||0)+' · 🎭 бесплатных прокрутов: '+(m.freeSkinChests||0)+' · 🖼️ NFT: '+nft+' · 🪙 Token: '+tok;
+  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' · 🎁 сундуков: '+fmt(m.opened||0)+' · 🏹 охотничьих: '+fmt(m.huntOpened||0)+' · 🔁 обменов: '+fmt(m.trades||0)+' · 🎭 бесплатных прокрутов: '+(m.freeSkinChests||0)+' · 🖼️ NFT: '+nft+' · 🪙 Token: '+tok+' · 🎨 фон ника: '+bgT;
 }
 function admError(msg){
   var el=document.getElementById('admInfo');if(el)el.innerHTML='<span class="adm-err">'+msg+'</span>';
@@ -1569,12 +1627,27 @@ function gmResolve(){
     m.hist.unshift({n:'Больше-Меньше: не успел выбрать (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
     if(m.hist.length>12)m.hist.pop();
     saveMe(m);
+    renderAll();
+  }
+}
+function gmResolve(){
+  if(gm.st!=='choosing')return;
+  gm.st='idle';
+  setGameLock(false);
+  sadTune();
+  var m=me();
+  if(m){
+    m.gmLosses=(m.gmLosses||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: не успел выбрать (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
   }
   var res=document.getElementById('gmResult');
   res.textContent='⏰ Время вышло! Ставка сгорела.';
   res.className='gm-result l';
   document.getElementById('gmCap').textContent='Число: '+gm.num+'. Ставка потеряна.';
   document.getElementById('gmBtns').style.visibility='hidden';
+  document.getElementById('gmTimerBox').style.display='short';
   document.getElementById('gmTimerBox').style.display='none';
   document.getElementById('gmStartBtn').disabled=false;
   gm.bet=0;
@@ -1583,7 +1656,9 @@ function gmResolve(){
 function gmFinish(won,n,ref){
   var m=me();if(!m)return;
   var big=document.getElementById('gmBig');
-  var res=document.getElementById('gmResult'),cap=document.getElementById('gmCap');
+  var res=document.getElementById('gmResult'),cap=document.getElementById('gmGenerate');
+  var cap=document.getElementById('gmCap');
+  var res2=document.getElementById('gmResult');
   big.className=big.className.replace(' roll','')+(won?' resultwin':' resultlose');
   if(won){
     var prize=gm.bet*2;
@@ -1614,25 +1689,76 @@ function gmFinish(won,n,ref){
   },1600);
 }
 
-/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА (ИСПРАВЛЕНО) =====
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА (ФИКС: серверное время) =====
    Выбор игрока хранится под ключами pk1/pk2 (НЕ pk_1/pk_2!) */
-var wire={rooms:{},cur:null,botT1:null,botT2:null};
+var wire={rooms:{},cur:null,botT1:null,botT2:null,writeOK:true,connected:false};
+
+/* --- Точное время: синхронизируемся с сервером Firebase.
+       Часы телефона, сбитые на минуту, больше не ломают таймеры комнат. --- */
+var srvOffset=0;
+function initWireTime(){
+  if(!fbDB)return;
+  try{
+    fbDB.ref('.info/serverTimeOffset').on('value',function(s){srvOffset=s.val||0;});
+  }catch(e){}
+}
+function nowSrv(){return Date.now()+(fbDB?srvOffset:0);}
+
+/* --- Запись комнаты: локально сразу, в облако — с проверкой отказа --- */
 function writeRoom(k,r){
-  wire.rooms[k]=r;                                  /* локальная копия обновляется сразу */
+  wire.rooms[k]=r;
   if(fbDB){
-    try{var p=fbDB.ref('wireRooms/'+k).set(r);if(p&&p.catch)p.catch(function(e){});}catch(e){}
+    try{
+      var p=fbDB.ref('wireRooms/'+k).set(r);
+      if(p&&p.catch)p.catch(function(){
+        wire.writeOK=false;
+        toast('⚠ Онлайн-комнаты недоступны. Игра с ботом.');
+        if(r.status==='waiting'&&r.host===cur&&!r.botPlanned){botJoin(k);}
+        try{renderWire();}catch(e){}
+      });
+    }catch(e){wire.writeOK=false;}
   }
   renderWire();
 }
+/* --- Наблюдение за облаком: если чтение запрещено — сообщаем --- */
 function watchWireRooms(){
   if(!fbDB)return;
-  try{fbDB.ref('wireRooms').on('value',function(s){
-    var remote=s.val()||{};
-    Object.keys(remote).forEach(function(k){wire.rooms[k]=remote[k];});
-    if(curTab==='games')renderWire();
-  });}catch(e){}
+  try{
+    fbDB.ref('wireRooms').on('value',function(s){
+      var remote=s.val()||{};
+      Object.keys(remote).forEach(function(k){wire.rooms[k]=remote[k];});
+      if(curTab==='games')renderWire();
+    },function(){
+      wire.writeOK=false;
+      toast('⚠ Не удалось читать комнаты из облака. Игра с ботом.');
+      try{renderWire();}catch(e){}
+    });
+  }catch(e){}
 }
 function wireChip(v){var el=document.getElementById('wireBet');if(el)el.value=v;}
+
+/* --- Бот: подключается, если облако недоступно --- */
+function botJoin(k){
+  var r=oppositejoin(k);
+  if(!r||r.status!=='waiting'||r.botPlanned)return;
+  r.botPlanned=true;
+  wire.botT1=setTimeout(function(){
+    var rr=wire.rooms[k];
+    if(!rr||rr.status!=='waiting')return;
+    rr.p2='Соперник-бот';rr.started=nowSrv();rr.status='choosing';
+    rr.correct=Math.random()<0.5?'blue':'red';
+    coinSnd();toast('🤖 К комнате присоединился Соперник-бот! Выбирай провод!');
+    writeRoom(k,rr);
+    wire.botT2=setTimeout(function(){
+      var rr2=wire.rooms[k];
+      if(!rr2||rr2.status!=='choosing')return;
+      rr2.pk2=Math.random()<0.5?'blue':'red';
+      writeRoom(k,rr2);
+      wireCheckDone(rr2,k);
+    },1800+Math.floor(Math.random()*2200));
+  },1500+Math.floor(Math.random()*1500));
+}
+
 function wireCreateRoom(){
   if(!cur)return;
   if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
@@ -1641,31 +1767,477 @@ function wireCreateRoom(){
   if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
   if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
   m.bal-=b;saveMe(m);
-  var r={p1:cur,host:cur,bet:b,created:Date.now(),status:'waiting'};
+  var r={p1:cur,host:cur,bet:b,created:nowSrv(),status:'waiting'};
   if(fbDB){
-    var k;try{k=fbDB.ref('wireRooms').push().key;}catch(e){k='r'+Date.now();}
+    var k;try{k=fbDB.ref('wireRooms').push().key;-t;}catch(e){k='r'+Date.now();}
     wire.cur=k;writeRoom(k,r);
     buySnd();toast('🔌 Комната создана! Ждём соперника…');renderWire();
   }else{
     var k2='r'+Date.now();
     wire.rooms[k2]=r;wire.cur=k2;
-    buySnd();toast('🔌 Комната создана! Ищем соперника…');
+    buySnd();toast('📴 Офлайн-режим: играем с ботом!');
+    botJoin(k2);
     renderWire();
-    wire.botT1=setTimeout(function(){
-      var rr=wire.rooms[k2];
-      if(!rr||rr.status!=='waiting')return;
-      rr.p2='Соперник-бот';rr.started=Date.now();rr.status='choosing';
-      rr.correct=Math.random()<0.5?'blue':'red';
-      coinSnd();toast('🤖 К комнате присоединился Соперник-бот! Выбирай провод!');
-      renderWire();
-      wire.botT2=setTimeout(function(){
-        var rr2=wire.rooms[k2];
-        if(!rr2||rr2.status!=='choosing')return;
-        rr2.pk2=Math.random()<0.5?'blue':'red';
-        renderWire();
-        wireCheckDone(rr2,k2);
-      },1800+Math.floor(Math.random()*2200));
-    },2200+Math.floor(Math.random()*2200));
+ online-wait}
+}
+function wireLeave(){
+  if(!wire.cur)return;
+  var r=wire.rooms[wire.cur];
+  if(r){
+    if(r.status==='waiting'&&r.host===cur){
+      var m=me();
+      if(m){m.bal=(m.bal|0)+r.bet;saveMe(m);toast('Ставка вернулась на счёт.');}
+  }
+    if(fbDB){try{fbDB.ref('wireRooms/'+wire.cur).remove();}catch(e){}}
+    else{delete wire.rooms[would.cur];}
+    else{delete wire.rooms[wire.cur];}
+  }
+  clearTimeout(wire.botT1);clearTimeout(wire.botT2);
+  wire.cur=null;
+  sadTune();renderWire();renderAll();
+}
+function wireJoin(k){
+  if(wire.cur){toast('Тyou уже в комнате!');sadTune();return;}
+  var r=wire.rooms[k];
+  if(!r||r.status!=='waiting'){toast('Комната уже неактивна.');sadTune();renderWire();return;}
+  if(r.host===cur){toast('Это твоя комната 🙂');return;}
+  if(!r.created||typeof r.created!=='number'||r.created>nowSrv()+120000){
+    r.created=nowSrv();
+  }
+  if(nowSrv()-r.created>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderWire();return;}
+  var m=me();if(!m)return;
+  if((m.bal||0)<r.bet){toast('💰 Не хватает в-баксов на ставку '+fmt(r.bet)+'!');sadTune();return;}
+  m.bal-=r.bet;saveMe(m);
+  r.p2=cur;r.started=nowSrv();r.status='choosing';
+  r.correct=Math.random()<0.5?'blue':'red';
+  writeRoom(k,r);
+  wire.cur=k;
+  buySnd();toast('🔌 Ты в игре! Выбирай провод!');
+  renderWire();
+}
+function wirePick(color){
+  if(!wire.cur)return;
+  var r=wire.rooms[wire.cur];
+  if(!r||r.status!=='choosing')return;
+  var mineKey=cur===r.p1?'pk1':'pk2';
+  var oppKey=wire.cur===r.p1?'pk2':'pk1';
+  if(r[mineKey]){toast('Ты уже выбрал!');return;}
+  if(r[oppKey]&&r[oppKey]===color){toast('⛔ Этот провод уже занял соперник — одинаковые нельзя!');sadTune();return;}
+  r[mineKey]=color;
+  writeRoom(wire.cur,r);
+  beep(440,0.12,'triangle',0.15);
+  renderWire();
+  wireCheckDone(r,wire.cur);
+}
+function wireCheckDone(r,k){
+  if(!r||r.status!=='choosing')return;
+  if(!(r.pk1&&r.pk2))return;
+  var winner=(r.pk1===r.correct)?r.p1:r.p2;
+  wirePayout(r,k,winner);
+}
+function wirePayout(r,k,winner){
+  if(r.status==='done')return;                      /* выплата только один раз! */
+  var loser=winner===r.p1?r.p2:r.p1;
+  r.status='done';r.winner=winner;
+  writeRoom(k,r);
+  if(winner===cur){
+    var m=me();
+    if(m){
+      m.bal=(m.bal||0)+r.bet*2;
+      m.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(m.hist.length>12)m.hist.pop();
+      saveMe(m);
+    }
+  }else if(fbDB&&winner!=='Соперник-бот'){
+    var p=admGet(winner);
+    if(p){
+      p.bal=(p.bal||0)+r.bet*2;
+      p.hist=p.hist||[];
+      p.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('wru-RU')});
+      if(p.hist.length>12)p.hist.pop();
+      cloudSave(winner,p);cloudPlayers[fbKey(winner)]=p;
+    }
+  }
+  if(loser===cur){
+    var lm=me();
+    if(lm){
+      lm.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(lm.hist.length>12)lm.hist.pop();
+      saveMe(lm);
+    }
+  }else if(fbDB&&loser&&loser!=='Соперник-бот'){
+    var q=admGet(loser);
+    if(q){
+      q.hist=q.hist||[];
+      q.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(q.loghist.length>12)q.hist.pop();
+      cloudSave(loser,q);cloudPlayers[fbKey(loser)]=q;
+    }
+  }
+  if(winner===cur){fanfare();tgConfetti();toast('🔌 Победа! Забираешь банк: +'+fmt(r.bet*2)+' в-баксов!');}
+  else if(loser===cur){sadTune();toast('🔌 Поражение… Твоя ставка ушла сопернику.');}
+  renderAll();renderWire();
+  setTimeout(function(){if(wire.cur===k){wire.cur=null;renderWire();}},4500);
+}
+function renderWire(){
+  var roomsEl=document.getElementById('wireRooms');
+  var lobbyEl=document.getElementById('wireLobby');
+  var stageEl=document.getElementById('wireStage');
+  if(!roomsEl)return;
+  var r=wire.cur?wire.rooms[wire.cur]:null;
+  if(r){renderWireStage(r);if(stageEl)stageEl.style.display='block';if(lobbyEl)lobbyEl.style.display='none';}
+  else{if(stageEl)stageEl.style.display='none';if(lobbyEl)lobbyEl.style.display='flex';}
+  var h='';
+  h+='<div class="wire-note">'+((fbDB&&wire.writeOK)?'🌐 Онлайн: комнаты видят все игроки. Вход в комнату — '+WIRE_JOIN_TIMEOUT+' сек.':'📴 Офлайн: облако недоступно — играешь с ботом на этом устройстве.')+'</div>';
+  if(r&&r.status==='waiting'){
+    h+='<div class="wire-room" style="border-color:#ffd75e"><span>🔌 Твоя комната</span><span class="wp">'+vbIcon()+' '+fmt(r.bet)+'</span><span class="ws">⏳ ждём соперника…</span><button class="botPull small" onclick="wireLeave()">✖ Закрыть</button></div>';
+  }
+  Object.keys(wire.rooms||{}).forEach(function(k){
+    var rr=wire.rooms[k];
+    if(!rr||rr.status!=='waiting')return;
+    if(!rr.created||typeof rr.created!=='number')return;
+    if(nowSrv()-rr.created>WIRE_JOIN_TIMEOUT*1000)return;
+    if(rr.host===cur)return;
+    h+='<div class="wire-room"><span>🔌 Комната</span><span class="wp">'+vbIcon()+' '+fmt(rr.bet)+'</span><span>хост: '+nickTag(rr.host)+'</span><button class="btn small" onclick="wireJoin(\''+k+'\')">Войти</button></div>';
+  });
+  if(!h.replace(/<div class="wire-note">.*?<\/div>/,''))h='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Correct. Создай свою!</div>';
+  roomsEl.innerHTML=h;
+}
+function renderWireStage(r){
+  var p1=document.getElementById('wireP1'),p2=document.getElementById('wireP2');
+  p1.className='wire-player'+(cur===r.p1?' me':'');
+  p1.innerHTML='<span class="wpn">👤 '+nickHTML(r.p1)+'</span><span class="bombs">'+vbIcon()+' '+fmt(r.bet)+'</span>';
+  p2.className='wire-player'+(r.p2===cur?' me':'');
+  p2.innerHTML=r.p2?'<span class="wpn">👤 '+nickHTML(r.p2)+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>':'<span class="wpn">— ждём —</span><span class="wps">вход: '+WIRE_JOIN_TIMEOUT+' сек</span>';
+  var bbtn=document.getElementById('wireBtnBlue'),rbtn=document.getElementById('wireBtnRed');
+  var mineKey=cur===r.p1?'pk1':'pk2';
+  var oppKey=cur===r.p1?'pk2':'pk1';
+  var myPick=r[mineKey],oppPick=r[oppKey]||null;
+  var cap=document.getElementById('wireCap'),res=document.getElementById('wireResult');
+  bbtn.className='wire-btn blue';rbtn.className='wire-btn red';
+  bbtn.style.outline='';rbtn.style.outline='';bbtn.style.opacity='';rbtn.style.opacity='';
+  if(r.status==='waiting'){
+    bbtn.disabled=true;rbtn.disabled=true;
+    cap.textContent='Ждём соперника…';
+    res.textContent='';res.className='wire-result';
+  }else if(r.status==='choosing'){
+    if(myPick){
+      (myPick==='blue'?bbtn:rbtn).className+=' chosen';
+      bbtn.disabled=true;rbtn.disabled=true;
+      cap.textContent='Ты выбрал '+(myPick==='blue'?'СИНИЙ':'КРАСНЫЙ')+' — ждём соперника…';
+    }else{
+      bbtn.disabled=(oppPick==='blue');
+      rbtn.disabled=(oppPick==='red');
+      cap.textContent=oppPick?'Соперник выбрал провод — тебе остался другой!':'Выбирай провод!';
+    }
+    res.textContent='';res.className='wire-result';
+  }else if(r.status==='done'){
+    bbtn.disabled=true;rbtn.disabled=true;
+    (r.correct==='blue'?bbtn:rbtn).classList.add('correct');
+    (r.correct==='blue'?rbtn:bbtn).classList.add('wrong');
+    if(myPick)(myPick==='blue'?bbtn:rbtn).className+=' chosen';
+    if(r.winner===cur){
+      res.textContent='🏆 Победа! Правильный был '+(r.correct==='blue'?'СИНИЙ':'КРАСНЫЙ')+'. Банк т your:'+fmt(r.bet*2)+' в-баксов!';
+      res.className='wire-result w';
+}
+    }else{
+      res.textContent='💀 Поражение. Правильный был '+(r.correct==='blue'?'СИНИЙ':'КРАСНЫЙ')+'.';
+      res.className='wire-result l';
+    }
+    cap.textContent='Раунд завершён.';
+  }
+}
+/* Таймеры комнат (время серверное!): истёкший вход — возврат ставки,
+   истёкший выбор — победа выбравшему. Решает только хост. */
+setInterval(function(){
+  if(!cur)return;
+  Object.keys(wire.rooms||{}).forEach(function(k){
+    var r=wire.rooms[k];
+    if(!r)return;
+    if(r.status==='waiting'){
+      if(!r.created||typeof r.created!=='number')return;
+      if(nowSrv()-r.created<=WIRE_JOIN_TIMEOUT*1000)return;
+      if(r.host!==cur)return;
+      r.status='expired';
+      writeRoom(k,r);
+      var m=me();
+      if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}
+      if(wire.cur===k){clearTimeout(wire.botT1);clearTimeout(wire.botT2);wire.cur=null;renderWire();}
+    }
+    if(r.status==='choosing'){
+      if(!r.started||typeof r.started!=='number')r.started=nowSrv();
+      if(nowSrv()-r.started<=WIRE_PICK_TIMEOUT*1000)return;
+      if(cur!==r.p1)return;
+      if(r.pk1&&!r.pk2){wirePayout(r,k,r.p1);}
+      else if(r.pk2&&!r.pk1){wirePayout(r,k,r.p2);}
+      else{
+        r.status='expired';
+        writeRoom(k,r);
+        if(fbDB){
+          [r.p1,r.p2].forEach(function(nick){
+            var p=admGet(nick);
+            if(p){p.bal=(p.bal||0)+r.bet;cloudSave(nick,p);cloudPlayers[fbKey(nick)]=p;}
+          });
+        }
+        if(r.p1===cur){
+          var m2=me();
+          if(m2){m2.bal=(m2.bal||0)+r.bent;saveMe(m2);r.bet;saveMe(m2);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
+        }
+        if(wire.cur===k){wire.cur=null;renderWire();}
+      }
+    }
+    if(r.status==='done'){
+      var base=r.started||r.created||nowSrv();
+      if(nowSrv()-base>WIRE_PICK_TIMEOUT*1000*2+10000){
+        if(fbDB){try{fbDB.ref('wireRooms/'+k).remove();}catch(e){}}
+        else{delete wire.rooms[k];if(wire.cur===k)wire.cur=gardless null;renderWire();}
+      }
+    }
+  });
+},1000);
+initWireTime();
+/* ===== ИГРА 1: БОЛЬШЕ-МЕНЬШЕ ===== */
+var gm={st:'idle',num:0,bet:0,raf:null,startT:0,lastBeep:-1,dir:null};
+function gmChip(v){var el=document.getElementById('gmBet');if(el)el.value=v;}
+function renderGmStats(){
+  var m=me();
+  var w=document.getElementById('gmWins'),l=document.getElementById('gmLosses'),b=document.getElementById('gmCurBet');
+  if(w)w.textContent=m?fmt(m.gmWins||0):'0';
+  if(l)l.textContent=m?fmt(m.gmLosses||0):'0';
+  if(b)b.textContent=gm.bet?fmt(gm.bet):'—';
+}
+function gmStart(){
+  if(gameLock||!cur)return;
+  var m=me();if(!m)return;
+  if(gm.st!=='idle')return;
+  var b=parseInt(document.getElementById('gmBet').value,10);
+  if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  m.bal-=b;saveMe(m);
+  gm.bet=b;gm.st='rolling';gm.num=0;gm.dir=null;gm.lastBeep=-1;
+  setGameLock(true);
+  clickSnd();renderAll();
+  var big=document.getElementById('gmBig'),cap=document.getElementById('gmCap');
+  var res=document.getElementById('gmResult');
+  res.textContent='';res.className='gm-result';
+  document.getElementById('gmTimerBox').style.display='none';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  document.getElementById('gmStartBtn').disabled=true;
+  cap.textContent='Крутим число…';
+  big.className='gm-big roll';
+  var start=performance.now();
+  function roll(ts){
+    if(gm.st!=='rolling')return;
+    var p=(ts-start)/GM_ROLL1;
+    if(p>=1){
+      gm.num=1+Math.floor(Math.random()*100);
+      big.textContent=gm.num;
+      big.className='gm-big stop';
+      beep(880,0.14,'triangle',0.16);
+      gm.st='choosing';gm.startT=Date.now();
+      cap.textContent='Число остановлено: '+gm.num+'. Больше или меньше?';
+      document.getElementById('gmTimerBox').style.display='block';
+      document.getElementById('gmBtns').style.visibility='visible';
+      document.getElementById('gmBtnBig').disabled=false;
+      document.getElementById('gmBtnSmall').disabled=false;
+      document.getElementById('gmBtnBig').className='gm-btn bigger';
+      document.getElementById('gmBtnSmall').className='gm-btn smaller';
+      gmTick();
+      return;
+    }
+    big.textContent=1+Math.floor(Math.random()*100);
+    if(p>0.8)tickSnd();
+    gm.raf=requestAnimationFrame(roll);
+  }
+  gm.raf=requestAnimationFrame(roll);
+}
+function gmTick(){
+  if(gm.st!=='choosing')return;
+  var left=GM_TIME-(Date.now()-gm.startT)/1000;
+  if(left<=0){gmResolve();return;}
+  var tm=document.getElementById('gmTimer');
+  document.getElementById('gmTimerFill').style.width=(left/GM_TIME*100)+'%';
+  document.getElementById('gmTimerTxt').textContent=Math.ceil(left)+' с';
+  tm.className='gm-timer'+(left<=4?' urgent':'');
+  var c=Math.ceil(left);
+  if(c<=3&&c!==gm.lastBeep){gm.lastBeep=c;tickSnd();}
+  setTimeout(gmTick,100);
+}
+function gmChoose(dir){
+  if(gm.st!=='choosing')return;
+  gm.st='reveal';gm.dir=dir;
+  var btn=document.getElementById(dir==='big'?'gmBtnBig':'gmBtnSmall');
+  var other=document.getElementById(dir==='big'?'gmBtnSmall':'gmBtnBig');
+  btn.className+=' chosen';other.disabled=true;btn.disabled=true;
+  document.getElementById('gmTimerBox').style.display='none';
+  var big=document.getElementById('gmBig'),cap=document.getElementById('gmCap');
+  cap.textContent='Крутим второе число…';
+  big.className='gm-big roll';
+  beep(620,0.08,'square',0.1);
+  var ref=gm.num;
+  var start=performance.now();
+  function roll(ts){
+    var p=(ts-start)/GM_ROLL2;
+    if(p>=1){
+      var n;
+      do{n=1+Math.floor(Math.random()*100);}while(n===ref);
+      big.textContent=n;
+      big.className='gm-big stop';
+      gmFinish(dir==='big'?n>ref:n<ref,n,ref);
+      return;
+    }
+    big.textContent=1+Math.floor(Math.random()*100);
+    if(p>0.7)tickSnd();
+    gm.raf=requestAnimationFrame(roll);
+  }
+  gm.raf=requestAnimationFrame(roll);
+}
+function gmResolve(){
+  if(gm.st!=='choosing')return;
+  gm.st='idle';
+  setGameLock(false);
+  sadTune();
+  var m=me();
+  if(m){
+    m.gmLosses=(m.gmLosses||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: не успел выбрать (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+  }
+  var res=document.getElementById('gmResult');
+  res.textContent='⏰ Время вышло! Ставка сгорела.';
+  res.className='gm-result l';
+  document.getElementById('gmCap').textContent='Число: '+gm.num+'. Ставка потеряна.';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  document.getElementById('gmTimerBox').style.display='none';
+  document.getElementById('gmStartBtn').disabled=false;
+  gm.bet=0;
+  renderAll();
+}
+function gmFinish(won,n,ref){
+  var m=me();if(!m)return;
+  var big=document.getElementById('gmBig');
+  var res=document.getElementById('gmResult');
+  var cap=document.getElementById('gmCap');
+  big.className=big.className.replace(' roll','')+(won?' resultwin':' resultlose');
+  if(won){
+    var prize=gm.bet*2;
+    m.bal=(m.bal||0)+prize;
+    m.gmWins=(m.gmWins||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: победа (+'+fmt(prize)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    fanfare();tgConfetti();
+    res.textContent='🎉 Угадал! Ставка удвоена: +'+fmt(prize)+' в-баксов!';
+    res.className='gm-result w';
+  }else{
+    m.gmLosses=(m.gmLosses||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: проигрыш (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    sadTune();
+    res.textContent='💀 Не угадал! Ставка сгорела.';
+    res.className='gm-result l';
+  }
+  cap.textContent='Было: '+ref+' → стало: '+n+'. Ты выбрал: '+(gm.dir==='big'?'⬆ Больше':'⬇ Меньше')+'.';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  setTimeout(function(){
+    gm.st='idle';gm.bet=0;
+    setGameLock(false);
+    document.getElementById('gmStartBtn').disabled=false;
+    renderAll();
+  },1600);
+}
+
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА =====
+   Выбор игрока хранится под ключами pk1/pk2 (НЕ pk_1/pk_2!) */
+var wire={rooms:{},cur:null,botT1:null,botT2:null,writeOK:true};
+
+/* --- Точное время: синхронизируемся с сервером Firebase.
+       Часы телефона, сбитые на минуту, больше не ломают таймеры комнат. --- */
+var srvOffset=0;
+function initWireTime(){
+  if(!fbDB)return;
+  try{
+    fbDB.ref('.info/serverTimeOffset').on('value',function(s){srvOffset=s.val()||0;});
+  }catch(e){}
+}
+function nowSrv(){return Date.now()+(fbDB?srvOffset:0);}
+
+/* --- Запись комнаты: локально сразу, в облако — с проверкой отказа --- */
+function writeRoom(k,r){
+  wire.rooms[k]=r;
+  if(fbDB){
+    try{
+      var p=fbDB.ref('wireRooms/'+k).set(r);
+      if(p&&p.catch)p.catch(function(){
+        wire.writeOK=false;
+        toast('⚠ Онлайн-комнаты недоступны. Игра с ботом.');
+        if(r.status==='waiting'&&r.host===cur&&!r.botPlanned){botJoin(k);}
+        try{renderWire();}catch(e){}
+      });
+    }catch(e){wire.writeOK=false;}
+  }
+  renderWire();
+}
+/* --- Наблюдение за облаком: если чтение запрещено — сообщаем --- */
+function watchWireRooms(){
+  if(!fbDB)return;
+  try{
+    fbDB.ref('wireRooms').on('value',function(s){
+      var remote=s.val()||{};
+      Object.keys(remote).forEach(function(k){wire.rooms[k]=remote[k];});
+      if(curTab==='games')renderWire();
+    },function(){
+      wire.writeOK=false;
+      toast('⚠ Не удалось читать комнаты из облака. Игра с ботом.');
+      try{renderWire();}catch(e){}
+    });
+  }catch(e){}
+}
+function wireChip(v){var el=document.getElementById('wireBet');if(el)el.value=v;}
+
+/* --- Бот: подключается, если облако недоступно --- */
+function botJoin(k){
+  var r=wire.rooms[k];
+  if(!r||r.status!=='waiting'||r.botPlanned)return;
+  r.botPlanned=true;
+  wire.botT1=setTimeout(function(){
+    var rr=wire.rooms[k];
+    if(!rr||rr.status!=='waiting')return;
+    rr.p2='Соперник-бот';rr.started=nowSrv();rr.status='choosing';
+    rr.correct=Math.random()<0.5?'blue':'red';
+    coinSnd();toast('🤖 К комнате присоединился Соперник-бот! Выбирай провод!');
+    writeRoom(k,rr);
+    wire.botT2=setTimeout(function(){
+      var rr2=wire.rooms[k];
+      if(!rr2||rr2.status!=='choosing')return;
+      rr2.pk2=Math.random()<0.5?'blue':'red';
+      writeRoom(k,rr2);
+      wireCheckDone(rr2,k);
+    },1800+Math.floor(Math.random()*2200));
+  },1500+Math.floor(Math.random()*1500));
+}
+
+function wireCreateRoom(){
+  if(!cur)return;
+  if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
+  var m=me();if(!m)return;
+  var b=parseInt(document.getElementById('wireBet').value,10);
+  if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  m.bal-=b;saveMe(m);
+  var r={p1:cur,host:cur,bet:b,created:nowSrv(),status:'waiting'};
+  if(fbDB){
+    var k;
+    try{k=fbDB.ref('wireRooms').push().key;}catch(e){k='r'+Date.now();}
+    wire.cur=k;writeRoom(k,r);
+    buySnd();toast('🔌 Комната создана! Ждём соперника…');
+  }else{
+    var k2='r'+Date.now();
+    wire.rooms[k2]=r;wire.cur=k2;
+    buySnd();toast('📴 Офлайн-режим: играем с ботом!');
+    botJoin(k2);
   }
 }
 function wireLeave(){
@@ -1688,11 +2260,14 @@ function wireJoin(k){
   var r=wire.rooms[k];
   if(!r||r.status!=='waiting'){toast('Комната уже неактивна.');sadTune();renderWire();return;}
   if(r.host===cur){toast('Это твоя комната 🙂');return;}
-  if(Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderWire();return;}
+  if(!r.created||typeof r.created!=='number'||r.created>nowSrv()+120000){
+    r.created=nowSrv();
+  }
+  if(nowSrv()-r.created>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderWire();return;}
   var m=me();if(!m)return;
   if((m.bal||0)<r.bet){toast('💰 Не хватает в-баксов на ставку '+fmt(r.bet)+'!');sadTune();return;}
   m.bal-=r.bet;saveMe(m);
-  r.p2=cur;r.started=Date.now();r.status='choosing';
+  r.p2=cur;r.started=nowSrv();r.status='choosing';
   r.correct=Math.random()<0.5?'blue':'red';
   writeRoom(k,r);
   wire.cur=k;
@@ -1772,25 +2347,29 @@ function renderWire(){
   if(r){renderWireStage(r);if(stageEl)stageEl.style.display='block';if(lobbyEl)lobbyEl.style.display='none';}
   else{if(stageEl)stageEl.style.display='none';if(lobbyEl)lobbyEl.style.display='flex';}
   var h='';
+  h+='<div class="wire-note">'+((fbDB&&wire.writeOK)?'🌐 Онлайн: комнаты видят все игроки. Вход в комнату — '+WIRE_JOIN_TIMEOUT+' сек.':'📴 Офлайн: облако недоступно — играешь с ботом на этом устройстве.')+'</div>';
+  var haveRooms=false;
   if(r&&r.status==='waiting'){
     h+='<div class="wire-room" style="border-color:#ffd75e"><span>🔌 Твоя комната</span><span class="wp">'+vbIcon()+' '+fmt(r.bet)+'</span><span class="ws">⏳ ждём соперника…</span><button class="btn small" onclick="wireLeave()">✖ Закрыть</button></div>';
   }
   Object.keys(wire.rooms||{}).forEach(function(k){
     var rr=wire.rooms[k];
     if(!rr||rr.status!=='waiting')return;
-    if(Date.now()-(rr.created||0)>WIRE_JOIN_TIMEOUT*1000)return;
+    if(!rr.created||typeof rr.created!=='number')return;
+    if(nowSrv()-rr.created>WIRE_JOIN_TIMEOUT*1000)return;
     if(rr.host===cur)return;
+    haveRooms=true;
     h+='<div class="wire-room"><span>🔌 Комната</span><span class="wp">'+vbIcon()+' '+fmt(rr.bet)+'</span><span>хост: '+nickTag(rr.host)+'</span><button class="btn small" onclick="wireJoin(\''+k+'\')">Войти</button></div>';
   });
-  if(!h)h='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div>';
+  if(!haveRooms)h+='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div>';
   roomsEl.innerHTML=h;
 }
 function renderWireStage(r){
   var p1=document.getElementById('wireP1'),p2=document.getElementById('wireP2');
   p1.className='wire-player'+(cur===r.p1?' me':'');
-  p1.innerHTML='<span class="wpn">👤 '+r.p1+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>';
+  p1.innerHTML='<span class="wpn">👤 '+nickHTML(r.p1)+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>';
   p2.className='wire-player'+(r.p2===cur?' me':'');
-  p2.innerHTML=r.p2?'<span class="wpn">👤 '+r.p2+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>':'<span class="wpn">— ждём —</span><span class="wps">вход: '+WIRE_JOIN_TIMEOUT+' сек</span>';
+  p2.innerHTML=r.p2?'<span class="wpn">👤 '+nickHTML(r.p2)+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>':'<span class="wpn">— ждём —</span><span class="wps">вход: '+WIRE_JOIN_TIMEOUT+' сек</span>';
   var bbtn=document.getElementById('wireBtnBlue'),rbtn=document.getElementById('wireBtnRed');
   var mineKey=cur===r.p1?'pk1':'pk2';
   var oppKey=cur===r.p1?'pk2':'pk1';
@@ -1828,14 +2407,16 @@ function renderWireStage(r){
     cap.textContent='Раунд завершён.';
   }
 }
-/* Таймеры комнат: истёкший вход — возврат ставки; истёкший выбор — победа выбравшему.
-   Решения принимает только хост, чтобы исход не сработал дважды. */
+/* Таймеры комнат (время серверное!): истёкший вход — возврат ставки,
+   истёкший выбор — победа выбравшему. Решает только хост. */
 setInterval(function(){
   if(!cur)return;
   Object.keys(wire.rooms||{}).forEach(function(k){
     var r=wire.rooms[k];
     if(!r)return;
-    if(r.status==='waiting'&&Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){
+    if(r.status==='waiting'){
+      if(!r.created||typeof r.created!=='number')return;
+      if(nowSrv()-r.created<=WIRE_JOIN_TIMEOUT*1000)return;
       if(r.host!==cur)return;
       r.status='expired';
       writeRoom(k,r);
@@ -1843,7 +2424,9 @@ setInterval(function(){
       if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}
       if(wire.cur===k){clearTimeout(wire.botT1);clearTimeout(wire.botT2);wire.cur=null;renderWire();}
     }
-    if(r.status==='choosing'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000){
+    if(r.status==='choosing'){
+      if(!r.started||typeof r.started!=='number')r.started=nowSrv();
+      if(nowSrv()-r.started<=WIRE_PICK_TIMEOUT*1000)return;
       if(cur!==r.p1)return;
       if(r.pk1&&!r.pk2){wirePayout(r,k,r.p1);}
       else if(r.pk2&&!r.pk1){wirePayout(r,k,r.p2);}
@@ -1857,22 +2440,26 @@ setInterval(function(){
           });
         }
         if(r.p1===cur){
-          var m=me();
-          if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
+          var m2=me();
+          if(m2){m2.bal=(m2.bal||0)+r.bet;saveMe(m2);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
         }
         if(wire.cur===k){wire.cur=null;renderWire();}
       }
     }
-    if(r.status==='done'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000*2+10000){
-      if(fbDB){try{fbDB.ref('wireRooms/'+k).remove();}catch(e){}}
-      else{delete wire.rooms[k];if(wire.cur===k)wire.cur=null;renderWire();}
+    if(r.status==='done'){
+      var base=r.started||r.created||nowSrv();
+      if(nowSrv()-base>WIRE_PICK_TIMEOUT*1000*2+10000){
+        if(fbDB){try{fbDB.ref('wireRooms/'+k).remove();}catch(e){}}
+        else{delete wire.rooms[k];if(wire.cur===k)wire.cur=null;renderWire();}
+      }
     }
   });
 },1000);
+initWireTime();
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
 
-/* ФИКС: пересборка всех лент после загрузки фото */
+/* Пересборка всех лент после загрузки фото */
 function rebuildStrips(){
   buildStrip(document.getElementById('stripGold'),wheelList('gold').map(function(x){return x.item;}));
   buildStrip(document.getElementById('stripIce'),wheelList('ice').map(function(x){return x.item;}));
@@ -1902,7 +2489,7 @@ function preload(){
   Promise.all(jobs).then(function(){
     try{applyChestImgs();}catch(e){}
     try{applyAirdropImg();}catch(e){}
-    try{rebuildStrips();}catch(e){}   /* <-- ленты перерисовываются с твоими фото */
+    try{rebuildStrips();}catch(e){}
     try{renderTgAd();}catch(e){}
     try{renderWire();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
@@ -1955,7 +2542,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false,gmWins:0,gmLosses:0};
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false,gmWins:0,gmLosses:0,ownedBgs:{},nickbg:null};
     var ref=storedRef();
     if(ref&&ref!==nick){gotRefNft=grantNft(u[nick],'по приглашению от '+ref);clearRef();}
     saveUsers(u);
@@ -1982,6 +2569,8 @@ function enter(nick){
     if(m.tgDone===undefined)m.tgDone=false;
     if(m.gmWins===undefined)m.gmWins=0;
     if(m.gmLosses===undefined)m.gmLosses=0;
+    if(m.ownedBgs===undefined)m.ownedBgs={};
+    if(m.nickbg===undefined)m.nickbg=null;
     if(!m.msAwd)m.msAwd={};
     m.lastSeen=Date.now();saveMe(m);
   }
@@ -2032,7 +2621,7 @@ function showTab(t){
   if(t==='nft'&&cur)renderNft();
   if(t==='profile'&&cur)renderProfile();
   if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');fillNftSelect('bexGiveNft');fillNftSelect('bexGetNft');bexShow('list');}
-  if(t==='shop'&&cur)document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
+  if(t==='shop'&&cur){document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);renderBgShop();}
   if(t==='skin'&&cur)renderFreeSkins();
   if(t==='games'&&cur){renderGmStats();renderWire();}
   if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
@@ -2112,6 +2701,61 @@ function renderLvl(){
 }
 function renderRank(){var m=me(),el=document.getElementById('rnkVal');if(el)el.textContent=m?rankFor(m.opened||0):'—';}
 
+/* ===== ФОНЫ НИКНЕЙМА: МАГАЗИН, ПОКУПКА, ОДЕВАНИЕ ===== */
+function hasBg(m,id){return !!m&&(id==='bg_black'&&ADMIN_NICKS.indexOf(cur)>=0?true:!!(m.ownedBgs&&m.ownedBgs[id]));}
+function renderBgShop(){
+  var el=document.getElementById('bgShopList');
+  if(!el)return;
+  var m=me();
+  var h='';
+  NIC_BGS.forEach(function(b){
+    if(b.admin)return;
+    var owned=!!(m&&m.ownedBgs&&m.ownedBgs[b.id]);
+    var worn=!!(m&&m.nickbg===b.id);
+    var canPay=m&&(m.bal||0)>=b.price;
+    var btn;
+    if(worn)btn='<button class="btn small" onclick="unwearBg()">✕ Снять</button>';
+    else if(owned)btn='<button class="btn small" onclick="wearBg(\''+b.id+'\')">🎨 Одеть</button>';
+    else btn='<button class="btn small" '+(canPay?'':'disabled')+' onclick="buyBg(\''+b.id+'\')">Купить</button>';
+    var prc=owned?'Куплено ✓':(b.old?'<span class="old-price">'+fmt(b.old)+'</span> '+vbIcon()+' '+fmt(b.price):vbIcon()+' '+fmt(b.price)+' в-баксов');
+    h+='<div class="shop-card"><div class="ic">'+bgChipHTML(b)+'</div><div class="info"><div class="nm">Фон: '+b.name+'</div><div class="ds">Одевается на ник в профиле. Фон виден везде, где отображается твой ник.</div><div class="prc">'+prc+'</div></div><div>'+btn+'</div></div>';
+  });
+  el.innerHTML=h;
+}
+function buyBg(id){
+  var m=me();if(!m)return;
+  var b=bgById(id);
+  if(!b||b.admin)return;
+  if(m.ownedBgs&&m.ownedBgs[id]){toast('Этот фон уже куплен.');return;}
+  if((m.bal||0)<b.price){toast('💰 Не хватает в-баксов! Нужно '+fmt(b.price)+'.');sadTune();return;}
+  m.bal-=b.price;
+  m.ownedBgs=m.ownedBgs||{};
+  m.ownedBgs[id]=1;
+  m.nickbg=id;
+  m.hist.unshift({n:'Покупка фона ника: '+b.name+' ('+fmt(b.price)+' в-баксов)',t:new Date().toLocaleTimeString('ru-RU')});
+  if(m.hist.length>12)m.hist.pop();
+  saveMe(m);
+  buySnd();
+  toast('🎨 Фон «'+b.name+'» куплен и сразу одет на ник!');
+  renderAll();
+}
+function wearBg(id){
+  var m=me();if(!m)return;
+  var isAdm=ADMIN_NICKS.indexOf(cur)>=0;
+  if(id==='bg_black'&&!isAdm){sadTune();return;}
+  if(!hasBg(m,id)){toast('Сначала купи этот фон в магазине!');sadTune();return;}
+  m.nickbg=id;saveMe(m);
+  coinSnd();toast('🎨 Фон одет!');
+  renderAll();
+}
+function unwearBg(){
+  var m=me();if(!m)return;
+  if(ADMIN_NICKS.indexOf(cur)>=0){m.nickbg=null;saveMe(m);toast('Фон снят — вернулся чёрный админский.');}
+  else{m.nickbg=null;saveMe(m);toast('Фон снят.');}
+  coinSnd();
+  renderAll();
+}
+
 /* ===== ПРОФИЛЬ ===== */
 function renderProfile(){
   var nick=profileView||cur;
@@ -2123,7 +2767,7 @@ function renderProfile(){
   var m=admGet(nick);
   var ava=document.getElementById('profAva');
   var noData=!m;
-  document.getElementById('profNick').textContent=noData?'—':nick;
+  document.getElementById('profNickWrap').innerHTML=nickHTML(nick);
   document.getElementById('profRankBadge').textContent='🏅 '+(noData?'—':rankFor(m.opened||0));
   document.getElementById('profLvlBadge').textContent='⭐ ур. '+(noData?'0':levelFor(m.xp||0));
   document.getElementById('profBal').textContent=noData?'0':fmt(m.bal||0);
@@ -2143,8 +2787,9 @@ function renderProfile(){
     var ait=itemById(avId);
     if(ait)ava.innerHTML=imgTag(ait);
   }else{ava.innerHTML='<span class="fe">👤</span>';}
-  var grid=document.getElementById('avaGrid');
   var skinsWrap=document.getElementById('profSkins');
+  var grid=document.getElementById('avaGrid');
+  var bgGrid=document.getElementById('bgGrid');
   if(profileView){skinsWrap.style.display='none';}
   else{
     skinsWrap.style.display='';
@@ -2159,6 +2804,22 @@ function renderProfile(){
       });
       grid.innerHTML=h;
     }
+    /* Сетка фонов */
+    var isAdm=ADMIN_NICKS.indexOf(cur)>=0;
+    var anyBg=isAdm;
+    var hb='';
+    NIC_BGS.forEach(function(b){
+      if(b.admin&&!isAdm)return;
+      var owned=hasBg(mm,b.id);
+      if(b.admin)anyBg=true;
+      if(owned)anyBg=true;
+      var worn=mm&&mm.nickbg===b.id;
+      var cls='bg-tile'+(worn?' cur':(owned?'':' locked'));
+      var sub=worn?'✓ одет':(owned?'куплен':(b.admin?'админ':'нужен в магазине'));
+      var act=owned?(worn?(b.admin&&isAdm?'onclick="unwearBg()"':'onclick="unwearBg()"'):'onclick="wearBg(\''+b.id+'\')"'):'';
+      hb+='<div class="'+cls+'" '+(owned?act:'')+'>'+bgChipHTML(b)+'<div class="an">'+b.name+'</div><div class="an" style="color:#7a8a99">'+sub+'</div></div>';
+    });
+    bgGrid.innerHTML=anyBg?hb:'<div class="empty-note">Фонов пока нет — купи их в «🛒 Магазине»!</div>';
   }
 }
 function markSkin(id){
@@ -2813,6 +3474,7 @@ function renderShop(){
   document.getElementById('autoRow').style.display=ownAuto?'inline-flex':'none';
   document.getElementById('safePanel').style.display=ownSafe?'block':'none';
   if(ownSafe)renderSafe();
+  renderBgShop();
 }
 function renderSafe(){
   var m=me(),el=document.getElementById('safeList');if(!el)return;
@@ -3016,5 +3678,3 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
-
-    
