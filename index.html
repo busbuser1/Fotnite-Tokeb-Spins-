@@ -45,7 +45,7 @@ nav.tabs{display:flex;flex-direction:column;gap:6px}
 nav.tabs button{display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;border-radius:12px;background:transparent;font-weight:bold;font-size:14px;cursor:pointer;color:#e9c25c;text-align:left;transition:all .18s}
 nav.tabs button:hover{background:#ffffff14;color:#ffd75e;transform:translateX(3px)}
 nav.tabs button.act{background:linear-gradient(180deg,#ffd75e,#d9a521);color:#3a2600;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-nav.tabs button.blocked{opacity:.55}
+nav.tabs button.blocked{opacity:.4;pointer-events:none}
 .side-foot{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff22;font-size:11px;color:#c9a95c;text-align:center;line-height:1.7}
 .side-foot b{color:#ffd75e}
 .main-wrap{flex:1;display:flex;gap:16px;padding:14px;min-width:0;align-items:flex-start}
@@ -125,7 +125,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .cnt{margin-top:10px;font-size:14px;font-weight:bold;color:#7a5a10}
 .auto-row{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:#fff6d8;border:2px solid #c9a23a;border-radius:999px;padding:8px 16px;font-weight:bold;color:#5a4208}
 .auto-row input{transform:scale(1.3);cursor:pointer}
-.auto-row.off{opacity:.4;pointer-events:none}
+.auto-row.off{opacity:.35;pointer-events:none}
 .wheel-zone{margin-top:18px}
 .wheel-view{position:relative;overflow:hidden;border:2px solid #c9a23a;border-radius:16px;background:linear-gradient(180deg,#fff6d8,#f5e3ae);height:176px;box-shadow:inset 0 4px 14px rgba(150,100,0,.18),0 4px 12px rgba(150,100,0,.15)}
 .needle{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #c62828;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
@@ -142,7 +142,6 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .rtag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:bold;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .old-price{text-decoration:line-through;color:#9a8a5a;margin-right:8px;font-size:13px}
 .lvlinfo{background:#fff6d8;border:2px dashed #d9b95c;border-radius:14px;padding:11px 15px;font-size:13px;color:#5a4208;margin-bottom:14px;line-height:1.7}
-
 /* ===== ИГРЫ: ОБЩЕЕ ===== */
 #tab-games{background:linear-gradient(160deg,#1c1633 0%,#2c1f52 55%,#3a2a08 100%);border-color:#5a4a9a}
 #tab-games h2{color:#ffd75e}
@@ -156,6 +155,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .bet-chips{display:flex;gap:6px;flex-wrap:wrap}
 .bet-chips button{padding:6px 12px;border:2px solid #7a6ac0;border-radius:999px;background:transparent;color:#c8bdf5;font-weight:bold;cursor:pointer;font-size:12px;transition:all .15s}
 .bet-chips button:hover{background:rgba(168,149,255,.2);color:#fff}
+.gm-lock-note{display:none;background:rgba(255,90,122,.14);border:2px solid #ff5a7a;border-radius:12px;padding:8px 12px;color:#ff9ab0;font-size:12px;font-weight:bold;margin-bottom:14px}
 
 /* ===== ИГРЫ: БОЛЬШЕ-МЕНЬШЕ ===== */
 .gm-stage{background:#14102a;border:2px solid #7a6ac0;border-radius:20px;padding:22px 16px;text-align:center;box-shadow:inset 0 4px 24px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.35)}
@@ -176,9 +176,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .gm-btn{flex:1;min-width:150px;max-width:240px;padding:14px 20px;border:0;border-radius:16px;font-size:19px;font-weight:bold;cursor:pointer;color:#fff;transition:all .15s;font-family:inherit;box-shadow:0 5px 14px rgba(0,0,0,.4)}
 .gm-btn:hover{transform:translateY(-2px)}
 .gm-btn.bigger{background:linear-gradient(180deg,#5ad37a,#1b7a3a)}
-.gm-btn.bigger:hover{box-shadow:0 8px 20px rgba(40,180,90,.5)}
 .gm-btn.smaller{background:linear-gradient(180deg,#ff7a9a,#c62a4a)}
-.gm-btn.smaller:hover{box-shadow:0 8px 20px rgba(220,60,100,.5)}
 .gm-btn.chosen{outline:3px solid #ffd75e;transform:scale(1.04)}
 .gm-result{margin-top:14px;font-size:16px;font-weight:bold;min-height:24px;color:#d8d0f0}
 .gm-result.w{color:#5ad35a}
@@ -189,6 +187,9 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 
 /* ===== ИГРЫ: СИНИЙ И КРАСНЫЙ ПРОВОДА ===== */
 .wire-lobby{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.wire-lobby input{width:190px;padding:12px 15px;border:2px solid #7a6ac0;border-radius:12px;font-size:16px;font-weight:bold;background:#14102a;color:#ffd75e;transition:all .15s}
+.wire-lobby input:focus{outline:none;border-color:#a895ff;box-shadow:0 0 0 4px rgba(168,149,255,.25)}
+.wire-lobby .vbr{color:#d8d0f0;font-weight:bold}
 .wire-rooms{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .wire-room{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:2px solid #5a4a9a;border-radius:14px;padding:10px 14px;color:#d8d0f0;font-weight:bold;font-size:14px;flex-wrap:wrap}
 .wire-room .wp{color:#ffd75e}
@@ -210,15 +211,17 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .wire-btn.blue .wcable{background:linear-gradient(90deg,#8fb8ff,#1a4ec0)}
 .wire-btn.red{background:linear-gradient(180deg,#ff5a5a,#b02020)}
 .wire-btn.red .wcable{background:linear-gradient(90deg,#ffb0a0,#b02020)}
-.wire-btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.wire-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .wire-btn:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none}
 .wire-btn.chosen{outline:4px solid #ffd75e;transform:scale(1.05)}
+.wire-btn.correct{outline:4px solid #5ad35a}
+.wire-btn.wrong{opacity:.35}
 .wire-cap{font-size:13px;color:#a99ee0;margin-top:12px;min-height:20px;font-weight:bold}
 .wire-result{margin-top:12px;font-size:17px;font-weight:bold;min-height:24px;color:#d8d0f0}
 .wire-result.w{color:#5ad35a}
 .wire-result.l{color:#ff5a7a}
 .wire-note{font-size:12px;color:#a99ee0;background:rgba(255,255,255,.05);border:2px dashed #5a4a9a;border-radius:12px;padding:8px 11px;margin-top:12px;line-height:1.7}
-.gm-lock-note{display:none;background:rgba(255,90,122,.14);border:2px solid #ff5a7a;border-radius:12px;padding:8px 12px;color:#ff9ab0;font-size:12px;font-weight:bold;margin-top:12px}
+
 /* ===== ПРОФИЛЬ ===== */
 #tab-profile{background:linear-gradient(180deg,#eaf4ff,#cfe6fa)}
 #tab-profile h2{color:#134a73}
@@ -265,14 +268,14 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 #tab-ice .wheel-view{background:#eaf7ff;border-color:#2b6ea8}
 #tab-ice .card{background:#eef8ff;border-color:#7db8dd}
 #tab-ice .needle{border-top-color:#1a5f96}
-#tab-ice .btn{background:linear-gradient(180deg,#bfe6ff,#5aa8dd);border-color:#2b6ea8;color:#0d3a5c}
+#tab-ice .btn{background:linear-gradient(180deg,#bfe6ff,#5aa8dd);color:#0d3a5c}
 #tab-ice .cnt{color:#134a73}
 #tab-skin{background:linear-gradient(180deg,#f6e8ff,#d9b8f5);border-color:#8a2be2}
 #tab-skin h2,#tab-skin .cval{color:#5b1a8a}
 #tab-skin .wheel-view{background:#f8efff;border-color:#8a2be2}
 #tab-skin .card{background:#f6edff;border-color:#b88ae0}
 #tab-skin .needle{border-top-color:#6a1aa8}
-#tab-skin .btn{background:linear-gradient(180deg,#e2c2ff,#a855e0);border-color:#6a1aa8;color:#2a0845}
+#tab-skin .btn{background:linear-gradient(180deg,#e2c2ff,#a855e0);color:#2a0845}
 #tab-skin .cnt{color:#5b1a8a}
 .timer{background:#0d3a5c;color:#cfeaff;border-radius:14px;padding:11px 16px;font-weight:bold;font-size:15px;display:inline-block;margin-bottom:14px;box-shadow:0 4px 12px rgba(10,50,90,.3)}
 .timer.gold{background:linear-gradient(180deg,#7a5a10,#3a2600);color:#ffd75e;border:2px solid #c79a00}
@@ -495,19 +498,19 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
     <aside class="side">
       <div class="side-logo">Fortnite Token Spins<small>TOKEN PLAY</small></div>
       <nav class="tabs" id="tabsNav">
-        <button class="act" data-t="wheel" onclick="showTab('wheel')">🛞 Рулетка</button>
-        <button data-t="games" onclick="showTab('games')">🎮 Игры</button>
-        <button data-t="events" onclick="showTab('events')">🎪 Ивенты</button>
-        <button data-t="profile" onclick="openProfile(cur)">👤 Профиль</button>
-        <button data-t="inv" onclick="showTab('inv')">🎒 Инвентарь</button>
-        <button data-t="rew" onclick="showTab('rew')">🏆 Награды</button>
-        <button data-t="shop" onclick="showTab('shop')">🛒 Магазин</button>
-        <button data-t="bex" onclick="showTab('bex')">📊 Биржа</button>
-        <button data-t="daily" onclick="showTab('daily')">🎁 Дневной приз</button>
-        <button data-t="ice" onclick="showTab('ice')">❄️ Новый год</button>
-        <button data-t="skin" onclick="showTab('skin')">🎭 Скины</button>
-        <button data-t="nft" onclick="showTab('nft')">🖼️ NFT</button>
-        <button data-t="admin" onclick="showTab('admin')" id="btnAdmin" style="display:none">🛠 Админ</button>
+        <button class="act" data-t="wheel" data-label="🛞 Рулетка" onclick="showTab('wheel')">🛞 Рулетка</button>
+        <button data-t="games" data-label="🎮 Игры" onclick="showTab('games')">🎮 Игры</button>
+        <button data-t="events" data-label="🎪 Ивенты" onclick="showTab('events')">🎪 Ивенты</button>
+        <button data-t="profile" data-label="👤 Профиль" onclick="openProfile(cur)">👤 Профиль</button>
+        <button data-t="inv" data-label="🎒 Инвентарь" onclick="showTab('inv')">🎒 Инвентарь</button>
+        <button data-t="rew" data-label="🏆 Награды" onclick="showTab('rew')">🏆 Награды</button>
+        <button data-t="shop" data-label="🛒 Магазин" onclick="showTab('shop')">🛒 Магазин</button>
+        <button data-t="bex" data-label="📊 Биржа" onclick="showTab('bex')">📊 Биржа</button>
+        <button data-t="daily" data-label="🎁 Дневной приз" onclick="showTab('daily')">🎁 Дневной приз</button>
+        <button data-t="ice" data-label="❄️ Новый год" onclick="showTab('ice')">❄️ Новый год</button>
+        <button data-t="skin" data-label="🎭 Скины" onclick="showTab('skin')">🎭 Скины</button>
+        <button data-t="nft" data-label="🖼️ NFT" onclick="showTab('nft')">🖼️ NFT</button>
+        <button data-t="admin" data-label="🛠 Админ" onclick="showTab('admin')" id="btnAdmin" style="display:none">🛠 Админ</button>
       </nav>
       <div class="side-foot">
         🔥 <b>FORTNITE TOKEN SPINS</b><br>
@@ -533,377 +536,378 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
           <button class="btn small" onclick="logout()">Выйти</button>
         </header>
-      <section class="tab act" id="tab-wheel">
-        <h2>Открой сундук и крути колесо!</h2>
-        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События и Скины · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Мега-награды: <b>Ур. 100 (50 000 XP)</b> — 5 сундуков скинов · <b>Ур. 250 (100 000 XP)</b> — предмет с шансом ×3 · <b>Ур. 500 (500 000 XP)</b> — 1 000 000 в-баксов · <b>Ур. 1000 (1 000 000 XP)</b> — 100 сундуков скинов!</div>
-        <div class="chest-wrap">
-          <div class="chest-box" id="chestBox">
-            <span class="chest-emoji" id="chestEmoji">🎁</span>
-            <img id="chestImg" style="display:none" alt="Сундук">
-            <img id="chestOpenImg" style="display:none" alt="Открытый сундук">
-          </div>
-          <div style="margin-top:14px"><button class="btn" id="openBtn" disabled onclick="openChest()">Открыть сундук</button></div>
-          <div id="autoRow" class="auto-row" style="display:none">
-            <label><input type="checkbox" id="autoChk"> ⚙️ Автопрокрутка</label>
-          </div>
-          <div class="cnt" id="cntGold">Открыто сундуков: 0</div>
-        </div>
-        <div class="wheel-zone">
-          <div class="wheel-view" id="wheelView"><div class="needle"></div><div class="strip" id="stripGold"></div></div>
-        </div>
-      </section>
 
-      <section class="tab" id="tab-games">
-        <h2>🎮 Игры на награды</h2>
-        <div class="gm-lock-note" id="gamesLockNote">🔒 Игра идёт! Переход между вкладками и автопрокрутка отключены до конца игры.</div>
-
-        <div class="game-card">
-          <div class="gtitle">🔢 Больше-Меньше</div>
-          <div class="gds">Сделай ставку. Число крутится и останавливается — у тебя <b>13 секунд</b>, чтобы решить: следующее число будет <b>больше</b> или <b>меньше</b>. Угадал — твоя ставка <b>удваивается</b>! Не угадал — ставка сгорает. Диапазон чисел: 1–100.</div>
-          <div class="bet-row" id="gmBetRow">
-            <input id="gmBet" type="number" min="100" placeholder="Ставка, в-баксов">
-            <span class="vbr">в-баксов</span>
-            <div class="bet-chips">
-              <button onclick="gmChip(500)">500</button>
-              <button onclick="gmChip(1000)">1 000</button>
-              <button onclick="gmChip(5000)">5 000</button>
-              <button onclick="gmChip(10000)">10 000</button>
-              <button onclick="gmChip(50000)">50 000</button>
-            </div>
-            <button class="btn" id="gmStartBtn" onclick="gmStart()">🎲 Играть!</button>
-          </div>
-          <div class="gm-stage">
-            <div class="gm-big" id="gmBig">?</div>
-            <div class="gm-cap" id="gmCap">Сделай ставку и жми «Играть!»</div>
-            <div class="gm-timerbox" id="gmTimerBox" style="display:none">
-              <div class="gm-timer" id="gmTimer"><div class="fill" id="gmTimerFill" style="width:100%"></div><div class="txt" id="gmTimerTxt">13.0 с</div></div>
-            </div>
-            <div class="gm-btns" id="gmBtns" style="visibility:hidden">
-              <button class="gm-btn bigger" id="gmBtnBig" onclick="gmChoose('big')">⬆ Больше</button>
-              <button class="gm-btn smaller" id="gmBtnSmall" onclick="gmChoose('small')">⬇ Меньше</button>
-            </div>
-            <div class="gm-result" id="gmResult"></div>
-          </div>
-          <div class="gm-quickstats">
-            <div class="qs">🏆 Побед: <b id="gmWins">0</b></div>
-            <div class="qs">💀 Поражений: <b id="gmLosses">0</b></div>
-            <div class="qs">🤔 Текущая ставка: <b id="gmCurBet">—</b></div>
-          </div>
-        </div>
-
-        <div class="game-card">
-          <div class="gtitle">🔌 Синий и красный провода</div>
-          <div class="gds">Игра на двоих! Создай комнату или войди в чужую — ставки должны совпадать. Генерируется <b>правильный провод</b>: красный или синий. Каждый игрок выбирает провод, <b>одинаковые нельзя!</b> Кто выбрал правильно — забирает <b>обе ставки</b>. Кто ошибся — остаётся ни с чем. Вход в комнату не позже 60 секунд!</div>
-          <div class="wire-lobby" id="wireLobby">
-            <input id="wireBet" type="number" min="100" placeholder="Ставка, в-баксов">
-            <span class="vbr">в-баксов</span>
-            <div class="bet-chips">
-              <button onclick="wireChip(500)">500</button>
-              <button onclick="wireChip(1000)">1 000</button>
-              <button onclick="wireChip(5000)">5 000</button>
-              <button onclick="wireChip(10000)">10 000</button>
-            </div>
-            <button class="btn" onclick="wireCreateRoom()">🔌 Создать комнату</button>
-          </div>
-          <div class="wire-rooms" id="wireRooms"><div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div></div>
-          <div class="wire-stage" id="wireStage" style="display:none">
-            <div class="wire-vs">
-              <div class="wire-player" id="wireP1"><span class="wpn">—</span><span class="wps">—</span></div>
-              <div class="vs">VS</div>
-              <div class="wire-player" id="wireP2"><span class="wpn">—</span><span class="wps">—</span></div>
-            </div>
-            <div class="wire-btns">
-              <button class="wire-btn blue" id="wireBtnBlue" onclick="wirePick('blue')"><span class="wl">СИНИЙ</span><span class="wcable"></span></button>
-              <button class="wire-btn red" id="wireBtnRed" onclick="wirePick('red')"><span class="wl">КРАСНЫЙ</span><span class="wcable"></span></button>
-            </div>
-            <div class="wire-cap" id="wireCap"></div>
-            <div class="wire-result" id="wireResult"></div>
-            <div class="wire-note">Правильный провод генерируется случайно и скрыт до выбора обоих игроков. Победитель забирает банк: обе ставки. Ничья невозможна — провода разные по правилам игры!</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="tab" id="tab-events">
-        <h2>🎪 Ивенты</h2>
-
-        <div class="event-card active">
-          <div class="event-head">
-            <span class="et">🏹 Охота началась!</span>
-            <span class="ev-badge on">✔ идёт сейчас</span>
-          </div>
-          <div class="event-desc">Открыт особый <b>охотничий сундук</b>! В нём выбиваются <b>все предметы, кроме скинов</b> — включая легендарки и Токен. А ещё здесь прячется <b>Корона</b> — редкость «Невозможно-Секретная» за 10 000 000 в-баксов. Шанс выбить её — <b>1 к 500 000</b>. Удачи, охотник!</div>
+        <section class="tab act" id="tab-wheel">
+          <h2>Открой сундук и крути колесо!</h2>
+          <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События и Скины · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Мега-награды: <b>Ур. 100 (50 000 XP)</b> — 5 сундуков скинов · <b>Ур. 250 (100 000 XP)</b> — предмет с шансом ×3 · <b>Ур. 500 (500 000 XP)</b> — 1 000 000 в-баксов · <b>Ур. 1000 (1 000 000 XP)</b> — 100 сундуков скинов!</div>
           <div class="chest-wrap">
-            <div class="chest-box" id="huntBox">
-              <span class="chest-emoji" id="huntEmoji">🏹</span>
-              <img id="huntChestImg" style="display:none" alt="Охотничий сундук">
-              <img id="huntChestOpenImg" style="display:none" alt="Открытый охотничий сундук">
+            <div class="chest-box" id="chestBox">
+              <span class="chest-emoji" id="chestEmoji">🎁</span>
+              <img id="chestImg" style="display:none" alt="Сундук">
+              <img id="chestOpenImg" style="display:none" alt="Открытый сундук">
             </div>
-            <div style="margin-top:14px"><button class="btn" id="huntBtn" onclick="spin('hunt')">🏹 Открыть за 5000</button></div>
-            <div class="cnt" id="cntHunt" style="color:#8a4a06">Открыто охотничьих сундуков: 0</div>
+            <div style="margin-top:14px"><button class="btn" id="openBtn" disabled onclick="openChest()">Открыть сундук</button></div>
+            <div id="autoRow" class="auto-row" style="display:none">
+              <label><input type="checkbox" id="autoChk"> ⚙️ Автопрокрутка</label>
+            </div>
+            <div class="cnt" id="cntGold">Открыто сундуков: 0</div>
           </div>
           <div class="wheel-zone">
-            <div class="wheel-view" id="wheelViewHunt"><div class="needle"></div><div class="strip" id="stripHunt"></div></div>
+            <div class="wheel-view" id="wheelView"><div class="needle"></div><div class="strip" id="stripGold"></div></div>
           </div>
-        </div>
+        </section>
 
-        <div class="event-card locked">
-          <div class="event-head">
-            <span class="et">👑 Золотая эра</span>
-            <span class="ev-badge soon">скоро…</span>
-          </div>
-          <div class="event-lock">Этот ивент начнётся позже… Следи за новостями!</div>
-        </div>
-      </section>
+        <section class="tab" id="tab-games">
+          <h2>🎮 Игры на награды</h2>
+          <div class="gm-lock-note" id="gamesLockNote">🔒 Игра идёт! Переход между вкладками и автопрокрутка отключены до конца игры.</div>
 
-      <section class="tab" id="tab-profile">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-          <h2 style="margin:0" id="profTitle">👤 Профиль</h2>
-          <button class="btn small" id="profBack" style="display:none" onclick="openProfile(cur)">← Мой профиль</button>
-        </div>
-        <div class="prof-top">
-          <div class="prof-ava" id="profAva"><span class="fe">👤</span></div>
-          <div class="prof-info">
-            <div class="pn"><span id="profNick">—</span>
-              <span class="prof-badges">
-                <span class="pbadge rank" id="profRankBadge">🏅 —</span>
-                <span class="pbadge lvl" id="profLvlBadge">⭐ ур. 0</span>
-              </span>
+          <div class="game-card">
+            <div class="gtitle">🔢 Больше-Меньше</div>
+            <div class="gds">Сделай ставку. Число крутится и останавливается — у тебя <b>13 секунд</b>, чтобы решить: следующее число будет <b>больше</b> или <b>меньше</b>. Угадал — твоя ставка <b>удваивается</b>! Не угадал — ставка сгорает. Диапазон чисел: 1–100.</div>
+            <div class="bet-row" id="gmBetRow">
+              <input id="gmBet" type="number" min="100" placeholder="Ставка, в-баксов">
+              <span class="vbr">в-баксов</span>
+              <div class="bet-chips">
+                <button onclick="gmChip(500)">500</button>
+                <button onclick="gmChip(1000)">1 000</button>
+                <button onclick="gmChip(5000)">5 000</button>
+                <button onclick="gmChip(10000)">10 000</button>
+                <button onclick="gmChip(50000)">50 000</button>
+              </div>
+              <button class="btn" id="gmStartBtn" onclick="gmStart()">🎲 Играть!</button>
             </div>
-            <div class="pst" id="profSub">Игрок Fortnite Token Spins</div>
+            <div class="gm-stage">
+              <div class="gm-big" id="gmBig">?</div>
+              <div class="gm-cap" id="gmCap">Сделай ставку и жми «Играть!»</div>
+              <div class="gm-timerbox" id="gmTimerBox" style="display:none">
+                <div class="gm-timer" id="gmTimer"><div class="fill" id="gmTimerFill" style="width:100%"></div><div class="txt" id="gmTimerTxt">13 с</div></div>
+              </div>
+              <div class="gm-btns" id="gmBtns" style="visibility:hidden">
+                <button class="gm-btn bigger" id="gmBtnBig" onclick="gmChoose('big')">⬆ Больше</button>
+                <button class="gm-btn smaller" id="gmBtnSmall" onclick="gmChoose('small')">⬇ Меньше</button>
+              </div>
+              <div class="gm-result" id="gmResult"></div>
+            </div>
+            <div class="gm-quickstats">
+              <div class="qs">🏆 Побед: <b id="gmWins">0</b></div>
+              <div class="qs">💀 Поражений: <b id="gmLosses">0</b></div>
+              <div class="qs">🤔 Текущая ставка: <b id="gmCurBet">—</b></div>
+            </div>
           </div>
-        </div>
-        <div class="prof-stats">
-          <div class="pstat money"><span class="pi">💰</span><div><div class="pv" id="profBal">0</div><div class="pl">в-баксов</div></div></div>
-          <div class="pstat chests"><span class="pi">🎁</span><div><div class="pv" id="profChests">0</div><div class="pl">сундуков открыто</div></div></div>
-          <div class="pstat trades"><span class="pi">🔁</span><div><div class="pv" id="profTrades">0</div><div class="pl">обменов совершено</div></div></div>
-        </div>
-        <h3 style="color:#7a5a10;margin-bottom:10px">🏆 Самая дорогая находка из сундука</h3>
-        <div id="profBest"></div>
-        <div id="profSkins">
-          <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле, ленте и на бирже)</h3>
-          <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле и в ленте активностей. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
-          <div class="ava-grid" id="avaGrid"></div>
-        </div>
-      </section>
 
-      <section class="tab" id="tab-inv">
-        <h2>🎒 Инвентарь</h2>
-        <div id="invList"></div>
-        <div class="hist" id="hist"></div>
-      </section>
-
-      <section class="tab" id="tab-rew">
-        <h2>🏆 Награды сундука</h2>
-        <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="rewBody"></tbody></table>
-        <h3 class="ll">🏹 Награды охотничьего сундука (ивент «Охота началась!»)</h3>
-        <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="huntRewBody"></tbody></table>
-        <h3 class="ll">❄️ Шансы ледяного сундука (шансы умножены!)</h3>
-        <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="iceRewBody"></tbody></table>
-        <h3 class="ll">🦙 Шансы рулетки с ламами (в магазине)</h3>
-        <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="lamaRewBody"></tbody></table>
-        <h3 class="ll">🎭 Шансы сундука скинов</h3>
-        <table class="rew"><thead><tr><th>Скин</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="skinRewBody"></tbody></table>
-      </section>
-
-      <section class="tab" id="tab-shop">
-        <h2>🛒 Магазин</h2>
-        <div class="shop-card">
-          <div class="ic">⚙️</div>
-          <div class="info">
-            <div class="nm">Автопрокрутка</div>
-            <div class="ds">После покупки у сундука появится ползунок. Включишь — сундук будет открываться сам. Во время игры в разделе «Игры» автопрокрутка ставится на паузу!</div>
-            <div class="prc" id="autoPrice"></div>
+          <div class="game-card">
+            <div class="gtitle">🔌 Синий и красный провода</div>
+            <div class="gds">Игра на двоих! Создай комнату или войди в чужую — ставки должны совпадать. Генерируется <b>правильный провод</b>: красный или синий. Каждый игрок выбирает провод, <b>одинаковые нельзя!</b> Кто выбрал правильно — забирает <b>обе ставки</b>. Кто ошибся — остаётся ни с чем. Вход в комнату не позже 60 секунд!</div>
+            <div class="wire-lobby" id="wireLobby">
+              <input id="wireBet" type="number" min="100" placeholder="Ставка, в-баксов">
+              <span class="vbr">в-баксов</span>
+              <div class="bet-chips">
+                <button onclick="wireChip(500)">500</button>
+                <button onclick="wireChip(1000)">1 000</button>
+                <button onclick="wireChip(5000)">5 000</button>
+                <button onclick="wireChip(10000)">10 000</button>
+              </div>
+              <button class="btn" onclick="wireCreateRoom()">🔌 Создать комнату</button>
+            </div>
+            <div class="wire-rooms" id="wireRooms"><div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div></div>
+            <div class="wire-stage" id="wireStage" style="display:none">
+              <div class="wire-vs">
+                <div class="wire-player" id="wireP1"><span class="wpn">—</span><span class="wps">—</span></div>
+                <div class="vs">VS</div>
+                <div class="wire-player" id="wireP2"><span class="wpn">—</span><span class="wps">—</span></div>
+              </div>
+              <div class="wire-btns">
+                <button class="wire-btn blue" id="wireBtnBlue" onclick="wirePick('blue')"><span class="wl">СИНИЙ</span><span class="wcable"></span></button>
+                <button class="wire-btn red" id="wireBtnRed" onclick="wirePick('red')"><span class="wl">КРАСНЫЙ</span><span class="wcable"></span></button>
+              </div>
+              <div class="wire-cap" id="wireCap"></div>
+              <div class="wire-result" id="wireResult"></div>
+              <div class="wire-note">Правильный провод генерируется случайно и скрыт до выбора обоих игроков. Победитель забирает банк: обе ставки. Ничья невозможна — провода разные по правилам игры!</div>
+            </div>
           </div>
-          <button class="btn" id="buyAutoBtn" onclick="buyAuto()">Купить</button>
-        </div>
-        <div class="shop-card">
-          <div class="ic">🔐</div>
-          <div class="info">
-            <div class="nm">Сейф</div>
-            <div class="ds">Хранилище для ценных предметов. Вместимость — до 50 предметов.</div>
-            <div class="prc" id="safePrice"></div>
+        </section>
+
+        <section class="tab" id="tab-events">
+          <h2>🎪 Ивенты</h2>
+
+          <div class="event-card active">
+            <div class="event-head">
+              <span class="et">🏹 Охота началась!</span>
+              <span class="ev-badge on">✔ идёт сейчас</span>
+            </div>
+            <div class="event-desc">Открыт особый <b>охотничий сундук</b>! В нём выбиваются <b>все предметы, кроме скинов</b> — включая легендарки и Токен. А ещё здесь прячется <b>Корона</b> — редкость «Невозможно-Секретная» за 10 000 000 в-баксов. Шанс выбить её — <b>1 к 500 000</b>. Удачи, охотник!</div>
+            <div class="chest-wrap">
+              <div class="chest-box" id="huntBox">
+                <span class="chest-emoji" id="huntEmoji">🏹</span>
+                <img id="huntChestImg" style="display:none" alt="Охотничий сундук">
+                <img id="huntChestOpenImg" style="display:none" alt="Открытый охотничий сундук">
+              </div>
+              <div style="margin-top:14px"><button class="btn" id="huntBtn" onclick="spin('hunt')">🏹 Открыть за 5000</button></div>
+              <div class="cnt" id="cntHunt" style="color:#8a4a06">Открыто охотничьих сундуков: 0</div>
+            </div>
+            <div class="wheel-zone">
+              <div class="wheel-view" id="wheelViewHunt"><div class="needle"></div><div class="strip" id="stripHunt"></div></div>
+            </div>
           </div>
-          <button class="btn" id="buySafeBtn" onclick="buySafe()">Купить</button>
-        </div>
-        <div class="safe-panel" id="safePanel" style="display:none">
-          <h3 style="color:#7a5a10;margin-bottom:10px">🔐 Твой сейф</h3>
-          <div class="safe-cap"><div class="fill" id="safeFill" style="width:0%"></div><div class="txt" id="safeTxt">0 / 50</div></div>
-          <div id="safeList"></div>
-        </div>
-        <h3 class="ll">🦙 Рулетка с ламами</h3>
-        <div class="lvlinfo">Один прокрут — <b id="lamaPriceTxt"></b> в-баксов. Пусто выпадает чаще всего. Выпавшая лама идёт прямо в инвентарь.</div>
-        <div class="chest-wrap">
-          <div class="chest-box" id="lamaBox">
-            <span class="chest-emoji" id="lamaEmoji">🦙</span>
-            <img id="lamaImg" style="display:none" alt="Лама">
+
+          <div class="event-card locked">
+            <div class="event-head">
+              <span class="et">👑 Золотая эра</span>
+              <span class="ev-badge soon">скоро…</span>
+            </div>
+            <div class="event-lock">Этот ивент начнётся позже… Следи за новостями!</div>
           </div>
-          <div style="margin-top:14px"><button class="btn" id="lamaBtn" onclick="spin('lama')">🦙 Прокрутить за 1500</button></div>
-          <div class="cnt" id="cntLama">Прокручено лам: 0</div>
-        </div>
-        <div class="wheel-zone">
-          <div class="wheel-view" id="wheelViewLama"><div class="needle"></div><div class="strip" id="stripLama"></div></div>
-        </div>
-      </section>
+        </section>
 
-      <section class="tab" id="tab-bex">
-        <h2>📊 Биржа обменов</h2>
-        <div class="bex-btns">
-          <button class="btn act" id="bexBtnCreate" onclick="bexShow('create')">📝 Создать обмен</button>
-          <button class="btn" id="bexBtnList" onclick="bexShow('list')">🤝 Обмены</button>
-        </div>
-        <div class="bex-part" id="bex-create">
-          <div class="lvlinfo">Собери обмен: <b>[Предмет / скин / NFT / в-баксы] на [Предмет / скин / NFT / в-баксы]</b>. <b>Скины обмениваются только здесь!</b> Прямо продать скин нельзя — только поменять на что-то у другого игрока. Каждый успешный обмен прибавляет +1 к счётчику обменов в профиле обоим игрокам.</div>
-          <div class="bex-side">
-            <div class="side-t">🎁 Ты отдаёшь:</div>
-            <select id="bexGiveType" onchange="bexTypeChange('Give')">
-              <option value="item">Предмет или скин</option>
-              <option value="vb">В-баксы</option>
-              <option value="nft">NFT</option>
-            </select>
-            <select id="bexGiveItem"></select>
-            <select id="bexGiveNft" style="display:none"></select>
-            <input id="bexGiveAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
+        <section class="tab" id="tab-profile">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+            <h2 style="margin:0" id="profTitle">👤 Профиль</h2>
+            <button class="btn small" id="profBack" style="display:none" onclick="openProfile(cur)">← Мой профиль</button>
           </div>
-          <div class="bex-flow"><span class="bex-arrow">⇄</span><span class="bex-note">обмен</span><span class="bex-arrow">⇄</span></div>
-          <div class="bex-side">
-            <div class="side-t">💎 Ты получаешь:</div>
-            <select id="bexGetType" onchange="bexTypeChange('Get')">
-              <option value="item">Предмет или скин</option>
-              <option value="vb">В-баксы</option>
-              <option value="nft">NFT</option>
-            </select>
-            <select id="bexGetItem"></select>
-            <select id="bexGetNft" style="display:none"></select>
-            <input id="bexGetAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
+          <div class="prof-top">
+            <div class="prof-ava" id="profAva"><span class="fe">👤</span></div>
+            <div class="prof-info">
+              <div class="pn"><span id="profNick">—</span>
+                <span class="prof-badges">
+                  <span class="pbadge rank" id="profRankBadge">🏅 —</span>
+                  <span class="pbadge lvl" id="profLvlBadge">⭐ ур. 0</span>
+                </span>
+              </div>
+              <div class="pst" id="profSub">Игрок Fortnite Token Spins</div>
+            </div>
           </div>
-          <button class="btn" onclick="bexCreate()">📊 Создать обмен</button>
-        </div>
-        <div class="bex-part" id="bex-list">
-          <div class="lvlinfo">Все обмены игроков. Нашёл подходящий — жми <b>«Готов»</b>. Нажми на ник автора — увидишь его профиль. Скины в обменах помечены 🎭, NFT — 🖼️.</div>
-          <div id="bexListWrap"><div class="empty-note">Загрузка…</div></div>
-        </div>
-      </section>
-
-      <section class="tab" id="tab-daily">
-        <h2>🎁 Дневной приз: сбей аирдроп!</h2>
-        <div class="air-info">
-          <div class="air-timer" id="airFallTimer">⏱️ До упадения: —</div>
-          <div class="air-reset" id="airResetTimer">🔄 Обновление в 0:00 МСК</div>
-        </div>
-        <div class="sky" id="sky">
-          <span class="cloud" style="left:8%;top:12%">☁️</span>
-          <span class="cloud" style="left:70%;top:8%;font-size:44px">☁️</span>
-          <span class="cloud" style="left:40%;top:4%;font-size:26px">☁️</span>
-          <div class="air-hp" id="airHpBox" style="display:none"><div class="fill" id="airHpFill"></div><div class="txt" id="airHpTxt">500 / 500</div></div>
-          <div id="airMsg" class="air-msg"></div>
-          <div class="airdrop" id="airdropEl" style="display:none" onclick="hitAirdrop(event)">
-            <span class="ae" id="airEmoji">🪂</span>
-            <img id="airImg" style="display:none" alt="Аирдроп">
+          <div class="prof-stats">
+            <div class="pstat money"><span class="pi">💰</span><div><div class="pv" id="profBal">0</div><div class="pl">в-баксов</div></div></div>
+            <div class="pstat chests"><span class="pi">🎁</span><div><div class="pv" id="profChests">0</div><div class="pl">сундуков открыто</div></div></div>
+            <div class="pstat trades"><span class="pi">🔁</span><div><div class="pv" id="profTrades">0</div><div class="pl">обменов совершено</div></div></div>
           </div>
-          <div class="air-hint" id="airHint" style="display:none">👆 Кликай на аирдроп!</div>
-        </div>
-        <p style="margin-top:10px;font-size:13px;color:#8a6a1f">Один клик — 100 урона. У аирдропа 500 ХП. Новый аирдроп — каждый день в 0:00 по Москве.</p>
-      </section>
-
-      <section class="tab" id="tab-ice">
-        <h2>❄️ Новогоднее событие: Ледяное колесо!</h2>
-        <div class="timer" id="iceTimer">До удаления события: …</div>
-        <div class="lvlinfo">💸 Один прокрут — <b><span class="old-price">10 000</span> 5500 в-баксов</b> (скидка!). Шансы предметов в ледяном сундуке <b>умножены</b>.</div>
-        <div class="chest-wrap" style="margin-top:6px">
-          <div class="chest-box" id="iceBox">
-            <span class="chest-emoji" id="iceEmoji">🧊</span>
-            <img id="iceChestImg" style="display:none" alt="Ледяной сундук">
-            <img id="iceChestOpenImg" style="display:none" alt="Открытый ледяной сундук">
+          <h3 style="color:#7a5a10;margin-bottom:10px">🏆 Самая дорогая находка из сундука</h3>
+          <div id="profBest"></div>
+          <div id="profSkins">
+            <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле, ленте и на бирже)</h3>
+            <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле и в ленте активностей. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
+            <div class="ava-grid" id="avaGrid"></div>
           </div>
-          <div style="margin-top:14px"><button class="btn" id="iceBtn" onclick="spin('ice')">❄️ Открыть за 5500</button></div>
-          <div class="cnt" id="cntIce">Открыто ледяных сундуков: 0</div>
-        </div>
-        <div class="wheel-zone">
-          <div class="wheel-view" id="wheelViewIce"><div class="needle"></div><div class="strip" id="stripIce"></div></div>
-        </div>
-      </section>
+        </section>
 
-      <section class="tab" id="tab-skin">
-        <h2>🎭 Скины</h2>
-        <div class="lvlinfo">💸 Один прокрут сундука скинов — <b>7000 в-баксов</b>. <span id="skinFreeTxt"></span> Уровни 100 и 1000 дают бесплатные сундуки скинов — они тратятся первыми!</div>
-        <div class="chest-wrap">
-          <div class="chest-box" id="skinBox">
-            <span class="chest-emoji" id="skinEmoji">🎭</span>
-            <img id="skinChestImg" style="display:none" alt="Сундук скинов">
-            <img id="skinChestOpenImg" style="display:none" alt="Открытый сундук скинов">
+        <section class="tab" id="tab-inv">
+          <h2>🎒 Инвентарь</h2>
+          <div id="invList"></div>
+          <div class="hist" id="hist"></div>
+        </section>
+
+        <section class="tab" id="tab-rew">
+          <h2>🏆 Награды сундука</h2>
+          <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="rewBody"></tbody></table>
+          <h3 class="ll">🏹 Награды охотничьего сундука (ивент «Охота началась!»)</h3>
+          <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="huntRewBody"></tbody></table>
+          <h3 class="ll">❄️ Шансы ледяного сундука (шансы умножены!)</h3>
+          <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="iceRewBody"></tbody></table>
+          <h3 class="ll">🦙 Шансы рулетки с ламами (в магазине)</h3>
+          <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="lamaRewBody"></tbody></table>
+          <h3 class="ll">🎭 Шансы сундука скинов</h3>
+          <table class="rew"><thead><tr><th>Скин</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="skinRewBody"></tbody></table>
+        </section>
+        <section class="tab" id="tab-shop">
+          <h2>🛒 Магазин</h2>
+          <div class="shop-card">
+            <div class="ic">⚙️</div>
+            <div class="info">
+              <div class="nm">Автопрокрутка</div>
+              <div class="ds">После покупки у сундука появится ползунок. Включишь — сундук будет открываться сам. Во время игры в разделе «Игры» автопрокрутка ставится на паузу!</div>
+              <div class="prc" id="autoPrice"></div>
+            </div>
+            <button class="btn" id="buyAutoBtn" onclick="buyAuto()">Купить</button>
           </div>
-          <div style="margin-top:14px"><button class="btn" id="skinBtn" onclick="spin('skin')">🎭 Открыть за 7000</button></div>
-          <div class="cnt" id="cntSkin">Открыто сундуков скинов: 0</div>
-        </div>
-        <div class="wheel-zone">
-          <div class="wheel-view" id="wheelViewSkin"><div class="needle"></div><div class="strip" id="stripSkin"></div></div>
-        </div>
-        <p style="margin-top:12px;font-size:13px;color:#8a6a1f">Скины попадают в инвентарь. Продать их нельзя — можно отметить в профиле или обменять на бирже!</p>
-      </section>
-
-      <section class="tab" id="tab-nft">
-        <h2>🖼️ NFT</h2>
-
-        <div class="nft-sale" id="nftSaleBox">
-          <div class="gif">
-            <span class="fe" id="nftSaleEmoji" style="display:none">🪙</span>
-            <img id="nftSaleImg" style="display:none" alt="NFT Token">
+          <div class="shop-card">
+            <div class="ic">🔐</div>
+            <div class="info">
+              <div class="nm">Сейф</div>
+              <div class="ds">Хранилище для ценных предметов. Вместимость — до 50 предметов.</div>
+              <div class="prc" id="safePrice"></div>
+            </div>
+            <button class="btn" id="buySafeBtn" onclick="buySafe()">Купить</button>
           </div>
-          <div class="info">
-            <div class="nm">🪙 NFT Token</div>
-            <div class="rt"><span class="rtag" style="background:#ffa02e">Легендарная</span></div>
-            <div class="prc" id="nftSalePrice"></div>
-            <div class="ds">Уникальная NFT с твоей гифкой! Её нельзя продать за в-баксы — только обменять на бирже. <b>Продажа временная: всего 10 дней!</b> После окончания купить Token будет нельзя — останется только обмен.</div>
-            <div class="nft-timerbox" id="nftSaleTimer"></div>
-            <div id="nftSaleAction"></div>
+          <div class="safe-panel" id="safePanel" style="display:none">
+            <h3 style="color:#7a5a10;margin-bottom:10px">🔐 Твой сейф</h3>
+            <div class="safe-cap"><div class="fill" id="safeFill" style="width:0%"></div><div class="txt" id="safeTxt">0 / 50</div></div>
+            <div id="safeList"></div>
           </div>
-        </div>
+          <h3 class="ll">🦙 Рулетка с ламами</h3>
+          <div class="lvlinfo">Один прокрут — <b id="lamaPriceTxt"></b> в-баксов. Пусто выпадает чаще всего. Выпавшая лама идёт прямо в инвентарь.</div>
+          <div class="chest-wrap">
+            <div class="chest-box" id="lamaBox">
+              <span class="chest-emoji" id="lamaEmoji">🦙</span>
+              <img id="lamaImg" style="display:none" alt="Лама">
+            </div>
+            <div style="margin-top:14px"><button class="btn" id="lamaBtn" onclick="spin('lama')">🦙 Прокрутить за 1500</button></div>
+            <div class="cnt" id="cntLama">Прокручено лам: 0</div>
+          </div>
+          <div class="wheel-zone">
+            <div class="wheel-view" id="wheelViewLama"><div class="needle"></div><div class="strip" id="stripLama"></div></div>
+          </div>
+        </section>
 
-        <h3 style="color:#7a5a10;margin:20px 0 10px">🎨 Твоя коллекция NFT</h3>
-        <div class="nft-collection" id="nftCollection"></div>
+        <section class="tab" id="tab-bex">
+          <h2>📊 Биржа обменов</h2>
+          <div class="bex-btns">
+            <button class="btn act" id="bexBtnCreate" onclick="bexShow('create')">📝 Создать обмен</button>
+            <button class="btn" id="bexBtnList" onclick="bexShow('list')">🤝 Обмены</button>
+          </div>
+          <div class="bex-part" id="bex-create">
+            <div class="lvlinfo">Собери обмен: <b>[Предмет / скин / NFT / в-баксы] на [Предмет / скин / NFT / в-баксы]</b>. <b>Скины обмениваются только здесь!</b> Прямо продать скин нельзя — только поменять на что-то у другого игрока. Каждый успешный обмен прибавляет +1 к счётчику обменов в профиле обоим игрокам.</div>
+            <div class="bex-side">
+              <div class="side-t">🎁 Ты отдаёшь:</div>
+              <select id="bexGiveType" onchange="bexTypeChange('Give')">
+                <option value="item">Предмет или скин</option>
+                <option value="vb">В-баксы</option>
+                <option value="nft">NFT</option>
+              </select>
+              <select id="bexGiveItem"></select>
+              <select id="bexGiveNft" style="display:none"></select>
+              <input id="bexGiveAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
+            </div>
+            <div class="bex-flow"><span class="bex-arrow">⇄</span><span class="bex-note">обмен</span><span class="bex-arrow">⇄</span></div>
+            <div class="bex-side">
+              <div class="side-t">💎 Ты получаешь:</div>
+              <select id="bexGetType" onchange="bexTypeChange('Get')">
+                <option value="item">Предмет или скин</option>
+                <option value="vb">В-баксы</option>
+                <option value="nft">NFT</option>
+              </select>
+              <select id="bexGetItem"></select>
+              <select id="bexGetNft" style="display:none"></select>
+              <input id="bexGetAmt" type="number" min="1" placeholder="Сумма в-баксов" style="display:none">
+            </div>
+            <button class="btn" onclick="bexCreate()">📊 Создать обмен</button>
+          </div>
+          <div class="bex-part" id="bex-list">
+            <div class="lvlinfo">Все обмены игроков. Нашёл подходящий — жми <b>«Готов»</b>. Нажми на ник автора — увидишь его профиль. Скины в обменах помечены 🎭, NFT — 🖼️.</div>
+            <div id="bexListWrap"><div class="empty-note">Загрузка…</div></div>
+          </div>
+        </section>
 
-        <div class="ad-banner" id="adBanner">
-          <div class="ad-gif" id="adGifWrap"><span class="fe">🪙</span><img id="adGifImg" style="display:none" alt="NFT V-Bucks"></div>
-          <div class="ad-t">🎁 Пригласи друга — и получите NFT V-Bucks ОБА!</div>
-          <div class="ad-s">Отправь ссылку другу — ты получишь NFT сразу за отправку. Друг получит её после регистрации.</div>
-          <button class="btn ad-btn" onclick="inviteFriend()">📩 Пригласить</button>
-          <div class="ad-link" onclick="copyLink()" id="adLink"></div>
-        </div>
-      </section>
+        <section class="tab" id="tab-daily">
+          <h2>🎁 Дневной приз: сбей аирдроп!</h2>
+          <div class="air-info">
+            <div class="air-timer" id="airFallTimer">⏱️ До упадения: —</div>
+            <div class="air-reset" id="airResetTimer">🔄 Обновление в 0:00 МСК</div>
+          </div>
+          <div class="sky" id="sky">
+            <span class="cloud" style="left:8%;top:12%">☁️</span>
+            <span class="cloud" style="left:70%;top:8%;font-size:44px">☁️</span>
+            <span class="cloud" style="left:40%;top:4%;font-size:26px">☁️</span>
+            <div class="air-hp" id="airHpBox" style="display:none"><div class="fill" id="airHpFill"></div><div class="txt" id="airHpTxt">500 / 500</div></div>
+            <div id="airMsg" class="air-msg"></div>
+            <div class="airdrop" id="airdropEl" style="display:none" onclick="hitAirdrop(event)">
+              <span class="ae" id="airEmoji">🪂</span>
+              <img id="airImg" style="display:none" alt="Аирдроп">
+            </div>
+            <div class="air-hint" id="airHint" style="display:none">👆 Кликай на аирдроп!</div>
+          </div>
+          <p style="margin-top:10px;font-size:13px;color:#8a6a1f">Один клик — 100 урона. У аирдропа 500 ХП. Новый аирдроп — каждый день в 0:00 по Москве.</p>
+        </section>
 
-      <section class="tab" id="tab-admin">
-        <h2>🛠 Админ-панель</h2>
-        <div class="lvlinfo adm-stat">Пиши команду в строку и жми «Выполнить» или Enter. Все команды действуют <b>в реальном времени</b>.</div>
-        <div class="adm-row" style="margin-top:0">
-          <input id="admCmd" placeholder="/выдать 1000 в-баксов Ник" onkeydown="if(event.key==='Enter')admExec()">
-          <button class="btn" onclick="admExec()">Выполнить</button>
-        </div>
-        <div class="cmd-hint">
-          <b>Команды:</b><br>
-          <code>/выдать 1000 в-баксов Ник</code> — начислить в-баксы<br>
-          <code>/выдать Кратос Ник</code> — выдать предмет или скин<br>
-          <code>/выдать Корона Ник</code> — выдать предмет или скин (корона тоже тут)<br>
-          <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
-          <code>/выдать NFT Token Ник</code> — выдать NFT Token (мимо таймера, без оплаты)<br>
-          <code>/выдать 100 XP Ник</code> — начислить опыт<br>
-          <code>/выдать 5 сундуков скинов Ник</code> — выдать бесплатные прокруты
-        </div>
-        <div id="admInfo" class="lvlinfo adm-stat" style="margin-top:14px"></div>
-      </section>
-    </div>
+        <section class="tab" id="tab-ice">
+          <h2>❄️ Новогоднее событие: Ледяное колесо!</h2>
+          <div class="timer" id="iceTimer">До удаления события: …</div>
+          <div class="lvlinfo">💸 Один прокрут — <b><span class="old-price">10 000</span> 5500 в-баксов</b> (скидка!). Шансы предметов в ледяном сундуке <b>умножены</b>.</div>
+          <div class="chest-wrap" style="margin-top:6px">
+            <div class="chest-box" id="iceBox">
+              <span class="chest-emoji" id="iceEmoji">🧊</span>
+              <img id="iceChestImg" style="display:none" alt="Ледяной сундук">
+              <img id="iceChestOpenImg" style="display:none" alt="Открытый ледяной сундук">
+            </div>
+            <div style="margin-top:14px"><button class="btn" id="iceBtn" onclick="spin('ice')">❄️ Открыть за 5500</button></div>
+            <div class="cnt" id="cntIce">Открыто ледяных сундуков: 0</div>
+          </div>
+          <div class="wheel-zone">
+            <div class="wheel-view" id="wheelViewIce"><div class="needle"></div><div class="strip" id="stripIce"></div></div>
+          </div>
+        </section>
 
-    <aside class="feed">
-      <div class="tg-ad" id="tgAd">
-        <div class="tg-ava" id="tgAva"><span class="fe">🍌</span><img id="tgAvaImg" style="display:none" alt="Наш телеграм"></div>
-        <div class="tg-nm">Наш телеграм</div>
-        <button class="btn small tg-btn" id="tgBtn" onclick="tgGo()">📩 Подписаться</button>
-        <div class="tg-note">Подпишись на наш канал в телеграм и получи 5000 в-баксов!</div>
-        <div class="tg-done" id="tgDoneBox" style="display:none">✅ Бонус за подписку получен: 5000 в-баксов!</div>
+        <section class="tab" id="tab-skin">
+          <h2>🎭 Скины</h2>
+          <div class="lvlinfo">💸 Один прокрут сундука скинов — <b>7000 в-баксов</b>. <span id="skinFreeTxt"></span> Уровни 100 и 1000 дают бесплатные сундуки скинов — они тратятся первыми!</div>
+          <div class="chest-wrap">
+            <div class="chest-box" id="skinBox">
+              <span class="chest-emoji" id="skinEmoji">🎭</span>
+              <img id="skinChestImg" style="display:none" alt="Сундук скинов">
+              <img id="skinChestOpenImg" style="display:none" alt="Открытый сундук скинов">
+            </div>
+            <div style="margin-top:14px"><button class="btn" id="skinBtn" onclick="spin('skin')">🎭 Открыть за 7000</button></div>
+            <div class="cnt" id="cntSkin">Открыто сундуков скинов: 0</div>
+          </div>
+          <div class="wheel-zone">
+            <div class="wheel-view" id="wheelViewSkin"><div class="needle"></div><div class="strip" id="stripSkin"></div></div>
+          </div>
+          <p style="margin-top:12px;font-size:13px;color:#8a6a1f">Скины попадают в инвентарь. Продать их нельзя — можно отметить в профиле или обменять на бирже!</p>
+        </section>
+
+        <section class="tab" id="tab-nft">
+          <h2>🖼️ NFT</h2>
+
+          <div class="nft-sale" id="nftSaleBox">
+            <div class="gif">
+              <span class="fe" id="nftSaleEmoji" style="display:none">🪙</span>
+              <img id="nftSaleImg" style="display:none" alt="NFT Token">
+            </div>
+            <div class="info">
+              <div class="nm">🪙 NFT Token</div>
+              <div class="rt"><span class="rtag" style="background:#ffa02e">Легендарная</span></div>
+              <div class="prc" id="nftSalePrice"></div>
+              <div class="ds">Уникальная NFT с твоей гифкой! Её нельзя продать за в-баксы — только обменять на бирже. <b>Продажа временная: всего 10 дней!</b> После окончания купить Token будет нельзя — останется только обмен.</div>
+              <div class="nft-timerbox" id="nftSaleTimer"></div>
+              <div id="nftSaleAction"></div>
+            </div>
+          </div>
+
+          <h3 style="color:#7a5a10;margin:20px 0 10px">🎨 Твоя коллекция NFT</h3>
+          <div class="nft-collection" id="nftCollection"></div>
+
+          <div class="ad-banner" id="adBanner">
+            <div class="ad-gif" id="adGifWrap"><span class="fe">🪙</span><img id="adGifImg" style="display:none" alt="NFT V-Bucks"></div>
+            <div class="ad-t">🎁 Пригласи друга — и получите NFT V-Bucks ОБА!</div>
+            <div class="ad-s">Отправь ссылку другу — ты получишь NFT сразу за отправку. Друг получит её после регистрации.</div>
+            <button class="btn ad-btn" onclick="inviteFriend()">📩 Пригласить</button>
+            <div class="ad-link" onclick="copyLink()" id="adLink"></div>
+          </div>
+        </section>
+
+        <section class="tab" id="tab-admin">
+          <h2>🛠 Админ-панель</h2>
+          <div class="lvlinfo adm-stat">Пиши команду в строку и жми «Выполнить» или Enter. Все команды действуют <b>в реальном времени</b>.</div>
+          <div class="adm-row" style="margin-top:0">
+            <input id="admCmd" placeholder="/выдать 1000 в-баксов Ник" onkeydown="if(event.key==='Enter')admExec()">
+            <button class="btn" onclick="admExec()">Выполнить</button>
+          </div>
+          <div class="cmd-hint">
+            <b>Команды:</b><br>
+            <code>/выдать 1000 в-баксов Ник</code> — начислить в-баксы<br>
+            <code>/выдать Кратос Ник</code> — выдать предмет или скин<br>
+            <code>/выдать Корона Ник</code> — выдать предмет или скин (корона тоже тут)<br>
+            <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
+            <code>/выдать NFT Token Ник</code> — выдать NFT Token (мимо таймера, без оплаты)<br>
+            <code>/выдать 100 XP Ник</code> — начислить опыт<br>
+            <code>/выдать 5 сундуков скинов Ник</code> — выдать бесплатные прокруты
+          </div>
+          <div id="admInfo" class="lvlinfo adm-stat" style="margin-top:14px"></div>
+        </section>
       </div>
-      <h3>🔥 Активности <span id="feedMode" style="font-size:11px;color:#8a6a1f"></span></h3>
-      <div id="feedList"><div class="feed-empty">Загрузка…</div></div>
-    </aside>
 
+      <aside class="feed">
+        <div class="tg-ad" id="tgAd">
+          <div class="tg-ava" id="tgAva"><span class="fe">🍌</span><img id="tgAvaImg" style="display:none" alt="Наш телеграм"></div>
+          <div class="tg-nm">Наш телеграм</div>
+          <button class="btn small tg-btn" id="tgBtn" onclick="tgGo()">📩 Подписаться</button>
+          <div class="tg-note">Подпишись на наш канал в телеграм и получи 5000 в-баксов!</div>
+          <div class="tg-done" id="tgDoneBox" style="display:none">✅ Бонус за подписку получен: 5000 в-баксов!</div>
+        </div>
+        <h3>🔥 Активности <span id="feedMode" style="font-size:11px;color:#8a6a1f"></span></h3>
+        <div id="feedList"><div class="feed-empty">Загрузка…</div></div>
+      </aside>
+
+    </div>
   </div>
 </div>
 
@@ -1098,6 +1102,7 @@ function applyCloudProfile(nick,c){
     if(c.nfts&&c.nfts[n.id]>0&&!(m.nfts&&m.nfts[n.id]>0)){
       setTimeout(function(){showNftGet(n.id);},400);
     }
+    if(c.nfts&&c.nfts[n.id]!==undefined)m.nfts[n.id]=c.nfts[n.id];
   });
   renderAll();
 }
@@ -1106,7 +1111,7 @@ var resolved={}, vbURL=null, nftGif={}, cur=null, spinning={gold:false,ice:false
 var STEP=122, spinDur=4200;
 var air={running:false,hp:AIR_MAX_HP,start:0,raf:null};
 
-/* ===== ПРОФИЛИ ===== */
+/* ===== ПРОФИЛИ И ССЫЛКИ-ПРИГЛАШЕНИЯ ===== */
 var profileView=null;
 var NICKS=[];
 function nickIdx(n){
@@ -1160,6 +1165,7 @@ function updateAdBanner(){
   if(has){b.classList.add('done');}else{b.classList.remove('done');}
 }
 
+/* ===== АДМИН-ПАНЕЛЬ ===== */
 var ADMIN_NICKS=['bus_buser'];
 function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
 function showAdminBtn(){var ab=document.getElementById('btnAdmin');if(ab)ab.style.display=isAdmin()?'':'none';}
@@ -1428,14 +1434,13 @@ function renderBex(){
     var own=tr.u===cur;
     var canPay=hasAsset(me(),tr.get);
     var btn=own?'<button class="btn small" onclick="bexCancel(\''+k+'\')">✖ Отменить</button>':(canPay?'<button class="btn small" onclick="bexAccept(\''+k+'\')">✅ Готов</button>':'<button class="btn small" disabled>✅ Готов</button><span class="bex-note">у тебя нет нужного</span>');
-    h+='<div class="bex-card"><div class="bh"><span class="au">👤 '+nickTag(tr.u)+'</span>'+(tr.rk?'<span class="rk" style="color:#7a5a10;font-weight:bold">['+tr.rk+']</span>':'')+'<span class="bt">'+(tr.t||'')+'</span></div>'+
+    h+='<div class="bex-card"><div class="bh"><span class="au">👤 '+nickTag(tr.u)+'</span>'+(tr.rk?'<span style="color:#7a5a10;font-weight:bold">['+tr.rk+']</span>':'')+'<span class="bt">'+(tr.t||'')+'</span></div>'+
     '<div class="row"><span class="lbl">Отдаёт:</span><span>'+giveDesc(tr.give)+'</span></div>'+
     '<div class="row"><span class="lbl">Хочет:</span><span>'+giveDesc(tr.get)+'</span></div>'+
     '<div class="actrow">'+btn+'</div></div>';
   });
   el.innerHTML=h;
 }
-
 /* ===== ИГРЫ: БЛОКИРОВКА ВКЛАДОК И АВТОПРОКРУТКИ ===== */
 var gameLock=false;
 function setGameLock(on){
@@ -1445,8 +1450,10 @@ function setGameLock(on){
   var bs=document.querySelectorAll('nav.tabs button');
   for(var i=0;i<bs.length;i++){
     var t=bs[i].getAttribute('data-t');
-    if(on&&t!=='games')bs[i].classList.add('blocked');
-    else bs[i].classList.remove('blocked');
+    if(t==='games')continue;
+    bs[i].classList.toggle('blocked',on);
+    if(on)bs[i].textContent='🔒 '+(bs[i].getAttribute('data-label')||bs[i].textContent);
+    else bs[i].textContent=bs[i].getAttribute('data-label')||bs[i].textContent;
   }
   var ar=document.getElementById('autoRow');
   var ac=document.getElementById('autoChk');
@@ -1559,9 +1566,15 @@ function gmResolve(){
   setGameLock(false);
   sadTune();
   var m=me();
-  if(m){m.gmLosses=(m.gmLosses||0)+1;m.hist.unshift({n:'Больше-Меньше: не успел выбрать (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});if(m.hist.length>12)m.hist.pop();saveMe(m);}
-  document.getElementById('gmResult').textContent='⏰ Время вышло! Ставка сгорела.';
-  document.getElementById('gmResult').className='gm-result l';
+  if(m){
+    m.gmLosses=(m.gmLosses||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: не успел выбрать (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+  }
+  var res=document.getElementById('gmResult');
+  res.textContent='⏰ Время вышло! Ставка сгорела.';
+  res.className='gm-result l';
   document.getElementById('gmCap').textContent='Число: '+gm.num+'. Ставка потеряна.';
   document.getElementById('gmBtns').style.visibility='hidden';
   document.getElementById('gmTimerBox').style.display='none';
@@ -1570,7 +1583,7 @@ function gmResolve(){
   renderAll();
 }
 function gmFinish(won,n,ref){
-  var m=me();if(!m){return;}
+  var m=me();if(!m)return;
   var big=document.getElementById('gmBig');
   var res=document.getElementById('gmResult'),cap=document.getElementById('gmCap');
   big.className=big.className.replace(' roll','')+(won?' resultwin':' resultlose');
@@ -1603,7 +1616,8 @@ function gmFinish(won,n,ref){
   },1600);
 }
 
-/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА ===== */
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА =====
+   Выбор игрока хранится под ключами pk1/pk2 (НЕ pk_1/pk_2!) */
 var wire={rooms:{},cur:null,botT1:null,botT2:null};
 function writeRoom(k,r){
   if(fbDB){try{fbDB.ref('wireRooms/'+k).set(r);}catch(e){}}
@@ -1626,13 +1640,15 @@ function wireCreateRoom(){
   if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
   m.bal-=b;saveMe(m);
   var r={p1:cur,host:cur,bet:b,created:Date.now(),status:'waiting'};
-  if(fbDB){var k;try{k=fbDB.ref('wireRooms').push().key;}catch(e){k='r'+Date.now();}wire.cur=k;writeRoom(k,r);}
-  else{
+  if(fbDB){
+    var k;try{k=fbDB.ref('wireRooms').push().key;}catch(e){k='r'+Date.now();}
+    wire.cur=k;writeRoom(k,r);
+    buySnd();toast('🔌 Комната создана! Ждём соперника…');renderWire();
+  }else{
     var k2='r'+Date.now();
     wire.rooms[k2]=r;wire.cur=k2;
     buySnd();toast('🔌 Комната создана! Ищем соперника…');
     renderWire();
-    /* Локальный режим: через пару секунд приходит бот-соперник */
     wire.botT1=setTimeout(function(){
       var rr=wire.rooms[k2];
       if(!rr||rr.status!=='waiting')return;
@@ -1643,13 +1659,12 @@ function wireCreateRoom(){
       wire.botT2=setTimeout(function(){
         var rr2=wire.rooms[k2];
         if(!rr2||rr2.status!=='choosing')return;
-        rr2['pk_2']=Math.random()<0.5?'blue':'red';
+        rr2.pk2=Math.random()<0.5?'blue':'red';
         renderWire();
+        wireCheckDone(rr2,k2);
       },1800+Math.floor(Math.random()*2200));
     },2200+Math.floor(Math.random()*2200));
-    return;
   }
-  buySnd();toast('🔌 Комната создана! Ждём соперника…');renderWire();
 }
 function wireLeave(){
   if(!wire.cur)return;
@@ -1686,8 +1701,8 @@ function wirePick(color){
   if(!wire.cur)return;
   var r=wire.rooms[wire.cur];
   if(!r||r.status!=='choosing')return;
-  var mineKey=cur===r.p1?'pk_1':'pk_2';
-  var oppKey=cur===r.p1?'pk_2':'pk_1';
+  var mineKey=cur===r.p1?'pk1':'pk2';
+  var oppKey=cur===r.p1?'pk2':'pk1';
   if(r[mineKey]){toast('Ты уже выбрал!');return;}
   if(r[oppKey]&&r[oppKey]===color){toast('⛔ Этот провод уже занял соперник — одинаковые нельзя!');sadTune();return;}
   r[mineKey]=color;
@@ -1697,7 +1712,7 @@ function wirePick(color){
   wireCheckDone(r,wire.cur);
 }
 function wireCheckDone(r,k){
-  if(r.status!=='choosing')return;
+  if(!r||r.status!=='choosing')return;
   if(!(r.pk1&&r.pk2))return;
   var winner=(r.pk1===r.correct)?r.p1:r.p2;
   wirePayout(r,k,winner);
@@ -1706,23 +1721,40 @@ function wirePayout(r,k,winner){
   var loser=winner===r.p1?r.p2:r.p1;
   r.status='done';r.winner=winner;
   writeRoom(k,r);
-  /* Начисление победителю */
   if(winner===cur){
     var m=me();
-    if(m){m.bal=(m.bal||0)+r.bet*2;m.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});if(m.hist.length>12)m.hist.pop();saveMe(m);}
-  }else if(fbDB){
+    if(m){
+      m.bal=(m.bal||0)+r.bet*2;
+      m.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(m.hist.length>12)m.hist.pop();
+      saveMe(m);
+    }
+  }else if(fbDB&&winner!=='Соперник-бот'){
     var p=admGet(winner);
-    if(p){p.bal=(p.bal||0)+r.bet*2;p.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});if(p.hist&&p.hist.length>12)p.hist.pop();cloudSave(winner,p);cloudPlayers[fbKey(winner)]=p;}
-  }
-  /* Запись в историю проигравшему */
-  function noteLoser(nick){
-    if(nick===cur){var m=me();if(m){m.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});if(m.hist.length>12)m.hist.pop();saveMe(m);}}
-    else if(fbDB&&nick&&nick!=='Соперник-бот'){
-      var q=admGet(nick);
-      if(q){q.hist=q.hist||[];q.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});if(q.hist.length>12)q.hist.pop();cloudSave(nick,q);cloudPlayers[fbKey(nick)]=q;}
+    if(p){
+      p.bal=(p.bal||0)+r.bet*2;
+      p.hist=p.hist||[];
+      p.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(p.hist.length>12)p.hist.pop();
+      cloudSave(winner,p);cloudPlayers[fbKey(winner)]=p;
     }
   }
-  noteLoser(loser);
+  if(loser===cur){
+    var lm=me();
+    if(lm){
+      lm.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(lm.hist.length>12)lm.hist.pop();
+      saveMe(lm);
+    }
+  }else if(fbDB&&loser&&loser!=='Соперник-бот'){
+    var q=admGet(loser);
+    if(q){
+      q.hist=q.hist||[];
+      q.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(q.hist.length>12)q.hist.pop();
+      cloudSave(loser,q);cloudPlayers[fbKey(loser)]=q;
+    }
+  }
   if(winner===cur){fanfare();tgConfetti();toast('🔌 Победа! Забираешь банк: +'+fmt(r.bet*2)+' в-баксов!');}
   else if(loser===cur){sadTune();toast('🔌 Поражение… Твоя ставка ушла сопернику.');}
   renderAll();renderWire();
@@ -1733,12 +1765,9 @@ function renderWire(){
   var lobbyEl=document.getElementById('wireLobby');
   var stageEl=document.getElementById('wireStage');
   if(!roomsEl)return;
-  var m=me();
-  /* Игровая сцена */
   var r=wire.cur?wire.rooms[wire.cur]:null;
   if(r){renderWireStage(r);if(stageEl)stageEl.style.display='block';if(lobbyEl)lobbyEl.style.display='none';}
   else{if(stageEl)stageEl.style.display='none';if(lobbyEl)lobbyEl.style.display='flex';}
-  /* Список комнат */
   var h='';
   if(r&&r.status==='waiting'){
     h+='<div class="wire-room" style="border-color:#ffd75e"><span>🔌 Твоя комната</span><span class="wp">'+vbIcon()+' '+fmt(r.bet)+'</span><span class="ws">⏳ ждём соперника…</span><button class="btn small" onclick="wireLeave()">✖ Закрыть</button></div>';
@@ -1760,8 +1789,8 @@ function renderWireStage(r){
   p2.className='wire-player'+(r.p2===cur?' me':'');
   p2.innerHTML=r.p2?'<span class="wpn">👤 '+r.p2+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>':'<span class="wpn">— ждём —</span><span class="wps">вход: '+WIRE_JOIN_TIMEOUT+' сек</span>';
   var bbtn=document.getElementById('wireBtnBlue'),rbtn=document.getElementById('wireBtnRed');
-  var mineKey=cur===r.p1?'pk_1':'pk_2';
-  var oppKey=cur===r.p1?'pk_2':'pk_1';
+  var mineKey=cur===r.p1?'pk1':'pk2';
+  var oppKey=cur===r.p1?'pk2':'pk1';
   var myPick=r[mineKey],oppPick=r[oppKey]||null;
   var cap=document.getElementById('wireCap'),res=document.getElementById('wireResult');
   bbtn.className='wire-btn blue';rbtn.className='wire-btn red';
@@ -1779,8 +1808,8 @@ function renderWireStage(r){
     res.textContent='';res.className='wire-result';
   }else if(r.status==='done'){
     bbtn.disabled=true;rbtn.disabled=true;
-    (r.correct==='blue'?bbtn:rbtn).style.outline='4px solid #5ad35a';
-    (r.correct==='blue'?rbtn:bbtn).style.opacity='0.35';
+    (r.correct==='blue'?bbtn:rbtn).classList.add('correct');
+    (r.correct==='blue'?rbtn:bbtn).classList.add('wrong');
     if(myPick)(myPick==='blue'?bbtn:rbtn).className+=' chosen';
     if(r.winner===cur){
       res.textContent='🏆 Победа! Правильный был '+(r.correct==='blue'?'СИНИЙ':'КРАСНЫЙ')+'. Банк твой: +'+fmt(r.bet*2)+' в-баксов!';
@@ -1801,8 +1830,13 @@ setInterval(function(){
     if(r.status==='waiting'&&Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){
       r.status='expired';
       writeRoom(k,r);
-      if(r.host===cur){var m=me();if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}}
-      else if(fbDB){var hm=admGet(r.host);if(hm){hm.bal=(hm.bal||0)+r.bet;cloudSave(r.host,hm);}}
+      if(r.host===cur){
+        var m=me();
+        if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}
+      }else if(fbDB){
+        var hm=admGet(r.host);
+        if(hm){hm.bal=(hm.bal||0)+r.bet;cloudSave(r.host,hm);}
+      }
       if(wire.cur===k){clearTimeout(wire.botT1);clearTimeout(wire.botT2);wire.cur=null;renderWire();}
     }
     if(r.status==='choosing'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000){
@@ -1817,7 +1851,10 @@ setInterval(function(){
             if(p){p.bal=(p.bal||0)+r.bet;cloudSave(nick,p);cloudPlayers[fbKey(nick)]=p;}
           });
         }
-        if(r.p1===cur||r.p2===cur){var m=me();if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}}
+        if(r.p1===cur||r.p2===cur){
+          var m=me();
+          if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
+        }
         if(wire.cur===k){wire.cur=null;renderWire();}
       }
     }
@@ -1827,32 +1864,36 @@ setInterval(function(){
     }
   });
 },1000);
-
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
 
 function preload(){
   var jobs=[];
-  ITEMS.forEach(function(it){jobs.push(tryLoad(pathsOf(it.imgs[0]).concat.apply(pathsOf(it.imgs[0]),it.imgs.slice(1).map(pathsOf))).then(function(u){resolved[it.id]=u;}));});
-  NFTS.forEach(function(n){jobs.push(tryLoad(n.imgs.reduce(function(a,x){return a.concat(pathsOf(x));},[])).then(function(u){nftGif[n.id]=u;try{updateAdGif();}catch(e){}try{renderNft();}catch(e){}}));});
-  EXTRA.forEach(function(x){jobs.push(tryLoad(x.names.reduce(function(a,n){return a.concat(pathsOf(n));},[])).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}}));});
+  ITEMS.forEach(function(it){
+    var list=pathsOf(it.imgs[0]);
+    it.imgs.slice(1).forEach(function(n){list=list.concat(pathsOf(n));});
+    jobs.push(tryLoad(list).then(function(u){resolved[it.id]=u;}));
+  });
+  NFTS.forEach(function(n){
+    var list=[];
+    n.imgs.forEach(function(x){list=list.concat(pathsOf(x));});
+    jobs.push(tryLoad(list).then(function(u){nftGif[n.id]=u;try{updateAdGif();}catch(e){}try{renderNft();}catch(e){}}));
+  });
+  EXTRA.forEach(function(x){
+    var list=[];
+    x.names.forEach(function(n){list=list.concat(pathsOf(n));});
+    jobs.push(tryLoad(list).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}}));
+  });
   Promise.all(jobs).then(function(){
     try{applyChestImgs();}catch(e){}
     try{applyAirdropImg();}catch(e){}
-    try{rebuildStrips();}catch(e){}
+    try{recenterAll();}catch(e){}
     try{renderTgAd();}catch(e){}
     try{renderWire();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
     try{enableBtns();}catch(e){}
     try{renderAll();}catch(e){}
   });
-}
-function rebuildStrips(){
-  Object.keys(STRIP_IDS).forEach(function(kind){
-    var el=document.getElementById(STRIP_IDS[kind]);
-    if(el)buildStrip(el,wheelList(kind).map(function(x){return x.item;}));
-  });
-  recenterAll();
 }
 function applyChestImgs(){
   if(resolved['chest']){var ci=document.getElementById('chestImg');ci.src=resolved['chest'];ci.style.display='block';document.getElementById('chestEmoji').style.display='none';}
@@ -1885,6 +1926,7 @@ function imgTag(it){return resolved[it.id]?'<img src="'+resolved[it.id]+'">':'<s
 function nftTag(n){return (n&&nftGif[n.id])?'<img src="'+nftGif[n.id]+'">':'<span class="fe">'+(n?n.e:'🪙')+'</span>';}
 function fmt(n){return n.toLocaleString('ru-RU');}
 
+/* ===== УЧЁТКИ ===== */
 function getUsers(){try{return JSON.parse(localStorage.getItem('fts_users')||'{}');}catch(e){return{};}}
 function saveUsers(u){try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}}
 var authModeCur='login';
@@ -1940,7 +1982,7 @@ function logout(){
 function me(){return getUsers()[cur];}
 function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);cloudSave(cur,m);}
 
-/* ===== СЧЁТЧИК ИГРОКОВ ОНЛАЙН ===== */
+/* ===== СЧЁТЧИК ОНЛАЙН ===== */
 function countOnline(){
   var n=0;
   if(fbDB&&Object.keys(cloudPlayers).length){
@@ -1958,7 +2000,6 @@ setInterval(function(){
   var m=me();
   if(m){m.lastSeen=Date.now();saveMe(m);}
 },15000);
-
 function flushTime(){if(!cur)return;var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}}
 
 function showTab(t){
@@ -1987,8 +2028,7 @@ function updateTabLocks(){
   var bs=document.querySelectorAll('nav.tabs button');
   for(var i=0;i<bs.length;i++){
     var t=bs[i].getAttribute('data-t');
-    var base=bs[i].getAttribute('data-label')||bs[i].textContent.replace('🔒 ','');
-    bs[i].setAttribute('data-label',base);
+    var base=bs[i].getAttribute('data-label')||'';
     if(LVL_REQ[t]&&lvl<LVL_REQ[t])bs[i].textContent='🔒 '+base;
     else bs[i].textContent=base;
   }
@@ -2057,7 +2097,7 @@ function renderLvl(){
 }
 function renderRank(){var m=me(),el=document.getElementById('rnkVal');if(el)el.textContent=m?rankFor(m.opened||0):'—';}
 
-/* ===== ПРОФИЛЬ (БЕЗ ПЛИТКИ NFT) ===== */
+/* ===== ПРОФИЛЬ ===== */
 function renderProfile(){
   var nick=profileView||cur;
   var el1=document.getElementById('profTitle');
@@ -2117,6 +2157,7 @@ function markSkin(id){
   renderAll();
 }
 
+/* ===== ДНЕВНОЙ ПРИЗ: АИРДРОП ===== */
 function mskDate(){
   try{return new Date().toLocaleString('sv-SE',{timeZone:'Europe/Moscow'}).slice(0,10);}
   catch(e){var d=new Date(),msk=new Date(d.getTime()+(3*60+d.getTimezoneOffset())*60000);return msk.toISOString().slice(0,10);}
@@ -2233,7 +2274,7 @@ setInterval(function(){
 
 function nftById(id){for(var i=0;i<NFTS.length;i++)if(NFTS[i].id===id)return NFTS[i];return null;}
 
-/* ===== МАГАЗИН И КОЛЛЕКЦИЯ NFT ===== */
+/* ===== МАГАЗИН NFT И КОЛЛЕКЦИЯ ===== */
 function buyNftToken(){
   var m=me();if(!m)return;
   if(m.nfts&&m.nfts['nft_token']>0){toast('🪙 NFT Token у тебя уже есть!');sadTune();return;}
@@ -2252,7 +2293,6 @@ function buyNftToken(){
 function renderNft(){
   var el=document.getElementById('nftCollection');if(!el)return;
   updateAdBanner();
-  /* ===== МАГАЗИН: NFT TOKEN ===== */
   var saleImg=document.getElementById('nftSaleImg');
   var saleEm=document.getElementById('nftSaleEmoji');
   if(saleImg&&saleEm){
@@ -2281,7 +2321,6 @@ function renderNft(){
       actBox.innerHTML='<div class="nft-expired">Купить Token больше нельзя. Ищи его на «📊 Бирже»!</div>';
     }
   }
-  /* ===== КОЛЛЕКЦИЯ ===== */
   var mc=me();
   if(!mc){el.innerHTML='<div class="nft-empty">Войди, чтобы увидеть свою коллекцию NFT.</div>';return;}
   var ids=Object.keys(mc.nfts||{}).filter(function(k){return mc.nfts[k]>0;});
@@ -2301,7 +2340,6 @@ function renderNft(){
   el.innerHTML=h;
   var al=document.getElementById('adLink');if(al)al.textContent=inviteURL();
 }
-/* Таймер окна продаж — обновление каждую секунду */
 setInterval(function(){
   if(curTab!=='nft'||!cur)return;
   var timerBox=document.getElementById('nftSaleTimer');
@@ -2438,6 +2476,7 @@ function tgConfetti(){
   setTimeout(function(){box.style.display='none';box.innerHTML='';},2400);
 }
 
+/* ===== ЛЕНТА АКТИВНОСТЕЙ ===== */
 var FEED_IDS=['battle_pass','glider_trevis','anril','token','crown'];
 function getFeed(){try{return JSON.parse(localStorage.getItem('fts_feed')||'[]');}catch(e){return[];}}
 function saveFeed(f){try{localStorage.setItem('fts_feed',JSON.stringify(f));}catch(e){}}
@@ -2481,14 +2520,12 @@ function renderFeedList(f){
     if(x.r==='impossible')cls=' tok';
     else if(x.r==='imsecret')cls=' imp';
     else if(x.r==='secret')cls=' sec';
-    var nm=x.a?'<span class="adm" onclick="openNick('+nickIdx(x.u||'')+')" style="cursor:pointer">'+(x.u||'?')+'</span>':nickTag(x.u||'?');
-    var un=' '+feedAva(x)+' '+nm;
-    h+='<div class="feed-it'+cls+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">'+un+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
+    h+='<div class="feed-it'+cls+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu"> '+feedAva(x)+' '+nickTag(x.u||'?')+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
   });
   el.innerHTML=h;
 }
 
-/* ===== РУЛЕТКИ: ТОЧНОЕ СОВПАДЕНИЕ И ПАМЯТЬ ПОЗИЦИИ ===== */
+/* ===== РУЛЕТКИ ===== */
 var STRIP_IDS={gold:'stripGold',ice:'stripIce',lama:'stripLama',skin:'stripSkin',hunt:'stripHunt'};
 var VIEW_IDS={gold:'wheelView',ice:'wheelViewIce',lama:'wheelViewLama',skin:'wheelViewSkin',hunt:'wheelViewHunt'};
 var stripIdx={gold:null,ice:null,lama:null,skin:null,hunt:null};
@@ -2533,7 +2570,6 @@ function pickWeighted(list){
   for(var i=0;i<list.length;i++){a+=list[i].w;if(r<=a)return i;}
   return list.length-1;
 }
-/* Охотничье колесо: все предметы, кроме скинов, + Корона с шансом ровно 1 к 500 000 */
 function huntList(){
   var base=ITEMS.filter(function(i){return !i.noSell&&!i.huntOnly;}).map(function(it){return{item:it,w:it.w};});
   var tot=0;base.forEach(function(x){tot+=x.w;});
@@ -2559,7 +2595,6 @@ function spin(kind){
     renderFreeSkins();
   }
   if(price>0&&!freeUsed){
-    if((m.bal||0
     if((m.bal||0)<price){toast('Не хватает в-баксов! Прокрут стоит '+fmt(price)+'.');sadTune();return;}
     m.bal-=price;saveMe(m);
   }
@@ -2575,11 +2610,9 @@ function spin(kind){
   var items=list.map(function(x){return x.item;});
   var per=items.length;
   var strip=document.getElementById(STRIP_IDS[kind]);
-  /* приз выбирается один раз и заранее */
   var wi=pickWeighted(list);
   var winnerLocal=items.indexOf(list[wi].item);
   if(winnerLocal<0)winnerLocal=0;
-  /* текущая позиция ленты: следующий прокрут начинается с места остановки */
   var curIdx=stripIdx[kind];
   if(curIdx==null)curIdx=5*per;
   if(curIdx>10*per){
@@ -2735,6 +2768,7 @@ function givePrize(it,ice,kind){
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(el._h);el._h=setTimeout(function(){el.style.display='none';},3500);}
 function jackpot(nm){var j=document.getElementById('jack');j.querySelector('.big').textContent='🎉 ТЫ ВЫИГРАЛ '+(nm?nm.toUpperCase():'ТОКЕН')+'! 🎉';j.style.display='flex';fanfare();setTimeout(function(){j.style.display='none';},4000);}
 
+/* ===== МАГАЗИН И СЕЙФ ===== */
 function buyAuto(){
   var m=me();if(!m)return;
   if(m.own&&m.own.autopin){toast('Уже куплено!');return;}
@@ -2792,7 +2826,6 @@ function fromSafe(id){
   m.safe[id]--;if(m.safe[id]<=0)delete m.safe[id];
   m.inv[id]=(m.inv[id]||0)+1;saveMe(m);coinSnd();toast('Предмет забран из сейфа.');renderAll();
 }
-
 function renderFreeSkins(){
   var m=me();
   var el=document.getElementById('skinFreeTxt');
@@ -2856,6 +2889,7 @@ function renderInv(){
 function sellOne(id){var m=me(),it=itemById(id);if(!it||it.noSell){if(it&&it.noSell)toast('Скины нельзя продать — только обменять на бирже!');sadTune();return;}if(!m.inv[id]||m.inv[id]<1)return;m.inv[id]--;m.bal+=Math.round(it.v*0.6);saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(Math.round(it.v*0.6)));renderAll();}
 function sellAll(id){var m=me(),it=itemById(id),c=m.inv[id]||0;if(!it||c<1)return;if(it.noSell){toast('Скины нельзя продать — только обменять на бирже!');sadTune();return;}var sum=c*Math.round(it.v*0.6);m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum));renderAll();}
 
+/* ===== ТАБЛИЦЫ ШАНСОВ ===== */
 function buildRewards(){
   function table(tbodyId,list){
     var tot=0;list.forEach(function(x){tot+=x.w;});
@@ -2878,6 +2912,7 @@ function buildRewards(){
   table('skinRewBody',wheelList('skin'));
 }
 
+/* ===== ПРОВЕРКА КАРТИНОК ===== */
 function showImgs(){
   var h='';
   EXTRA.forEach(function(x){
@@ -2895,6 +2930,7 @@ function showImgs(){
 }
 function hideImgs(){document.getElementById('imgPanel').style.display='none';}
 
+/* ===== ТАЙМЕР ЛЬДА И СНЕЖИНКИ ===== */
 var DEADLINE=new Date('2027-01-14T23:59:00');
 setInterval(function(){
   var el=document.getElementById('iceTimer');if(!el)return;
@@ -2916,6 +2952,7 @@ function snow(){
   }
 }
 
+/* ===== ЗВУКИ ===== */
 var AC=null;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
 function beep(f,d,type,vol,delay){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=vol||0.12;o.connect(g);g.connect(c.destination);var t=c.currentTime+(delay||0);g.gain.setValueAtTime(vol||0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.start(t);o.stop(t+d);}
@@ -2928,6 +2965,7 @@ function sadTune(){beep(330,0.18,'sine',0.1);beep(262,0.25,'sine',0.1,0.18);}
 function fanfare(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){beep(f,0.22,'triangle',0.18,i*0.16);});beep(1568,0.5,'triangle',0.2,1.15);}
 function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle',0.16,i*0.13);});}
 
+/* ===== ЗАПУСК ===== */
 (function(){
   rememberRef();
   var pr=storedRef();
