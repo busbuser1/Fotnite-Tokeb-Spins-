@@ -374,19 +374,22 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 .safe-it .si{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px}
 .safe-it .si img{max-width:100%;max-height:100%;object-fit:contain}
 
-/* ===== ФОНЫ НИКНЕЙМА ===== */
-.nickstyled{padding:2px 11px;border-radius:999px;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);text-decoration:none;display:inline-block}
-.nickstyled:hover{color:#fff;text-decoration:none;filter:brightness(1.1)}
+/* ===== ФОНЫ НИКНЕЙМА: НИК БЕЛЫЙ, ОБЛАЧКО ПОЗАДИ ===== */
+.nickstyled{padding:2px 11px;border-radius:999px;color:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.35);text-decoration:none;display:inline-block;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.nickstyled:hover{color:#fff!important;text-decoration:none;filter:brightness(1.08)}
 .nb-bg_black{background:linear-gradient(180deg,#333,#111)}
 .nb-bg_gray{background:linear-gradient(180deg,#9aa3ab,#6d757c)}
 .nb-bg_green{background:linear-gradient(180deg,#3fbf5f,#1e7a33)}
 .nb-bg_blue{background:linear-gradient(180deg,#4b96d4,#1a4ec0)}
 .nb-bg_purple{background:linear-gradient(180deg,#b45cff,#7a2bd4)}
-.nb-bg_yellow{background:linear-gradient(180deg,#ffd75e,#d9a521);color:#3a2600!important;text-shadow:none}
+.nb-bg_yellow{background:linear-gradient(180deg,#ffd75e,#d9a521)}
 .nb-bg_pink{background:linear-gradient(180deg,#e34a8c,#b0265a)}
 .nb-bg_red{background:linear-gradient(180deg,#ff5a5a,#b02020);box-shadow:0 0 10px rgba(255,60,60,.6)}
-.bg-chip{width:64px;height:26px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;color:#fff}
-.bg-chip.darktext{color:#3a2600}
+.bg-tile{background:#fff;border:2px solid #7db8dd;border-radius:14px;padding:10px;width:118px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.bg-tile:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(20,80,140,.25)}
+.bg-tile.cur{border-color:#1b7a1b;background:#eaffd8;outline:2px solid #1b7a1b}
+.bg-tile.locked{opacity:.55;cursor:default}
+.bg-chip{width:64px;height:26px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 
 /* ===== АИРДРОП ===== */
 .air-info{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
@@ -699,7 +702,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле и в ленте активностей. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
             <div class="ava-grid" id="avaGrid"></div>
             <h3 style="color:#7a5a10;margin:22px 0 10px">🎨 Фон никнейма</h3>
-            <div class="lvlinfo">Фон одевается на твой ник и виден <b>везде</b>, где он появляется: в профиле, ленте активностей, на бирже и в комнатах «Проводов». Фоны покупаются в «🛒 Магазине».</div>
+            <div class="lvlinfo">Фон одевается на твой ник и виден <b>везде</b>, где он появляется: в профиле, ленте активностей, на бирже и в комнатах «Проводов». Ник остаётся белым, а позади него — цветное облачко. Фоны покупаются в «🛒 Магазине».</div>
             <div class="ava-grid" id="bgGrid"></div>
           </div>
         </section>
@@ -749,7 +752,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             <div id="safeList"></div>
           </div>
           <h3 class="ll">🎨 Фоны никнейма</h3>
-          <div class="lvlinfo">Купи фон и одень его на свой ник в профиле — он будет виден везде, где отображается твой ник. Красный — по <b>супер-скидке</b>: вместо 1 000 000 всего <b>500 500 500</b> в-баксов!</div>
+          <div class="lvlinfo">Купи фон и одень его на свой ник в профиле — облачко позади ника будет виден везде, где отображается твой ник. Ник остаётся белым. Красный — по <b>супер-скидке</b>: вместо 1 000 000 всего <b>500 500 500</b> в-баксов!</div>
           <div id="bgShopList"></div>
           <h3 class="ll">🦙 Рулетка с ламами</h3>
           <div class="lvlinfo">Один прокрут — <b id="lamaPriceTxt"></b> в-баксов. Пусто выпадает чаще всего. Выпавшая лама идёт прямо в инвентарь.</div>
@@ -953,19 +956,19 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 <script>
 var RAR={none:{n:'—',c:'#8a8a8a'},common:{n:'Обычная',c:'#7ec850'},uncommon:{n:'Необычная',c:'#3fa34d'},rare:{n:'Редкая',c:'#3d7bfa'},epic:{n:'Эпическая',c:'#a44bfa'},legendary:{n:'Легендарная',c:'#ffa02e'},secret:{n:'Секретная',c:'#b0265a'},impossible:{n:'Невозможно',c:'#c79a00'},imsecret:{n:'Невозможно-Секретная',c:'#d40078'}};
 
-/* ===== ФОНЫ НИКНЕЙМА: ДАННЫЕ ===== */
+/* ===== ФОНЫ НИКНЕЙМА: ДАННЫЕ (ник белый, облачко позади) ===== */
 var NIC_BGS=[
-{id:'bg_black', name:'Чёрный (админ)',    price:0,         admin:true},
-{id:'bg_gray',  name:'Серый',             price:1500},
-{id:'bg_green', name:'Зелёный',           price:2600},
-{id:'bg_blue',  name:'Синий',             price:5000},
-{id:'bg_purple',name:'Фиолетовый',        price:7400},
-{id:'bg_yellow',name:'Жёлтый',            price:15000,     dark:true},
-{id:'bg_pink',  name:'Тёмно-Розовый',     price:50000},
-{id:'bg_red',   name:'Красный (скидка!)', price:500500500, old:1000000}
+{id:'bg_black', name:'Чёрный (админ)',    c:'#1a1a1a', price:0,         admin:true},
+{id:'bg_gray',  name:'Серый',             c:'#8a8a8a', price:1500},
+{id:'bg_green', name:'Зелёный',           c:'#2f9e44', price:2600},
+{id:'bg_blue',  name:'Синий',             c:'#3d7bfa', price:5000},
+{id:'bg_purple',name:'Фиолетовый',        c:'#a44bfa', price:7400},
+{id:'bg_yellow',name:'Жёлтый',            c:'#e0b52a', price:15000},
+{id:'bg_pink',  name:'Тёмно-Розовый',     c:'#b0265a', price:50000},
+{id:'bg_red',   name:'Красный (скидка!)', c:'#c62828', price:500500500, old:1000000}
 ];
 function bgById(id){for(var i=0;i<NIC_BGS.length;i++)if(NIC_BGS[i].id===id)return NIC_BGS[i];return null;}
-function bgChipHTML(b){return '<span class="bg-chip'+(b.dark?' darktext':'')+'" style="background:'+(b.c||'#1a1a1a')+'">Аа</span>';}
+function bgChipHTML(b){return '<span class="bg-chip" style="background:'+(b.c||'#1a1a1a')+'">Аа</span>';}
 
 var ITEMS=[
 {id:'empty',name:'Пусто',r:'none',v:0,w:20,e:'⬛',imgs:['empty','pusto']},
@@ -1155,7 +1158,8 @@ function openProfile(nick){
   showTab('profile');
 }
 /* Какой фон сейчас одет на ник.
-   Админ bus_buser по умолчанию — чёрный, но может сменить на купленный. */
+   Админ bus_buser по умолчанию — чёрный, но может сменить на купленный.
+   Обычный игрок — только тот, что он купил и одел. */
 var ADMIN_NICKS=['bus_buser'];
 function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
 function hasBg(m,id){
@@ -2235,7 +2239,7 @@ function renderBgShop(){
     else if(owned)btn='<button class="btn small" onclick="wearBg(\''+b.id+'\')">🎨 Одеть</button>';
     else btn='<button class="btn small" '+(canPay?'':'disabled')+' onclick="buyBg(\''+b.id+'\')">Купить</button>';
     var prc=owned?'Куплено ✓':(b.old?'<span class="old-price">'+fmt(b.old)+'</span> '+vbIcon()+' '+fmt(b.price):vbIcon()+' '+fmt(b.price)+' в-баксов');
-    h+='<div class="shop-card"><div class="ic">'+bgChipHTML(b)+'</div><div class="info"><div class="nm">Фон: '+b.name+'</div><div class="ds">Одевается на ник в профиле. Фон виден везде, где отображается твой ник.</div><div class="prc">'+prc+'</div></div><div>'+btn+'</div></div>';
+    h+='<div class="shop-card"><div class="ic">'+bgChipHTML(b)+'</div><div class="info"><div class="nm">Фон: '+b.name+'</div><div class="ds">Облачко позади ника. Одевается в профиле. Видно везде, где отображается твой ник. Ник остаётся белым.</div><div class="prc">'+prc+'</div></div><div>'+btn+'</div></div>';
   });
   el.innerHTML=h;
 }
@@ -2253,25 +2257,24 @@ function buyBg(id){
   if(m.hist.length>12)m.hist.pop();
   saveMe(m);
   buySnd();
-  toast('🎨 Фон «'+b.name+'» куплен и сразу одет на ник!');
+  toast('🎨 Облачко «'+b.name+'» куплено и сразу одето на ник!');
   renderAll();
 }
 function wearBg(id){
   var m=me();if(!m)return;
-  var isAdm=ADMIN_NICKS.indexOf(cur)>=0;
-  if(id==='bg_black'&&!isAdm){sadTune();return;}
+  if(id==='bg_black'&&!isAdmin()){sadTune();return;}
   if(!hasBg(m,id)){toast('Сначала купи этот фон в магазине!');sadTune();return;}
   m.nickbg=id;saveMe(m);
-  coinSnd();toast('🎨 Фон одет!');
+  coinSnd();toast('🎨 Облачко одето на ник!');
   renderAll();
 }
 function unwearBg(){
   var m=me();if(!m)return;
-  var isAdm=ADMIN_NICKS.indexOf(cur)>=0;
+  var isAdm=isAdmin();
   m.nickbg=null;saveMe(m);
   coinSnd();
-  if(isAdm)toast('Фон снят — на нике снова чёрный админский.');
-  else toast('Фон снят.');
+  if(isAdm)toast('Облачко снято — на нике снова чёрное админское.');
+  else toast('Облачко снято.');
   renderAll();
 }
 
@@ -2323,7 +2326,7 @@ function renderProfile(){
       });
       grid.innerHTML=h;
     }
-    /* Сетка фонов: админский чёрный виден только админу */
+    /* Сетка облачков: админский чёрный виден только админу */
     var isAdm=ADMIN_NICKS.indexOf(cur)>=0;
     var anyBg=false;
     var hb='';
@@ -2333,11 +2336,11 @@ function renderProfile(){
       if(owned)anyBg=true;
       var worn=mm&&mm.nickbg===b.id;
       var cls='ava-tile'+(worn?' cur':(owned?'':' locked'));
-      var sub=worn?'✓ одет':(owned?'куплен':(b.admin?'админский':'нужен в магазине'));
+      var sub=worn?'✓ одето':(owned?'куплено':(b.admin?'админское':'нужно в магазине'));
       var act=owned?(worn?'onclick="unwearBg()"':'onclick="wearBg(\''+b.id+'\')"'):'';
       hb+='<div class="'+cls+'" '+(owned?act:'')+'><div class="ai">'+bgChipHTML(b)+'</div><div class="an">'+b.name+'</div><div class="an" style="color:#7a8a99">'+sub+'</div></div>';
     });
-    bgGrid.innerHTML=anyBg?hb:'<div class="empty-note">Фонов пока нет — купи их в «🛒 Магазине»!</div>';
+    bgGrid.innerHTML=anyBg?hb:'<div class="empty-note">Облачков пока нет — купи их в «🛒 Магазине»!</div>';
   }
 }
 function markSkin(id){
