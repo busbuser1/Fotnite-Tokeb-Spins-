@@ -81,6 +81,27 @@ header.top .logo{font-weight:bold;font-size:19px;background:linear-gradient(180d
 .nicklink{color:#2b6ea8;cursor:pointer;text-decoration:underline;font-weight:bold}
 .nicklink:hover{color:#1a5f96}
 
+/* ===== РЕКЛАМА ТЕЛЕГРАМ (в ленте) ===== */
+.tg-ad{background:linear-gradient(135deg,#e8f2fd,#d3e7fa);border:2px solid #2b6ea8;border-radius:18px;padding:14px;text-align:center;margin-bottom:12px;box-shadow:0 4px 14px rgba(20,80,140,.18)}
+.tg-ava{width:84px;height:84px;border-radius:50%;margin:0 auto 8px;border:3px solid #2b6ea8;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 4px 10px rgba(20,80,140,.25)}
+.tg-ava img{width:100%;height:100%;object-fit:cover}
+.tg-ava .fe{font-size:44px}
+.tg-nm{font-weight:bold;color:#134a73;font-size:15px;margin-bottom:10px}
+.tg-btn{background:linear-gradient(180deg,#6ec1f7,#2b8fd8);color:#fff;box-shadow:0 4px 12px rgba(20,90,150,.35)}
+.tg-note{margin-top:10px;font-size:12px;color:#0d3a5c;line-height:1.6;background:rgba(255,255,255,.55);border:2px dashed #7db8dd;border-radius:12px;padding:7px 9px}
+.tg-done{margin-top:10px;font-size:13px;font-weight:bold;color:#1b7a1b;background:#eaffd8;border:2px solid #1b7a1b;border-radius:12px;padding:8px 10px}
+
+/* ===== КОНФЕТТИ ИЗ В-БАКСОВ ===== */
+#tgConfetti{position:fixed;inset:0;pointer-events:none;z-index:90;display:none;overflow:hidden}
+.conf-vb{position:absolute;left:50%;top:50%;width:38px;height:38px;will-change:transform,opacity;animation:confFly 1.7s cubic-bezier(.2,.7,.3,1) forwards}
+.conf-vb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(200,150,0,.5))}
+.conf-vb .fe{font-size:32px;line-height:38px;display:block;text-align:center}
+@keyframes confFly{
+ 0%{transform:translate(-50%,-50%) scale(.3) rotate(0deg);opacity:1}
+ 60%{opacity:1}
+ 100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot));opacity:0}
+}
+
 /* ===== ВКЛАДКИ ===== */
 section.tab{display:none;background:rgba(255,251,233,.96);border:2px solid #d9b95c;border-radius:20px;padding:22px;min-height:480px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(90,60,0,.15)}
 section.tab.act{display:block;animation:tabin .3s ease-out}
@@ -194,7 +215,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .event-desc{font-size:14px;color:#5a4208;line-height:1.7;margin-bottom:10px}
 .event-lock{text-align:center;font-weight:bold;font-size:15px;color:#6a5a3a;background:#f5ecd8;border:2px dashed #c9a23a;border-radius:14px;padding:18px}
 
-/* ===== МАГАЗИН NFT (НОВОЕ) ===== */
+/* ===== МАГАЗИН NFT ===== */
 .nft-sale{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#fffdf4 0%,#fff3c4 55%,#ffe98a 100%);border:3px solid #ffa02e;border-radius:20px;padding:18px;margin-bottom:16px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(200,140,0,.28);position:relative;overflow:hidden}
 .nft-sale::before{content:"";position:absolute;inset:-60% -20%;background:radial-gradient(circle,rgba(255,215,94,.35),transparent 60%);animation:adGlow 3s ease-in-out infinite;pointer-events:none}
 .nft-sale .gif{width:150px;height:150px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(255,255,255,.65);border:2px dashed #d9a521;overflow:hidden;z-index:1}
@@ -210,8 +231,6 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .nft-salebtn:hover{box-shadow:0 8px 20px rgba(200,110,0,.5)}
 .nft-expired{background:#f5ecd8;border:2px dashed #b0265a;border-radius:14px;padding:10px 16px;font-weight:bold;font-size:14px;color:#b0265a;display:inline-block;margin-top:12px}
 .nft-owned{background:#eaffd8;border:2px solid #1b7a1b;border-radius:14px;padding:10px 16px;font-weight:bold;font-size:14px;color:#1b7a1b;display:inline-block;margin-top:12px}
-.nft-onlytrade{margin-top:8px;font-size:12px;font-weight:bold;color:#6a1aa8;background:#ecdcff;border:2px dashed #8a2be2;border-radius:12px;padding:6px 11px;display:inline-block}
-.nft-own-cnt{margin-top:8px;font-size:13px;font-weight:bold;color:#1b7a1b}
 
 /* ===== ТАБЛИЦЫ И ИНВЕНТАРЬ ===== */
 table.rew{width:100%;border-collapse:collapse;background:#fffbe9;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(150,100,0,.15)}
@@ -722,6 +741,13 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
     </div>
 
     <aside class="feed">
+      <div class="tg-ad" id="tgAd">
+        <div class="tg-ava" id="tgAva"><span class="fe">🍌</span><img id="tgAvaImg" style="display:none" alt="Наш телеграм"></div>
+        <div class="tg-nm">Наш телеграм</div>
+        <button class="btn small tg-btn" id="tgBtn" onclick="tgGo()">📩 Подписаться</button>
+        <div class="tg-note">Подпишись на наш канал в телеграм и получи 5000 в-баксов!</div>
+        <div class="tg-done" id="tgDoneBox" style="display:none">✅ Бонус за подписку получен: 5000 в-баксов!</div>
+      </div>
       <h3>🔥 Активности <span id="feedMode" style="font-size:11px;color:#8a6a1f"></span></h3>
       <div id="feedList"><div class="feed-empty">Загрузка…</div></div>
     </aside>
@@ -738,6 +764,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 </div>
 
 <div id="toast"></div>
+<div id="tgConfetti"></div>
 <div id="jack"><div class="big">🎉 ТЫ ВЫИГРАЛ ТОКЕН! 🎉</div><div class="sub2">Невероятная удача!</div></div>
 
 <div id="nftGet" onclick="hideNftGet()">
@@ -816,7 +843,6 @@ var NFTS=[
 ];
 /* ===== ОКНО ПРОДАЖИ NFT TOKEN: РОВНО 10 ДНЕЙ ===== */
 var NFT_SALE_DAYS=10;
-/* Начало продаж — дата запуска. Если нужно перенести — поменяй дату ниже. */
 var NFT_SALE_START=new Date('2026-12-12T20:00:00');
 var NFT_SALE_END=new Date(NFT_SALE_START.getTime()+NFT_SALE_DAYS*86400000);
 function nftSaleActive(){return new Date()<NFT_SALE_END;}
@@ -893,7 +919,7 @@ function cloudWatchOwn(nick){
     });
   }catch(e){}
 }
-var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','avatar','best'];
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','avatar','best'];
 function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
@@ -1267,6 +1293,7 @@ function preload(){
     try{applyChestImgs();}catch(e){}
     try{applyAirdropImg();}catch(e){}
     try{rebuildStrips();}catch(e){}
+    try{renderTgAd();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
     try{enableBtns();}catch(e){}
     try{renderAll();}catch(e){}
@@ -1323,7 +1350,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null};
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false};
     var ref=storedRef();
     if(ref&&ref!==nick){gotRefNft=grantNft(u[nick],'по приглашению от '+ref);clearRef();}
     saveUsers(u);
@@ -1347,6 +1374,7 @@ function enter(nick){
     if(m.freeSkinChests===undefined)m.freeSkinChests=0;
     if(m.trades===undefined)m.trades=0;
     if(m.huntOpened===undefined)m.huntOpened=0;
+    if(m.tgDone===undefined)m.tgDone=false;
     if(!m.msAwd)m.msAwd={};
     m.lastSeen=Date.now();saveMe(m);
   }
@@ -1689,7 +1717,7 @@ function renderNft(){
     }else if(active){
       timerBox.style.display='';
       timerBox.innerHTML='<span class="timer gold">⏰ Продажа ещё '+saleLeftText()+'</span>';
-      actBox.innerHTML='<button class="btn nft-salebtn" onclick="buyNftToken()">🪙 Купить Token за '+fmt(1000000+9000000)+'</button>';
+      actBox.innerHTML='<button class="btn nft-salebtn" onclick="buyNftToken()">🪙 Купить Token за '+fmt(10000000)+'</button>';
     }else{
       timerBox.style.display='';
       timerBox.innerHTML='<span class="timer expired">⏰ Продажа завершена</span>';
@@ -1716,7 +1744,7 @@ function renderNft(){
   el.innerHTML=h;
   var al=document.getElementById('adLink');if(al)al.textContent=inviteURL();
 }
-/* Таймер окна продаж — обновление каждую секунду, в 0:00 переход в «продажа завершена» */
+/* Таймер окна продаж — обновление каждую секунду */
 setInterval(function(){
   if(curTab!=='nft'||!cur)return;
   var timerBox=document.getElementById('nftSaleTimer');
@@ -1783,6 +1811,74 @@ function fallbackCopy(txt){
   document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');}catch(e){}
   document.body.removeChild(ta);
+}
+
+/* ===== РЕКЛАМА ТЕЛЕГРАМ + БОНУС ===== */
+var TG_LINK='https://t.me/TokenPlaySpins';
+var TG_BONUS=5000;
+function renderTgAd(){
+  var img=document.getElementById('tgAvaImg');
+  var em=document.querySelector('#tgAva .fe');
+  if(!img||!em)return;
+  if(resolved['sk_banana']){img.src=resolved['sk_banana'];img.style.display='block';em.style.display='none';}
+  else{img.style.display='none';em.style.display='block';}
+  var m=me();
+  var done=!!(m&&m.tgDone);
+  var btn=document.getElementById('tgBtn');
+  var note=document.querySelector('#tgAd .tg-note');
+  var doneBox=document.getElementById('tgDoneBox');
+  if(btn)btn.textContent=done?'📺 Открыть канал':'📩 Подписаться';
+  if(note)note.style.display=done?'none':'block';
+  if(doneBox)doneBox.style.display=done?'block':'none';
+}
+function tgGo(){
+  var m=me();
+  if(!m){toast('Сначала войди в игру!');sadTune();return;}
+  if(m.tgDone){window.open(TG_LINK,'_blank');return;}
+  m.tgPending=Date.now();
+  saveMe(m);
+  buySnd();
+  window.open(TG_LINK,'_blank');
+  setTimeout(tgCheckReturn,2500);
+}
+function tgCheckReturn(){
+  if(!cur)return;
+  var m=me();if(!m)return;
+  if(m.tgDone||!m.tgPending)return;
+  if(Date.now()-m.tgPending<2000)return;
+  m.tgPending=null;
+  m.tgDone=true;
+  m.bal=(m.bal||0)+TG_BONUS;
+  m.hist.unshift({n:'Телеграм-бонус: +'+fmt(TG_BONUS)+' в-баксов',t:new Date().toLocaleTimeString('ru-RU')});
+  if(m.hist.length>12)m.hist.pop();
+  saveMe(m);
+  fanfare();
+  toast('🎉 +'+fmt(TG_BONUS)+' в-баксов за подписку на наш канал!');
+  renderTgAd();
+  renderAll();
+  tgConfetti();
+}
+window.addEventListener('focus',tgCheckReturn);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tgCheckReturn();});
+function tgConfetti(){
+  var box=document.getElementById('tgConfetti');
+  if(!box)return;
+  box.innerHTML='';
+  box.style.display='block';
+  for(var i=0;i<26;i++){
+    var s=document.createElement('span');
+    s.className='conf-vb';
+    var ang=Math.random()*Math.PI*2;
+    var dist=180+Math.random()*320;
+    s.style.setProperty('--dx',(Math.cos(ang)*dist).toFixed(0)+'px');
+    s.style.setProperty('--dy',(Math.sin(ang)*dist).toFixed(0)+'px');
+    s.style.setProperty('--rot',((Math.random()*720-360).toFixed(0))+'deg');
+    s.style.animationDelay=(Math.random()*0.35).toFixed(2)+'s';
+    s.innerHTML=vbURL?'<img src="'+vbURL+'" alt="в-бакс">':'<span class="fe">🪙</span>';
+    box.appendChild(s);
+  }
+  coinSnd();
+  setTimeout(function(){box.style.display='none';box.innerHTML='';},2400);
 }
 
 var FEED_IDS=['battle_pass','glider_trevis','anril','token','crown'];
@@ -2156,7 +2252,7 @@ function renderFreeSkins(){
 }
 
 function renderAll(){
-  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,renderFreeSkins,showAdminBtn,countOnline,updateAdBanner].forEach(function(f){
+  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,renderFreeSkins,showAdminBtn,renderTgAd,countOnline,updateAdBanner].forEach(function(f){
     try{f();}catch(e){}
   });
 }
@@ -2310,7 +2406,6 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
-
 
 
 
