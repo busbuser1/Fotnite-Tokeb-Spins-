@@ -1143,7 +1143,7 @@ var resolved={}, vbURL=null, nftGif={}, cur=null, spinning={gold:false,ice:false
 var STEP=122, spinDur=4200;
 var air={running:false,hp:AIR_MAX_HP,start:0,raf:null};
 
-/* ===== ПРОФИЛИ И ССЫЛКИ-ПРИГЛАШЕНИЯ ===== */
+/* ===== ПРОФИЛИ И ССЫЛКИ-ПРИГЛАВЛЕНИЯ ===== */
 var profileView=null;
 var NICKS=[];
 function nickIdx(n){
@@ -1157,14 +1157,12 @@ function openProfile(nick){
   profileView=(nick&&nick!==cur)?nick:null;
   showTab('profile');
 }
-/* Какой фон сейчас одет на ник.
-   Админ bus_buser по умолчанию — чёрный, но может сменить на купленный.
-   Обычный игрок — только тот, что он купил и одел. */
+/* ===== ФОНЫ НИКНЕЙМА: ЛОГИКА (исправлено: цвет пишется прямо в элемент) ===== */
 var ADMIN_NICKS=['bus_buser'];
 function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
 function hasBg(m,id){
   if(!m)return false;
-  if(id==='bg_black'&&ADMIN_NICKS.indexOf(cur)>=0)return true;
+  if(id==='bg_black')return ADMIN_NICKS.indexOf(m.nm||'')>=0||ADMIN_NICKS.indexOf(cur||'')>=0;
   return !!(m.ownedBgs&&m.ownedBgs[id]);
 }
 function bgForNick(nick){
@@ -1178,7 +1176,10 @@ function bgForNick(nick){
 }
 function nickHTML(n){
   var bg=bgForNick(n);
-  if(bg)return '<span class="nickstyled nb-bg_'+bg+'">'+(n||'?')+'</span>';
+  if(bg){
+    var b=bgById(bg);
+    if(b)return '<span class="nickstyled" style="background:'+(b.c||'#1a1a1a')+'">'+(n||'?')+'</span>';
+  }
   return '<span>'+(n||'?')+'</span>';
 }
 function nickTag(n){
@@ -1977,6 +1978,7 @@ setInterval(function(){
   });
 },1000);
 initWireTime();
+
 /* ===== ЗАГРУЗКА КАРТИНОК ===== */
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
