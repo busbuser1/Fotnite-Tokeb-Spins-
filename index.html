@@ -810,8 +810,8 @@ function applyCloudProfile(nick,c){
   renderAll();
 }
 
-var resolved={}, vbURL=null, nftGif={}, built=false, cur=null, spinning={gold:false,ice:false,lama:false,skin:false}, curTab='wheel';
-var STEP=118, spinDur=4200;
+var resolved={}, vbURL=null, nftGif={}, cur=null, spinning={gold:false,ice:false,lama:false,skin:false}, curTab='wheel';
+var STEP=122, spinDur=4200;
 var air={running:false,hp:AIR_MAX_HP,start:0,raf:null};
 
 /* ===== ПРОФИЛИ ===== */
@@ -1127,7 +1127,6 @@ function preload(){
     try{applyChestImgs();}catch(e){}
     try{applyAirdropImg();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
-    built=true;
     try{enableBtns();}catch(e){}
     try{renderAll();}catch(e){}
   });
@@ -1617,9 +1616,45 @@ function renderFeedList(f){
   el.innerHTML=h;
 }
 
+/* ===== РУЛЕТКИ: ТОЧНОЕ СОВПАДЕНИЕ И ПАМЯТЬ ПОЗИЦИИ ===== */
+var STRIP_IDS={gold:'stripGold',ice:'stripIce',lama:'stripLama',skin:'stripSkin'};
+var VIEW_IDS={gold:'wheelView',ice:'wheelViewIce',lama:'wheelViewLama',skin:'wheelViewSkin'};
+var stripIdx={gold:null,ice:null,lama:null,skin:null};
 function cardHTML(it){return '<div class="cimg">'+imgTag(it)+'</div><div class="cname">'+it.name+'</div><div class="cval">'+(it.v?vbIcon()+fmt(it.v):'—')+'</div>';}
-function buildStrip(el,items){el.innerHTML='';el.dataset.per=items.length;for(var b=0;b<12;b++){for(var j=0;j<items.length;j++){var c=document.createElement('div');c.className='card r-'+items[j].r;c.innerHTML=cardHTML(items[j]);el.appendChild(c);}}}
-function centerOf(idx,vw){return (vw/2)-(idx*STEP+STEP/2);}
+function buildStrip(el,items){
+  el.innerHTML='';
+  el.dataset.per=items.length;
+  for(var b=0;b<12;b++){
+    for(var j=0;j<items.length;j++){
+      var c=document.createElement('div');
+      c.className='card r-'+items[j].r;
+      c.innerHTML=cardHTML(items[j]);
+      el.appendChild(c);
+    }
+  }
+}
+function perOf(kind){
+  var el=document.getElementById(STRIP_IDS[kind]);
+  return el?parseInt(el.dataset.per||'1',10):1;
+}
+function txFor(kind,idx){
+  var view=document.getElementById(VIEW_IDS[kind]);
+  if(!view)return 0;
+  var vw=view.offsetWidth;
+  return (vw/2)-(idx*STEP+STEP/2);
+}
+function applyTx(kind,idx,anim){
+  var el=document.getElementById(STRIP_IDS[kind]);
+  if(!el)return;
+  el.style.transition=anim?'transform .25s ease-out':'none';
+  el.style.transform='translateX('+txFor(kind,idx)+'px)';
+}
+function centerStrip(kind){
+  if(stripIdx[kind]==null)stripIdx[kind]=5*perOf(kind);
+  applyTx(kind,stripIdx[kind],false);
+}
+function recenterAll(){['gold','ice','lama','skin'].forEach(centerStrip);}
+window.addEventListener('resize',recenterAll);
 function pickWeighted(list){
   var tot=0;list.forEach(function(i){tot+=i.w;});
   var r=Math.random()*tot,a=0;
@@ -1655,27 +1690,40 @@ function spin(kind){
   if(kind==='skin')doSkinShake();
   var list=wheelList(kind);
   var items=list.map(function(x){return x.item;});
-  var stripId={gold:'stripGold',ice:'stripIce',lama:'stripLama',skin:'stripSkin'}[kind];
-  var viewId={gold:'wheelView',ice:'wheelViewIce',lama:'wheelViewLama',skin:'wheelViewSkin'}[kind];
-  var strip=document.getElementById(stripId);
-  var view=document.getElementById(viewId);
-  buildStrip(strip,items);
-  var per=items.length, base=5*per, vw=view.offsetWidth;
-  strip.style.transition='none';
-  strip.style.transform='translateX('+centerOf(base,vw)+'px)';
-  void strip.offsetWidth;
+  var per=items.length;
+  var strip=document.getElementById(STRIP_IDS[kind]);
+  /* приз выбирается один раз и заранее */
   var wi=pickWeighted(list);
-  var winnerIdx=items.indexOf(list[wi].item);
-  if(winnerIdx<0)winnerIdx=0;
-  var target=(7+Math.floor(Math.random()*3))*per+winnerIdx;
-  var startX=centerOf(base,vw), endX=centerOf(target,vw);
+  var winnerLocal=items.indexOf(list[wi].item);
+  if(winnerLocal<0)winnerLocal=0;
+  /* текущая позиция ленты: следующий прокрут начинается с места остановки */
+  var curIdx=stripIdx[kind];
+  if(curIdx==null)curIdx=5*per;
+  /* если лента подошла к концу — незаметно перескочить на эквивалент в начале */
+  if(curIdx>10*per){
+    curIdx-=8*per;
+    stripIdx[kind]=curIdx;
+    applyTx(kind,curIdx,false);
+    void strip.offsetWidth;
+  }
+  /* цель: пройти 1-2 цикла и встать ровно на карту-победителя */
+  var travel=per+8+Math.floor(Math.random()*per);
+  var target=curIdx+travel;
+  var diff=((winnerLocal-target)%per+per)%per;
+  target+=diff;
+  var total=per*12;
+  while(target>total-3)target-=per;
+  while(target<curIdx+8)target+=per;
+  var startX=txFor(kind,curIdx), endX=txFor(kind,target);
   var t0=null,lastTick=-1,done=false;
   function finish(){
     if(done)return;done=true;
     var cards=strip.children;
     for(var i=0;i<cards.length;i++)cards[i].className=cards[i].className.replace(' win','');
-    var wc=cards[target];if(wc)wc.className+=' win';
-    var it=items[winnerIdx];
+    var wc=cards[target];
+    if(wc)wc.className+=' win';
+    var it=items[winnerLocal];
+    stripIdx[kind]=target;
     setTimeout(function(){
       spinning[kind]=false;
       if(kind==='gold')closeChest();
@@ -1994,6 +2042,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   buildStrip(document.getElementById('stripIce'),wheelList('ice').map(function(x){return x.item;}));
   buildStrip(document.getElementById('stripLama'),wheelList('lama').map(function(x){return x.item;}));
   buildStrip(document.getElementById('stripSkin'),wheelList('skin').map(function(x){return x.item;}));
+  recenterAll();
   document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
   buildRewards();
   initFeed();
@@ -2001,19 +2050,11 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   watchTrades();
   snow();
   preload();
-  built=true;
-  try{enableBtns();}catch(e){}
+  enableBtns();
   window.addEventListener('beforeunload',flushTime);
-  var centerHack=setInterval(function(){
-    ['stripGold','stripIce','stripLama','stripSkin'].forEach(function(id){
-      var el=document.getElementById(id);
-      var per=parseInt(el.dataset.per||ITEMS.length,10);
-      var vw=el.parentNode.offsetWidth;
-      if(vw>0)el.style.transform='translateX('+centerOf(5*per,vw)+'px)';
-    });
-  },300);
 })();
 </script>
 </body>
 </html>
+
 
