@@ -514,7 +514,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
       </nav>
       <div class="side-foot">
         🔥 <b>FORTNITE TOKEN SPINS</b><br>
-        крути · побеждай · меняйся
+        Фортнайт · мячики · дальше знаешь...
       </div>
     </aside>
 
@@ -536,8 +536,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
           <button class="btn small" onclick="logout()">Выйти</button>
         </header>
-
-        <section class="tab act" id="tab-wheel">
+               <section class="tab act" id="tab-wheel">
           <h2>Открой сундук и крути колесо!</h2>
           <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События и Скины · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Мега-награды: <b>Ур. 100 (50 000 XP)</b> — 5 сундуков скинов · <b>Ур. 250 (100 000 XP)</b> — предмет с шансом ×3 · <b>Ур. 500 (500 000 XP)</b> — 1 000 000 в-баксов · <b>Ур. 1000 (1 000 000 XP)</b> — 100 сундуков скинов!</div>
           <div class="chest-wrap">
@@ -1463,7 +1462,6 @@ function setGameLock(on){
     if(on&&ac.checked){ac.checked=false;toast('⚙️ Автопрокрутка поставлена на паузу!');}
   }
 }
-
 /* ===== ИГРА 1: БОЛЬШЕ-МЕНЬШЕ ===== */
 var gm={st:'idle',num:0,bet:0,raf:null,startT:0,lastBeep:-1,dir:null};
 function gmChip(v){var el=document.getElementById('gmBet');if(el)el.value=v;}
@@ -1616,17 +1614,21 @@ function gmFinish(won,n,ref){
   },1600);
 }
 
-/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА =====
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА (ИСПРАВЛЕНО) =====
    Выбор игрока хранится под ключами pk1/pk2 (НЕ pk_1/pk_2!) */
 var wire={rooms:{},cur:null,botT1:null,botT2:null};
 function writeRoom(k,r){
-  if(fbDB){try{fbDB.ref('wireRooms/'+k).set(r);}catch(e){}}
-  else{wire.rooms[k]=r;renderWire();}
+  wire.rooms[k]=r;                                  /* локальная копия обновляется сразу */
+  if(fbDB){
+    try{var p=fbDB.ref('wireRooms/'+k).set(r);if(p&&p.catch)p.catch(function(e){});}catch(e){}
+  }
+  renderWire();
 }
 function watchWireRooms(){
   if(!fbDB)return;
   try{fbDB.ref('wireRooms').on('value',function(s){
-    wire.rooms=s.val()||{};
+    var remote=s.val()||{};
+    Object.keys(remote).forEach(function(k){wire.rooms[k]=remote[k];});
     if(curTab==='games')renderWire();
   });}catch(e){}
 }
@@ -1718,6 +1720,7 @@ function wireCheckDone(r,k){
   wirePayout(r,k,winner);
 }
 function wirePayout(r,k,winner){
+  if(r.status==='done')return;                      /* выплата только один раз! */
   var loser=winner===r.p1?r.p2:r.p1;
   r.status='done';r.winner=winner;
   writeRoom(k,r);
@@ -1795,10 +1798,14 @@ function renderWireStage(r){
   var cap=document.getElementById('wireCap'),res=document.getElementById('wireResult');
   bbtn.className='wire-btn blue';rbtn.className='wire-btn red';
   bbtn.style.outline='';rbtn.style.outline='';bbtn.style.opacity='';rbtn.style.opacity='';
-  if(r.status==='choosing'){
+  if(r.status==='waiting'){
     bbtn.disabled=true;rbtn.disabled=true;
+    cap.textContent='Ждём соперника…';
+    res.textContent='';res.className='wire-result';
+  }else if(r.status==='choosing'){
     if(myPick){
       (myPick==='blue'?bbtn:rbtn).className+=' chosen';
+      bbtn.disabled=true;rbtn.disabled=true;
       cap.textContent='Ты выбрал '+(myPick==='blue'?'СИНИЙ':'КРАСНЫЙ')+' — ждём соперника…';
     }else{
       bbtn.disabled=(oppPick==='blue');
@@ -1821,25 +1828,23 @@ function renderWireStage(r){
     cap.textContent='Раунд завершён.';
   }
 }
-/* Таймеры комнат: истёкший вход — возврат ставки; истёкший выбор — победа выбравшему */
+/* Таймеры комнат: истёкший вход — возврат ставки; истёкший выбор — победа выбравшему.
+   Решения принимает только хост, чтобы исход не сработал дважды. */
 setInterval(function(){
   if(!cur)return;
   Object.keys(wire.rooms||{}).forEach(function(k){
     var r=wire.rooms[k];
     if(!r)return;
     if(r.status==='waiting'&&Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){
+      if(r.host!==cur)return;
       r.status='expired';
       writeRoom(k,r);
-      if(r.host===cur){
-        var m=me();
-        if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}
-      }else if(fbDB){
-        var hm=admGet(r.host);
-        if(hm){hm.bal=(hm.bal||0)+r.bet;cloudSave(r.host,hm);}
-      }
+      var m=me();
+      if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}
       if(wire.cur===k){clearTimeout(wire.botT1);clearTimeout(wire.botT2);wire.cur=null;renderWire();}
     }
     if(r.status==='choosing'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000){
+      if(cur!==r.p1)return;
       if(r.pk1&&!r.pk2){wirePayout(r,k,r.p1);}
       else if(r.pk2&&!r.pk1){wirePayout(r,k,r.p2);}
       else{
@@ -1851,7 +1856,7 @@ setInterval(function(){
             if(p){p.bal=(p.bal||0)+r.bet;cloudSave(nick,p);cloudPlayers[fbKey(nick)]=p;}
           });
         }
-        if(r.p1===cur||r.p2===cur){
+        if(r.p1===cur){
           var m=me();
           if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
         }
@@ -1866,6 +1871,16 @@ setInterval(function(){
 },1000);
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
+
+/* ФИКС: пересборка всех лент после загрузки фото */
+function rebuildStrips(){
+  buildStrip(document.getElementById('stripGold'),wheelList('gold').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripIce'),wheelList('ice').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripLama'),wheelList('lama').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripSkin'),wheelList('skin').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripHunt'),wheelList('hunt').map(function(x){return x.item;}));
+  recenterAll();
+}
 
 function preload(){
   var jobs=[];
@@ -1887,7 +1902,7 @@ function preload(){
   Promise.all(jobs).then(function(){
     try{applyChestImgs();}catch(e){}
     try{applyAirdropImg();}catch(e){}
-    try{recenterAll();}catch(e){}
+    try{rebuildStrips();}catch(e){}   /* <-- ленты перерисовываются с твоими фото */
     try{renderTgAd();}catch(e){}
     try{renderWire();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
@@ -3001,3 +3016,4 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
+
