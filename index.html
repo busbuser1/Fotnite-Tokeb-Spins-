@@ -1126,10 +1126,18 @@ function preload(){
   Promise.all(jobs).then(function(){
     try{applyChestImgs();}catch(e){}
     try{applyAirdropImg();}catch(e){}
+    try{rebuildStrips();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
     try{enableBtns();}catch(e){}
     try{renderAll();}catch(e){}
   });
+}
+function rebuildStrips(){
+  Object.keys(STRIP_IDS).forEach(function(kind){
+    var el=document.getElementById(STRIP_IDS[kind]);
+    if(el)buildStrip(el,wheelList(kind).map(function(x){return x.item;}));
+  });
+  recenterAll();
 }
 function applyChestImgs(){
   if(resolved['chest']){var ci=document.getElementById('chestImg');ci.src=resolved['chest'];ci.style.display='block';document.getElementById('chestEmoji').style.display='none';}
