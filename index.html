@@ -142,11 +142,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .old-price{text-decoration:line-through;color:#9a8a5a;margin-right:8px;font-size:13px}
 .lvlinfo{background:#fff6d8;border:2px dashed #d9b95c;border-radius:14px;padding:11px 15px;font-size:13px;color:#5a4208;margin-bottom:14px;line-height:1.7}
 
-/* ===== РЕВИЛ РЕДКИХ ПРЕДМЕТОВ =====
-   Скрипт заранее знает победителя: если редкость Секретная / Невозможно /
-   Невозможно-Секретная — весь интерфейс мягко темнеет, а сундук и рулетка
-   чуть приближаются (лёгкий наезд камеры, без рамок и подсветки кнопок).
-   После остановки предмет показывается на весь экран. */
+/* ===== РЕВИЛ РЕДКИХ ПРЕДМЕТОВ ===== */
 #revealDim{position:fixed;inset:0;background:rgba(12,8,0,.78);opacity:0;pointer-events:none;transition:opacity .5s;z-index:40}
 body.revealing #revealDim{opacity:1;pointer-events:auto}
 .reveal-focus{position:relative;transition:transform .65s cubic-bezier(.25,.9,.3,1)}
@@ -503,6 +499,19 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 .adm-err{color:#b00020;font-weight:bold}
 .empty-note{color:#8a6a1f;font-size:14px;padding:16px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:14px}
 
+/* ===== НАСТРОЙКА КЛАВИШ (только ПК) ===== */
+.hk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffbe9;border:2px solid #e8d59a;border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.hk-row .hk-name{flex:1;min-width:170px;font-weight:bold;color:#5a4208;font-size:14px}
+.hk-slot{min-width:118px;padding:9px 12px;border:2px solid #c9a23a;border-radius:12px;background:#fff6d8;font-weight:bold;color:#3a2600;cursor:pointer;font-size:13px;transition:all .15s;font-family:inherit}
+.hk-slot:hover{border-color:#d9a521;box-shadow:0 0 0 3px rgba(255,215,94,.35)}
+.hk-slot.listening{border-color:#c62828;background:#ffe4e4;color:#b00020;animation:pulse2 1s infinite}
+.hk-slot.empty{color:#8a6a1f;opacity:.8}
+.hk-auto{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:bold;color:#5a4208;background:#f5e3ae;border:2px solid #e8d59a;border-radius:10px;padding:6px 10px}
+.hk-auto input{transform:scale(1.25);cursor:pointer}
+#hkPanel{position:fixed;inset:0;background:rgba(30,20,0,.55);display:none;z-index:65;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+#hkPanel .panel{background:#fffbe9;border:3px solid #8a6a1f;border-radius:20px;max-width:640px;width:94%;max-height:84vh;overflow:auto;padding:20px;box-shadow:0 14px 44px rgba(0,0,0,.4)}
+#hkPanel h3{color:#7a5a10;margin-bottom:10px}
+
 /* ===== МОБИЛЬНАЯ ===== */
 @media(max-width:960px){
   .appshell{flex-direction:column}
@@ -583,6 +592,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <div class="balance"><span id="balIc"></span><span id="balVal">0</span></div>
           <button class="btn small" onclick="openProfile(cur)">👤 Профиль</button>
           <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
+          <button class="btn small" id="btnKeys" onclick="openHk()" style="display:none">⌨️ Настройка клавиш</button>
           <button class="btn small" onclick="logout()">Выйти</button>
         </header>
 
@@ -996,6 +1006,18 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
   <div class="rvr"><span class="rtag" id="rvR">Секретная</span></div>
   <div class="rvp" id="rvPrice">Цена: 🪙 10 000 в-баксов</div>
   <div class="rvh">👇 нажми на экран, чтобы продолжить</div>
+</div>
+
+<div id="hkPanel" onclick="if(event.target===this)closeHk()">
+  <div class="panel">
+    <h3>⌨️ Настройка клавиш</h3>
+    <div class="lvlinfo">Доступно только на компьютерах. Назначь клавишу (или две) действию — и оно сработает с любого места сайта. <b>Галочка «Автоклавиша»</b>: пока держишь назначенную клавишу, действие повторяется — как будто быстро клацаешь левой кнопкой мыши. Чтобы назначить, нажми на кнопку слота и нажми нужную клавишу. <b>Esc — отмена.</b> Клавиши привязываются к физической кнопке: русская или английская раскладка — не важно. Набор текста в полях клавиши не перехватывает.</div>
+    <div id="hkList"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+      <button class="btn small" onclick="resetHk()">↺ Сбросить всё</button>
+      <button class="btn small" onclick="closeHk()">Готово</button>
+    </div>
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -2118,11 +2140,11 @@ function nftTag(n){return (n&&nftGif[n.id])?'<img src="'+nftGif[n.id]+'">':'<spa
 function fmt(n){return n.toLocaleString('ru-RU');}
 
 /* ===== РЕВИЛ РЕДКИХ ПРЕДМЕТОВ =====
-   Скрипт знает победителя заранее. Если редкость Секретная / Невозможно /
-   Невозможно-Секретная — сразу при старте прокрутки весь интерфейс мягко
-   темнеет, а сундук и рулетка чуть приближаются (лёгкий наезд камеры).
-   После остановки предмет показывается на весь экран: название, редкость,
-   цена. Нажатие на экран — анимация исчезает, всё возвращается как было. */
+   Победитель известен заранее. Если редкость Секретная / Невозможно /
+   Невозможно-Секретная — при старте прокрутки интерфейс мягко темнеет,
+   а сундук и рулетка чуть приближаются (наезд камеры).
+   После остановки — предмет на весь экран: название, редкость, цена.
+   Нажатие на экран — всё возвращается как было. */
 function isRareReveal(r){return r==='secret'||r==='impossible'||r==='imsecret';}
 function startRevealFocus(){
   document.body.classList.add('revealing');
@@ -2581,6 +2603,7 @@ function hitAirdrop(e){
     if(m.hist.length>12)m.hist.pop();
     if(FEED_IDS.indexOf(prize.id)>=0||prize.r==='secret'||prize.r==='impossible'||prize.r==='imsecret')pushFeed(prize);
     saveMe(m);
+    if(isRareReveal(prize.r)){showReveal(prize);}else{coinSnd();}
     toast('🎁 Аирдроп сбит! Приз: '+prize.name+'!');
     el.classList.add('shake');
     setTimeout(function(){showAirMsg('🎉 Аирдроп сбит! Приз получен. Новый завтра в 0:00 МСК.');},600);
@@ -2946,8 +2969,7 @@ function spin(kind){
   var strip=document.getElementById(STRIP_IDS[kind]);
   var wi=pickWeighted(list);
   var it=items[wi];
-  /* РЕВИЛ: победитель уже известен. Редкость? Включаем наезд камеры
-     и затемнение сразу на весь срок прокрутки. */
+  /* РЕВИЛ: редкость? Наезд камеры и затемнение — сразу на весь прокрут. */
   var rare=isRareReveal(it.r);
   if(rare)startRevealFocus();
   var winnerLocal=wi;
@@ -3343,5 +3365,169 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   window.addEventListener('beforeunload',flushTime);
 })();
 </script>
+
+<script>
+/* ===== ГОРЯЧИЕ КЛАВИШИ (только ПК) ===== */
+function isPC(){
+  try{
+    if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)return false;
+    if(('ontouchstart' in window)&&window.innerWidth<1024)return false;
+  }catch(e){}
+  return true;
+}
+function hkInit(){var b=document.getElementById('btnKeys');if(b&&isPC())b.style.display='';}
+hkInit();
+
+var HK_DEFS=[
+{id:'open_chest',   n:'🪙 Открытие сундуков',            fn:function(){openChest();}},
+{id:'open_profile', n:'👤 Открыть свой профиль',          fn:function(){openProfile(cur);}},
+{id:'press_btn',    n:'🔘 Нажать на кнопку',              fn:function(){pressBtnHotkey();}},
+{id:'create_bex',   n:'📊 Создать обмен',                 fn:function(){createBexHotkey();}},
+{id:'buy_shop',     n:'🛒 Купить товар в магазине',       fn:function(){buyShopHotkey();}},
+{id:'toggle_auto',  n:'⚙️ Вкл/Выкл автопрокрутки',        fn:function(){toggleAutoHotkey();}},
+{id:'sell_item',    n:'💰 Продать предмет в инвентаре',   fn:function(){sellHotkey();}}
+];
+var HK_BTN_MAP={wheel:'openBtn',ice:'iceBtn',skin:'skinBtn',events:'huntBtn',shop:'lamaBtn'};
+var hkState={},hkListen=null,hkLast={};
+
+function hkLoad(){try{return JSON.parse(localStorage.getItem('fts_hk_'+(cur||''))||'{}');}catch(e){return{};}}
+function hkSave(){try{localStorage.setItem('fts_hk_'+(cur||''),JSON.stringify(hkState));}catch(e){}}
+function keyLabel(code){
+  var map={Space:'Пробел',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',NumpadAdd:'Num+',NumpadSubtract:'Num−',NumpadMultiply:'Num*',NumpadDivide:'Num/',NumpadDecimal:'Num.',NumpadEnter:'NumEnter',CapsLock:'CapsLock',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',ContextMenu:'Menu',PrintScreen:'PrtSc',Insert:'Insert',Home:'Home',PageUp:'PgUp',Delete:'Del',End:'End',PageDown:'PgDn',Enter:'Enter',Tab:'Tab'};
+  if(map[code])return map[code];
+  if(code.indexOf('Key')===0)return code.slice(3);
+  if(code.indexOf('Digit')===0)return code.slice(5);
+  if(code.indexOf('Numpad')===0)return 'Num'+code.slice(6);
+  if(code.indexOf('F')===0&&code.length<=3)return code;
+  return code;
+}
+function hkTriggersBlocked(){
+  if(window.gameLock){toast('🔒 Игра идёт! Клавиша отложена.');return true;}
+  if(window.revealPending===true)return true;
+  var p=document.getElementById('hkPanel');
+  if(p&&p.style.display!=='none'&&p.style.display!=='')return true;
+  return false;
+}
+function pressBtnHotkey(){
+  var id=HK_BTN_MAP[curTab];
+  if(!id){toast('⌨️ На этой вкладке нет главной кнопки.');sadTune();return;}
+  var b=document.getElementById(id);
+  if(b&&!b.disabled)b.click();
+  else toast('⌨️ Кнопка сейчас недоступна.');
+}
+function createBexHotkey(){
+  if(curTab!=='bex'){toast('⌨️ Сначала открой вкладку «📊 Биржа».');sadTune();return;}
+  bexCreate();
+}
+function buyShopHotkey(){
+  var m=me();if(!m)return;
+  if(curTab!=='shop'){toast('⌨️ Сначала открой вкладку «🛒 Магазин».');sadTune();return;}
+  if(!(m.own&&m.own.autopin)){buyAuto();return;}
+  if(!(m.own&&m.own.safe)){buySafe();return;}
+  var cheapest=null;
+  NIC_BGS.forEach(function(b){
+    if(b.admin)return;
+    if(hasBg(m,b.id))return;
+    if(!cheapest||b.price<cheapest.price)cheapest=b;
+  });
+  if(cheapest){buyBg(cheapest.id);return;}
+  toast('🛒 В магазине всё уже куплено!');
+}
+function toggleAutoHotkey(){
+  var m=me();if(!m)return;
+  if(!(m.own&&m.own.autopin)){toast('⚙️ Сначала купи автопрокрутку в «🛒 Магазине»!');sadTune();return;}
+  var ac=document.getElementById('autoChk');if(!ac)return;
+  if(curTab!=='wheel')showTab('wheel');
+  ac.checked=!ac.checked;
+  coinSnd();
+  toast(ac.checked?'⚙️ Автопрокрутка включена!':'⚙️ Автопрокрутка выключена.');
+}
+function sellHotkey(){
+  var m=me();if(!m)return;
+  var ids=Object.keys(m.inv||{}).filter(function(k){
+    var it=itemById(k);
+    return m.inv[k]>0&&it&&!it.noSell;
+  });
+  if(!ids.length){toast('🎒 Продавать нечего! Открой сундук.');sadTune();return;}
+  var cheapest=null;
+  ids.forEach(function(k){var it=itemById(k);if(!cheapest||it.v<cheapest.v)cheapest=it;});
+  sellOne(cheapest.id);
+}
+function openHk(){
+  if(!cur){toast('Сначала войди в игру!');sadTune();return;}
+  if(!isPC()){toast('⌨️ Настройка клавиш доступна только на компьютерах!');sadTune();return;}
+  hkState=hkLoad();
+  hkListen=null;
+  renderHk();
+  document.getElementById('hkPanel').style.display='flex';
+}
+function closeHk(){
+  document.getElementById('hkPanel').style.display='none';
+  hkListen=null;
+}
+function renderHk(){
+  var el=document.getElementById('hkList');
+  if(!el)return;
+  var h='';
+  HK_DEFS.forEach(function(d){
+    var cfg=hkState[d.id]||{};
+    var s1=cfg.k1?keyLabel(cfg.k1):'Клавиша 1: —';
+    var s2=cfg.k2?keyLabel(cfg.k2):'Клавиша 2: —';
+    h+='<div class="hk-row"><div class="hk-name">'+d.n+'</div>'+
+    '<button class="hk-slot'+(hkListen===d.id+':1'?' listening':(cfg.k1?'':' empty'))+'" onclick="hkPick(\''+d.id+'\',1)">'+s1+'</button>'+
+    '<button class="hk-slot'+(hkListen===d.id+':2'?' listening':(cfg.k2?'':' empty'))+'" onclick="hkPick(\''+d.id+'\',2)">'+s2+'</button>'+
+    '<label class="hk-auto"><input type="checkbox" '+(cfg.auto?'checked':'')+' onchange="hkAuto(\''+d.id+'\',this.checked)"> Автоклавиша</label></div>';
+  });
+  el.innerHTML=h;
+}
+function hkPick(id,slot){
+  if(!isPC())return;
+  hkListen=id+':'+slot;
+  renderHk();
+  toast('⌨️ Нажми клавишу для слота '+slot+' (Esc — отмена)');
+}
+function hkAuto(id,on){
+  hkState[id]=hkState[id]||{};
+  hkState[id].auto=!!on;
+  hkSave();
+}
+function resetHk(){
+  hkState={};hkListen=null;hkSave();renderHk();
+  sadTune();toast('↺ Все клавиши сброшены.');
+}
+document.addEventListener('keydown',function(e){
+  /* Режим назначения: ловим любую клавишу для выбранного слота */
+  if(hkListen){
+    e.preventDefault();e.stopPropagation();
+    if(e.key==='Escape'){hkListen=null;renderHk();return;}
+    var parts=hkListen.split(':'),aid=parts[0],slot=parts[1];
+    if(['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].indexOf(e.code)>=0)return;
+    hkState[aid]=hkState[aid]||{};
+    if(slot==='1')hkState[aid].k1=e.code;else hkState[aid].k2=e.code;
+    hkListen=null;hkSave();renderHk();
+    coinSnd();toast('⌨️ Назначено: '+keyLabel(e.code));
+    return;
+  }
+  /* Срабатывание назначенных клавиш */
+  if(!cur)return;
+  var t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  if(hkTriggersBlocked())return;
+  var code=e.code,hit=false;
+  HK_DEFS.forEach(function(d){
+    var cfg=hkState[d.id]||{};
+    if((cfg.k1&&cfg.k1===code)||(cfg.k2&&cfg.k2===code)){
+      hit=true;
+      if(!e.repeat){d.fn();hkLast[d.id]=Date.now();}
+      else if(cfg.auto&&Date.now()-(hkLast[d.id]||0)>350){d.fn();hkLast[d.id]=Date.now();}
+    }
+  });
+  if(hit)e.preventDefault();
+});
+/* При входе игрока подгружаем его личные клавиши */
+var _origEnter=window.enter;
+window.enter=function(nick){_origEnter(nick);hkState=hkLoad();hkInit();};
+</script>
 </body>
 </html>
+
