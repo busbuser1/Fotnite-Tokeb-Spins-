@@ -326,7 +326,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
         <div id="profBest"></div>
         <div id="profSkins">
           <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле)</h3>
-          <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле. Кнопка «⭐ Отметить» есть и в инвентаре напротив каждого скина.</div>
+          <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
           <div class="ava-grid" id="avaGrid"></div>
         </div>
       </section>
@@ -395,11 +395,11 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
           <button class="btn" id="bexBtnList" onclick="bexShow('list')">🤝 Обмены</button>
         </div>
         <div class="bex-part" id="bex-create">
-          <div class="lvlinfo">Собери обмен: <b>[Предмет / NFT / в-баксы] на [Предмет / NFT / в-баксы]</b>. Скины на бирже пока недоступны.</div>
+          <div class="lvlinfo">Собери обмен: <b>[Предмет / скин / NFT / в-баксы] на [Предмет / скин / NFT / в-баксы]</b>. <b>Скины обмениваются только здесь!</b> Прямо продать скин нельзя — только поменять на что-то у другого игрока.</div>
           <div class="bex-side">
             <div class="side-t">🎁 Ты отдаёшь:</div>
             <select id="bexGiveType" onchange="bexTypeChange('Give')">
-              <option value="item">Предмет</option>
+              <option value="item">Предмет или скин</option>
               <option value="vb">В-баксы</option>
               <option value="nft">NFT</option>
             </select>
@@ -410,7 +410,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
           <div class="bex-side">
             <div class="side-t">💎 Ты получаешь:</div>
             <select id="bexGetType" onchange="bexTypeChange('Get')">
-              <option value="item">Предмет</option>
+              <option value="item">Предмет или скин</option>
               <option value="vb">В-баксы</option>
               <option value="nft">NFT</option>
             </select>
@@ -420,7 +420,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
           <button class="btn" onclick="bexCreate()">📊 Создать обмен</button>
         </div>
         <div class="bex-part" id="bex-list">
-          <div class="lvlinfo">Все обмены игроков. Нашёл подходящий — жми <b>«Готов»</b>. Нажми на ник автора — увидишь его профиль.</div>
+          <div class="lvlinfo">Все обмены игроков. Нашёл подходящий — жми <b>«Готов»</b>. Нажми на ник автора — увидишь его профиль. Скины в обменах помечены 🎭.</div>
           <div id="bexListWrap"><div class="empty-note">Загрузка…</div></div>
         </div>
       </section>
@@ -466,7 +466,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
 
       <section class="tab" id="tab-skin">
         <h2>🎭 Скины</h2>
-        <div class="lvlinfo">💸 Один прокрут сундука скинов — <b>7000 в-баксов</b>. Внутри: Летний Репер, Огурец, Робо мишка, Луча, ГОДЗИЛЛА, Тревис, Золотой Банан (2 500 000!) и легендарный <b>Кратос</b> — реже Токена (5 000 000)!</div>
+        <div class="lvlinfo">💸 Один прокрут сундука скинов — <b>7000 в-баксов</b>. Внутри: Летний Репер, Огурец, Робо мишка, Луча, ГОДЗИЛЛА, Тревис, Золотой Банан (2 500 000!) и легендарный <b>Кратос</b> — реже Токена (5 000 000)! Скины нельзя продать за в-баксы — только <b>обменять на бирже</b>.</div>
         <div class="chest-wrap">
           <div class="chest-box" id="skinBox">
             <span class="chest-emoji" id="skinEmoji">🎭</span>
@@ -479,7 +479,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
         <div class="wheel-zone">
           <div class="wheel-view" id="wheelViewSkin"><div class="needle"></div><div class="strip" id="stripSkin"></div></div>
         </div>
-        <p style="margin-top:12px;font-size:13px;color:#8a6a1f">Скины попадают в инвентарь, их нельзя продать — но можно отметить в профиле!</p>
+        <p style="margin-top:12px;font-size:13px;color:#8a6a1f">Скины попадают в инвентарь. Продать их нельзя — можно отметить в профиле или обменять на бирже!</p>
       </section>
 
       <section class="tab" id="tab-nft">
@@ -849,10 +849,11 @@ function bexShow(part){
   document.getElementById('bex-list').className='bex-part'+(part==='list'?' act':'');
   if(part==='list')renderBex();
 }
+/* на бирже можно всё, кроме «Пусто»: и предметы, и скины */
 function fillItemSelect(id){
   var sel=document.getElementById(id);if(!sel)return;
-  var h='<option value="">— выбери предмет —</option>';
-  ITEMS.forEach(function(it){if(it.id!=='empty'&&!it.noSell)h+='<option value="'+it.id+'">'+it.e+' '+it.name+'</option>';});
+  var h='<option value="">— выбери предмет или скин —</option>';
+  ITEMS.forEach(function(it){if(it.id!=='empty')h+='<option value="'+it.id+'">'+(it.noSell?'🎭 ':'')+it.e+' '+it.name+'</option>';});
   sel.innerHTML=h;
 }
 function bexTypeChange(side){
@@ -869,21 +870,21 @@ function bexReadSide(side){
   }
   if(type==='nft')return{t:'nft'};
   var id=document.getElementById('bex'+side+'Item').value;
-  if(!id){toast('Выбери предмет.');sadTune();return null;}
+  if(!id){toast('Выбери предмет или скин.');sadTune();return null;}
   return{t:'item',id:id};
 }
 function giveDesc(g){
   if(g.t==='vb')return vbIcon()+' <b>'+fmt(g.amt)+'</b> в-баксов';
   if(g.t==='nft')return '🖼️ <b>NFT V-Bucks</b>';
   var it=itemById(g.id);
-  return imgTag(it)+' <b>'+it.name+'</b>';
+  var sk=it&&it.noSell?' <span class="rtag" style="background:#8a2be2">🎭 скин · только обмен</span>':'';
+  return imgTag(it)+' <b>'+it.name+'</b>'+sk;
 }
 function hasAsset(p,g){
   if(!p)return false;
   if(g.t==='vb')return (p.bal||0)>=g.amt;
   if(g.t==='nft')return (p.nfts&&p.nfts['nft_vbucks']>0);
-  var it=itemById(g.id);
-  if(it&&it.noSell)return false;
+  /* скин на бирже — обычный предмет инвентаря: проверяем только наличие */
   return !!(p.inv&&p.inv[g.id]>0);
 }
 function takeAsset(p,g){
@@ -902,8 +903,6 @@ function bexCreate(){
   var give=bexReadSide('Give');if(!give)return;
   var get=bexReadSide('Get');if(!get)return;
   if(JSON.stringify(give)===JSON.stringify(get)){toast('Обмен «сам на себя» бессмысленен 🙂');sadTune();return;}
-  var gi=give.t==='item'?itemById(give.id):null;
-  if(gi&&gi.noSell){toast('Скины пока нельзя обменивать на бирже!');sadTune();return;}
   if(!hasAsset(m,give)){toast('У тебя нет того, что ты отдаёшь!');sadTune();return;}
   if(bexActiveCount(cur)>=BEX_MAX_ACTIVE){toast('Максимум '+BEX_MAX_ACTIVE+' активных обменов.');sadTune();return;}
   var tr={u:cur,give:give,get:get,t:new Date().toLocaleTimeString('ru-RU'),rk:rankFor(m.opened||0)};
@@ -1557,7 +1556,7 @@ function givePrize(it,ice,kind){
     if(it.r==='impossible'){jackpot(it.name);}else{winTune();}
     var pfx=ice?'❄️ Ледяное колесо: ':(kind==='lama'?'🦙 Лама-рулетка: ':(kind==='skin'?'🎭 Сундук скинов: ':'🎁 Выигрыш: '));
     var isBest=m.best&&m.best.id===it.id&&m.best.v===it.v;
-    toast(pfx+it.name+' ('+fmt(it.v)+' в-баксов)! +'+XP_PER_CHEST+' XP'+(it.noSell?' · 🔒 не продаётся':'')+(isBest?' · 🏆 новая лучшая находка!':''));
+    toast(pfx+it.name+' ('+fmt(it.v)+' в-баксов)! +'+XP_PER_CHEST+' XP'+(it.noSell?' · 🎭 только обмен на бирже':'')+(isBest?' · 🏆 новая лучшая находка!':''));
     if(FEED_IDS.indexOf(it.id)>=0||it.r==='secret'||it.r==='impossible')pushFeed(it);
   }else{
     sadTune();
@@ -1618,7 +1617,7 @@ function renderSafe(){
 }
 function toSafe(id){
   var it=itemById(id);
-  if(it&&it.noSell){toast('Скины нельзя класть в сейф — они живут в инвентаре.');sadTune();return;}
+  if(it&&it.noSell){toast('Скины нельзя класть в сейф — только обмен на бирже!');sadTune();return;}
   var m=me();if(!m.inv[id]||m.inv[id]<1)return;
   if(safeTotal(m)>=SAFE_MAX){toast('Сейф полон! Максимум '+SAFE_MAX+'.');sadTune();return;}
   m.safe=m.safe||{};m.safe[id]=(m.safe[id]||0)+1;m.inv[id]--;if(m.inv[id]<=0)delete m.inv[id];
@@ -1645,6 +1644,7 @@ function renderCnt(){
   var lm=document.getElementById('cntLama');if(lm)lm.textContent='Прокручено лам: '+fmt(lama);
   var sk=document.getElementById('cntSkin');if(sk)sk.textContent='Открыто сундуков скинов: '+fmt(skin);
 }
+/* скины: только обмен на бирже — кнопок продажи нет */
 function renderInv(){
   var m=me(),el=document.getElementById('invList');
   if(!m)return;
@@ -1661,21 +1661,22 @@ function renderInv(){
           ?'<button class="btn small" onclick="markSkin(null)">✕ Снять отметку</button>'
           :'<button class="btn small" onclick="markSkin(\''+id+'\')">⭐ Отметить</button>';
         var curTag=(m.avatar===id)?'<span style="font-size:12px;font-weight:bold;color:#1b7a1b">✓ Отмечен в профиле</span>':'';
-        act='<span class="bex-note" style="font-weight:bold;color:#9a5b00">🔒 Продажа недоступна</span>'+markBtn+curTag;
+        act='<span class="bex-note" style="font-weight:bold;color:#9a5b00">🎭 Только обмен на бирже</span>'+
+            '<button class="btn small" onclick="showTab(\'bex\')">📊 Обменять на бирже</button>'+markBtn+curTag;
       }else{
         var pr=Math.round(it.v*0.6);
         var safeBtn=ownSafe?'<button class="btn small" onclick="toSafe(\''+id+'\')">📦 В сейф</button>':'';
         act='<button class="btn small" onclick="sellOne(\''+id+'\')">Продать 1</button><button class="btn small" onclick="sellAll(\''+id+'\')">Продать все</button>'+safeBtn;
       }
-      h+='<div class="inv-item"><div class="iimg">'+imgTag(it)+'</div><div class="inv-info"><div class="nm">'+it.name+' × '+m.inv[id]+'</div><div class="rt"><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></div><div class="pr">'+(it.noSell?'🎭 Скин-коллекция':'Продажа: '+vbIcon()+' '+fmt(Math.round(it.v*0.6))+' за штуку')+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+act+'</div></div>';
+      h+='<div class="inv-item"><div class="iimg">'+imgTag(it)+'</div><div class="inv-info"><div class="nm">'+(it.noSell?'🎭 ':'')+it.name+' × '+m.inv[id]+'</div><div class="rt"><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></div><div class="pr">'+(it.noSell?'Скин: продаётся только через биржу':'Продажа: '+vbIcon()+' '+fmt(Math.round(it.v*0.6))+' за штуку')+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+act+'</div></div>';
     });
     el.innerHTML=h;
   }
   var hs=document.getElementById('hist');
   if(m.hist&&m.hist.length){var s='<b>Последние выигрыши:</b><br>';m.hist.forEach(function(x){s+='• '+x.n+(x.ice?' ❄️':'')+' — '+x.t+'<br>';});hs.innerHTML=s;}else hs.innerHTML='';
 }
-function sellOne(id){var m=me(),it=itemById(id);if(!it||it.noSell)return;if(!m.inv[id]||m.inv[id]<1)return;m.inv[id]--;m.bal+=Math.round(it.v*0.6);saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(Math.round(it.v*0.6)));renderAll();}
-function sellAll(id){var m=me(),it=itemById(id),c=m.inv[id]||0;if(!it||it.noSell||c<1)return;var sum=c*Math.round(it.v*0.6);m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum));renderAll();}
+function sellOne(id){var m=me(),it=itemById(id);if(!it||it.noSell){if(it&&it.noSell)toast('Скины нельзя продать — только обменять на бирже!');sadTune();return;}if(!m.inv[id]||m.inv[id]<1)return;m.inv[id]--;m.bal+=Math.round(it.v*0.6);saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(Math.round(it.v*0.6)));renderAll();}
+function sellAll(id){var m=me(),it=itemById(id),c=m.inv[id]||0;if(!it||c<1)return;if(it.noSell){toast('Скины нельзя продать — только обменять на бирже!');sadTune();return;}var sum=c*Math.round(it.v*0.6);m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum));renderAll();}
 
 function buildRewards(){
   function table(tbodyId,list){
@@ -1717,7 +1718,7 @@ setInterval(function(){
   var el=document.getElementById('iceTimer');if(!el)return;
   var d=DEADLINE-new Date();
   if(d<=0){el.textContent='Событие завершено! ❄️';document.getElementById('iceBtn').disabled=true;return;}
-  var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),mi=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+  var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),mi=Math.floor(d%86400000/60000),s=Math.floor(d%60000/1000);
   el.textContent='До удаления события: '+days+' дн '+h+' ч '+mi+' мин '+s+' сек';
 },1000);
 function snow(){
@@ -1785,3 +1786,4 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
+
