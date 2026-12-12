@@ -514,7 +514,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
       </nav>
       <div class="side-foot">
         🔥 <b>FORTNITE TOKEN SPINS</b><br>
-        Фортнайт · мячики · дальше знаешь...
+        крути · побеждай · меняйся
       </div>
     </aside>
 
@@ -536,7 +536,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
           <button class="btn small" onclick="logout()">Выйти</button>
         </header>
-               <section class="tab act" id="tab-wheel">
+        <section class="tab act" id="tab-wheel">
           <h2>Открой сундук и крути колесо!</h2>
           <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События и Скины · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Мега-награды: <b>Ур. 100 (50 000 XP)</b> — 5 сундуков скинов · <b>Ур. 250 (100 000 XP)</b> — предмет с шансом ×3 · <b>Ур. 500 (500 000 XP)</b> — 1 000 000 в-баксов · <b>Ур. 1000 (1 000 000 XP)</b> — 100 сундуков скинов!</div>
           <div class="chest-wrap">
@@ -1614,76 +1614,25 @@ function gmFinish(won,n,ref){
   },1600);
 }
 
-/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА (ФИКС 2) =====
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА (ИСПРАВЛЕНО) =====
    Выбор игрока хранится под ключами pk1/pk2 (НЕ pk_1/pk_2!) */
-var wire={rooms:{},cur:null,botT1:null,botT2:null,writeOK:true,connected:false};
-
-/* --- Точное время: синхронизируемся с сервером Firebase.
-       Если часы на телефоне сбиты, таймеры всё равно идут правильно. --- */
-var srvOffset=0;
-function initWireTime(){
-  if(!fbDB)return;
-  try{
-    fbDB.ref('.info/serverTimeOffset').on('value',function(s){srvOffset=s.val()||0;});
-  }catch(e){}
-}
-function nowSrv(){return Date.now()+(fbDB?srvOffset:0);}
-
-/* --- Запись комнаты: локально сразу, в облако — с проверкой отказа --- */
+var wire={rooms:{},cur:null,botT1:null,botT2:null};
 function writeRoom(k,r){
-  wire.rooms[k]=r;
+  wire.rooms[k]=r;                                  /* локальная копия обновляется сразу */
   if(fbDB){
-    try{
-      var p=fbDB.ref('wireRooms/'+k).set(r);
-      if(p&&p.catch)p.catch(function(){
-        wire.writeOK=false;
-        toast('⚠ Онлайн-комнаты недоступны (Firebase отказал в доступе). Игра с ботом.');
-        if(r.status==='waiting'&&r.host===cur&&!r.botPlanned){botJoin(k);}
-        try{renderWire();}catch(e){}
-      });
-    }catch(e){wire.writeOK=false;}
+    try{var p=fbDB.ref('wireRooms/'+k).set(r);if(p&&p.catch)p.catch(function(e){});}catch(e){}
   }
   renderWire();
 }
-/* --- Наблюдение за облаком: если чтение запрещено — сообщаем и переходим на бота --- */
 function watchWireRooms(){
   if(!fbDB)return;
-  try{
-    fbDB.ref('wireRooms').on('value',function(s){
-      var remote=s.val()||{};
-      Object.keys(remote).forEach(function(k){wire.rooms[k]=remote[k];});
-      if(curTab==='games')renderWire();
-    },function(){
-      wire.writeOK=false;
-      toast('⚠ Не удалось читать комнаты из облака. Игра с ботом.');
-      try{renderWire();}catch(e){}
-    });
-  }catch(e){}
+  try{fbDB.ref('wireRooms').on('value',function(s){
+    var remote=s.val()||{};
+    Object.keys(remote).forEach(function(k){wire.rooms[k]=remote[k];});
+    if(curTab==='games')renderWire();
+  });}catch(e){}
 }
 function wireChip(v){var el=document.getElementById('wireBet');if(el)el.value=v;}
-
-/* --- Бот: подключается, если облако недоступно --- */
-function botJoin(k){
-  var r=wire.rooms[k];
-  if(!r||r.status!=='waiting'||r.botPlanned)return;
-  r.botPlanned=true;
-  wire.botT1=setTimeout(function(){
-    var rr=wire.rooms[k];
-    if(!rr||rr.status!=='waiting')return;
-    rr.p2='Соперник-бот';rr.started=nowSrv();rr.status='choosing';
-    rr.correct=Math.random()<0.5?'blue':'red';
-    coinSnd();toast('🤖 К комнате присоединился Соперник-бот! Выбирай провод!');
-    writeRoom(k,rr);
-    wire.botT2=setTimeout(function(){
-      var rr2=wire.rooms[k];
-      if(!rr2||rr2.status!=='choosing')return;
-      rr2.pk2=Math.random()<0.5?'blue':'red';
-      writeRoom(k,rr2);
-      wireCheckDone(rr2,k);
-    },1800+Math.floor(Math.random()*2200));
-  },1500+Math.floor(Math.random()*1500));
-}
-
 function wireCreateRoom(){
   if(!cur)return;
   if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
@@ -1692,7 +1641,7 @@ function wireCreateRoom(){
   if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
   if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
   m.bal-=b;saveMe(m);
-  var r={p1:cur,host:cur,bet:b,created:nowSrv(),status:'waiting'};
+  var r={p1:cur,host:cur,bet:b,created:Date.now(),status:'waiting'};
   if(fbDB){
     var k;try{k=fbDB.ref('wireRooms').push().key;}catch(e){k='r'+Date.now();}
     wire.cur=k;writeRoom(k,r);
@@ -1700,9 +1649,23 @@ function wireCreateRoom(){
   }else{
     var k2='r'+Date.now();
     wire.rooms[k2]=r;wire.cur=k2;
-    buySnd();toast('📴 Офлайн-режим: играем с ботом!');
-    botJoin(k2);
+    buySnd();toast('🔌 Комната создана! Ищем соперника…');
     renderWire();
+    wire.botT1=setTimeout(function(){
+      var rr=wire.rooms[k2];
+      if(!rr||rr.status!=='waiting')return;
+      rr.p2='Соперник-бот';rr.started=Date.now();rr.status='choosing';
+      rr.correct=Math.random()<0.5?'blue':'red';
+      coinSnd();toast('🤖 К комнате присоединился Соперник-бот! Выбирай провод!');
+      renderWire();
+      wire.botT2=setTimeout(function(){
+        var rr2=wire.rooms[k2];
+        if(!rr2||rr2.status!=='choosing')return;
+        rr2.pk2=Math.random()<0.5?'blue':'red';
+        renderWire();
+        wireCheckDone(rr2,k2);
+      },1800+Math.floor(Math.random()*2200));
+    },2200+Math.floor(Math.random()*2200));
   }
 }
 function wireLeave(){
@@ -1725,16 +1688,11 @@ function wireJoin(k){
   var r=wire.rooms[k];
   if(!r||r.status!=='waiting'){toast('Комната уже неактивна.');sadTune();renderWire();return;}
   if(r.host===cur){toast('Это твоя комната 🙂');return;}
-  /* ФИКС: если у комнаты нет корректной метки времени — обновляем её,
-     чтобы комната не считалась «просроченной» из-за часов устройства */
-  if(!r.created||typeof r.created!=='number'||r.created>nowSrv()+120000){
-    r.created=nowSrv();
-  }
-  if(nowSrv()-r.created>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderWire();return;}
+  if(Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderWire();return;}
   var m=me();if(!m)return;
   if((m.bal||0)<r.bet){toast('💰 Не хватает в-баксов на ставку '+fmt(r.bet)+'!');sadTune();return;}
   m.bal-=r.bet;saveMe(m);
-  r.p2=cur;r.started=nowSrv();r.status='choosing';
+  r.p2=cur;r.started=Date.now();r.status='choosing';
   r.correct=Math.random()<0.5?'blue':'red';
   writeRoom(k,r);
   wire.cur=k;
@@ -1814,20 +1772,17 @@ function renderWire(){
   if(r){renderWireStage(r);if(stageEl)stageEl.style.display='block';if(lobbyEl)lobbyEl.style.display='none';}
   else{if(stageEl)stageEl.style.display='none';if(lobbyEl)lobbyEl.style.display='flex';}
   var h='';
-  /* Диагностика: видно сразу, онлайн игра или офлайн */
-  h+='<div class="wire-note">'+((fbDB&&wire.writeOK)?'🌐 Онлайн: комнаты видят все игроки. Вход в комнату — '+WIRE_JOIN_TIMEOUT+' сек.':'📴 Офлайн: облако недоступно — играешь с ботом на этом устройстве.')+'</div>';
   if(r&&r.status==='waiting'){
     h+='<div class="wire-room" style="border-color:#ffd75e"><span>🔌 Твоя комната</span><span class="wp">'+vbIcon()+' '+fmt(r.bet)+'</span><span class="ws">⏳ ждём соперника…</span><button class="btn small" onclick="wireLeave()">✖ Закрыть</button></div>';
   }
   Object.keys(wire.rooms||{}).forEach(function(k){
     var rr=wire.rooms[k];
     if(!rr||rr.status!=='waiting')return;
-    if(!rr.created||typeof rr.created!=='number')return;
-    if(nowSrv()-rr.created>WIRE_JOIN_TIMEOUT*1000)return;
+    if(Date.now()-(rr.created||0)>WIRE_JOIN_TIMEOUT*1000)return;
     if(rr.host===cur)return;
     h+='<div class="wire-room"><span>🔌 Комната</span><span class="wp">'+vbIcon()+' '+fmt(rr.bet)+'</span><span>хост: '+nickTag(rr.host)+'</span><button class="btn small" onclick="wireJoin(\''+k+'\')">Войти</button></div>';
   });
-  if(!h.replace(/<div class="wire-note">.*?<\/div>/,''))h='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div>';
+  if(!h)h='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div>';
   roomsEl.innerHTML=h;
 }
 function renderWireStage(r){
@@ -1873,17 +1828,14 @@ function renderWireStage(r){
     cap.textContent='Раунд завершён.';
   }
 }
-/* Таймеры комнат (время серверное, а не телефона!):
-   истёкший вход — возврат ставки; истёкший выбор — победа выбравшему.
+/* Таймеры комнат: истёкший вход — возврат ставки; истёкший выбор — победа выбравшему.
    Решения принимает только хост, чтобы исход не сработал дважды. */
 setInterval(function(){
   if(!cur)return;
   Object.keys(wire.rooms||{}).forEach(function(k){
     var r=wire.rooms[k];
     if(!r)return;
-    if(r.status==='waiting'){
-      if(!r.created||typeof r.created!=='number')return;   /* битую метку не считаем просроченной */
-      if(nowSrv()-r.created<=WIRE_JOIN_TIMEOUT*1000)return;
+    if(r.status==='waiting'&&Date.now()-(r.created||0)>WIRE_JOIN_TIMEOUT*1000){
       if(r.host!==cur)return;
       r.status='expired';
       writeRoom(k,r);
@@ -1891,9 +1843,7 @@ setInterval(function(){
       if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}
       if(wire.cur===k){clearTimeout(wire.botT1);clearTimeout(wire.botT2);wire.cur=null;renderWire();}
     }
-    if(r.status==='choosing'){
-      if(!r.started||typeof r.started!=='number')r.started=nowSrv();
-      if(nowSrv()-r.started<=WIRE_PICK_TIMEOUT*1000)return;
+    if(r.status==='choosing'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000){
       if(cur!==r.p1)return;
       if(r.pk1&&!r.pk2){wirePayout(r,k,r.p1);}
       else if(r.pk2&&!r.pk1){wirePayout(r,k,r.p2);}
@@ -1907,22 +1857,435 @@ setInterval(function(){
           });
         }
         if(r.p1===cur){
-          var m2=me();
-          if(m2){m2.bal=(m2.bal||0)+r.bet;saveMe(m2);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
+          var m=me();
+          if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
         }
         if(wire.cur===k){wire.cur=null;renderWire();}
       }
     }
-    if(r.status==='done'){
-      var base=r.started||r.created||nowSrv();
-      if(nowSrv()-base>WIRE_PICK_TIMEOUT*1000*2+10000){
-        if(fbDB){try{fbDB.ref('wireRooms/'+k).remove();}catch(e){}}
-        else{delete wire.rooms[k];if(wire.cur===k)wire.cur=null;renderWire();}
-      }
+    if(r.status==='done'&&Date.now()-(r.started||0)>WIRE_PICK_TIMEOUT*1000*2+10000){
+      if(fbDB){try{fbDB.ref('wireRooms/'+k).remove();}catch(e){}}
+      else{delete wire.rooms[k];if(wire.cur===k)wire.cur=null;renderWire();}
     }
   });
 },1000);
-initWireTime();
+function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
+function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
+
+/* ФИКС: пересборка всех лент после загрузки фото */
+function rebuildStrips(){
+  buildStrip(document.getElementById('stripGold'),wheelList('gold').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripIce'),wheelList('ice').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripLama'),wheelList('lama').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripSkin'),wheelList('skin').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripHunt'),wheelList('hunt').map(function(x){return x.item;}));
+  recenterAll();
+}
+
+function preload(){
+  var jobs=[];
+  ITEMS.forEach(function(it){
+    var list=pathsOf(it.imgs[0]);
+    it.imgs.slice(1).forEach(function(n){list=list.concat(pathsOf(n));});
+    jobs.push(tryLoad(list).then(function(u){resolved[it.id]=u;}));
+  });
+  NFTS.forEach(function(n){
+    var list=[];
+    n.imgs.forEach(function(x){list=list.concat(pathsOf(x));});
+    jobs.push(tryLoad(list).then(function(u){nftGif[n.id]=u;try{updateAdGif();}catch(e){}try{renderNft();}catch(e){}}));
+  });
+  EXTRA.forEach(function(x){
+    var list=[];
+    x.names.forEach(function(n){list=list.concat(pathsOf(n));});
+    jobs.push(tryLoad(list).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}}));
+  });
+  Promise.all(jobs).then(function(){
+    try{applyChestImgs();}catch(e){}
+    try{applyAirdropImg();}catch(e){}
+    try{rebuildStrips();}catch(e){}   /* <-- ленты перерисовываются с твоими фото */
+    try{renderTgAd();}catch(e){}
+    try{renderWire();}catch(e){}
+    try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
+    try{enableBtns();}catch(e){}
+    try{renderAll();}catch(e){}
+  });
+}
+function applyChestImgs(){
+  if(resolved['chest']){var ci=document.getElementById('chestImg');ci.src=resolved['chest'];ci.style.display='block';document.getElementById('chestEmoji').style.display='none';}
+  if(resolved['chest_open']){var co=document.getElementById('chestOpenImg');co.src=resolved['chest_open'];}
+  if(resolved['ice_chest']){var ic=document.getElementById('iceChestImg');ic.src=resolved['ice_chest'];ic.style.display='block';document.getElementById('iceEmoji').style.display='none';}
+  if(resolved['ice_chest_open']){var ico=document.getElementById('iceChestOpenImg');ico.src=resolved['ice_chest_open'];}
+  if(resolved['skin_chest']){var sc=document.getElementById('skinChestImg');sc.src=resolved['skin_chest'];sc.style.display='block';document.getElementById('skinEmoji').style.display='none';}
+  if(resolved['skin_chest_open']){var sco=document.getElementById('skinChestOpenImg');sco.src=resolved['skin_chest_open'];}
+  if(resolved['hunt_chest']){var hc=document.getElementById('huntChestImg');hc.src=resolved['hunt_chest'];hc.style.display='block';document.getElementById('huntEmoji').style.display='none';}
+  if(resolved['hunt_chest_open']){var hco=document.getElementById('huntChestOpenImg');hco.src=resolved['hunt_chest_open'];}
+  if(resolved['lama_chest']){var li=document.getElementById('lamaImg');li.src=resolved['lama_chest'];li.style.display='block';var le=document.getElementById('lamaEmoji');if(le)le.style.display='none';}
+}
+function applyAirdropImg(){
+  if(resolved['airdrop']){var ai=document.getElementById('airImg');ai.src=resolved['airdrop'];ai.style.display='block';var ae=document.getElementById('airEmoji');if(ae)ae.style.display='none';}
+}
+function updateAdGif(){
+  var wrap=document.getElementById('adGifWrap'),img=document.getElementById('adGifImg');
+  if(!wrap||!img)return;
+  if(nftGif['nft_vbucks']){img.src=nftGif['nft_vbucks'];img.style.display='block';wrap.querySelector('.fe').style.display='none';}
+}
+function enableBtns(){
+  document.getElementById('openBtn').disabled=false;
+  document.getElementById('lamaBtn').disabled=false;
+  document.getElementById('skinBtn').disabled=false;
+  document.getElementById('huntBtn').disabled=false;
+  document.getElementById('iceBtn').disabled=(new Date()>=DEADLINE);
+}
+function vbIcon(){return vbURL?'<img class="vbic" src="'+vbURL+'">':'<span class="vbe">🪙</span>';}
+function imgTag(it){return resolved[it.id]?'<img src="'+resolved[it.id]+'">':'<span class="fe">'+it.e+'</span>';}
+function nftTag(n){return (n&&nftGif[n.id])?'<img src="'+nftGif[n.id]+'">':'<span class="fe">'+(n?n.e:'🪙')+'</span>';}
+function fmt(n){return n.toLocaleString('ru-RU');}
+
+/* ===== УЧЁТКИ ===== */
+function getUsers(){try{return JSON.parse(localStorage.getItem('fts_users')||'{}');}catch(e){return{};}}
+function saveUsers(u){try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}}
+var authModeCur='login';
+function authMode(m){authModeCur=m;document.getElementById('atLogin').className=m==='login'?'act':'';document.getElementById('atReg').className=m==='reg'?'act':'';document.getElementById('aPass2').style.display=m==='reg'?'block':'none';document.getElementById('aGo').textContent=m==='reg'?'Зарегистрироваться':'Войти';document.getElementById('aErr').textContent='';}
+document.getElementById('aGo').onclick=function(){
+  var nick=document.getElementById('aNick').value.trim(), p=document.getElementById('aPass').value, p2=document.getElementById('aPass2').value, err=document.getElementById('aErr');
+  if(nick.length<2){err.textContent='Ник должен быть от 2 символов.';return;}
+  if(p.length<3){err.textContent='Пароль должен быть от 3 символов.';return;}
+  var u=getUsers();
+  var gotRefNft=false;
+  if(authModeCur==='reg'){
+    if(u[nick]){err.textContent='Такой ник уже занят.';return;}
+    if(p!==p2){err.textContent='Пароли не совпадают.';return;}
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false,gmWins:0,gmLosses:0};
+    var ref=storedRef();
+    if(ref&&ref!==nick){gotRefNft=grantNft(u[nick],'по приглашению от '+ref);clearRef();}
+    saveUsers(u);
+    cloudSave(nick,u[nick]);
+  }else{
+    if(!u[nick]){err.textContent='Такого игрока нет. Зарегистрируйся!';return;}
+    if(u[nick].pass!==p){err.textContent='Неверный пароль.';return;}
+  }
+  localStorage.setItem('fts_cur',nick);enter(nick);
+  if(gotRefNft){setTimeout(function(){showNftGet('nft_vbucks');},600);}
+};
+function enter(nick){
+  cur=nick;
+  document.getElementById('auth').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('hello').innerHTML='Привет, '+nickTag(nick)+'!';
+  var m=me();
+  if(m){
+    if(m.avatar===undefined)m.avatar=null;
+    if(m.best===undefined)m.best=null;
+    if(m.freeSkinChests===undefined)m.freeSkinChests=0;
+    if(m.trades===undefined)m.trades=0;
+    if(m.huntOpened===undefined)m.huntOpened=0;
+    if(m.tgDone===undefined)m.tgDone=false;
+    if(m.gmWins===undefined)m.gmWins=0;
+    if(m.gmLosses===undefined)m.gmLosses=0;
+    if(!m.msAwd)m.msAwd={};
+    m.lastSeen=Date.now();saveMe(m);
+  }
+  cloudWatchOwn(nick);
+  renderAll();showTab('wheel');
+}
+function logout(){
+  if(gameLock){toast('🔒 Сначала заверши игру!');sadTune();return;}
+  flushTime();localStorage.removeItem('fts_cur');cur=null;profileView=null;stopAir();
+  if(wire.cur)wireLeave();
+  document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';
+}
+function me(){return getUsers()[cur];}
+function saveMe(m){var u=getUsers();u[cur]=m;saveUsers(u);cloudSave(cur,m);}
+
+/* ===== СЧЁТЧИК ОНЛАЙН ===== */
+function countOnline(){
+  var n=0;
+  if(fbDB&&Object.keys(cloudPlayers).length){
+    Object.keys(cloudPlayers).forEach(function(k){
+      var p=cloudPlayers[k];
+      if(p&&p.lastSeen&&Date.now()-p.lastSeen<120000)n++;
+    });
+  }else if(cur){n=1;}
+  var el=document.getElementById('onlVal');
+  if(el)el.textContent=n;
+}
+setInterval(countOnline,2000);
+setInterval(function(){
+  if(!cur)return;
+  var m=me();
+  if(m){m.lastSeen=Date.now();saveMe(m);}
+},15000);
+function flushTime(){if(!cur)return;var m=me();if(m){m.lastSeen=Date.now();saveMe(m);}}
+
+function showTab(t){
+  if(gameLock&&t!=='games'){toast('🔒 Игра идёт! Заверши её, чтобы перейти в другой раздел.');sadTune();return;}
+  var m=me();
+  if(t==='admin'&&!isAdmin())return;
+  if(m&&LVL_REQ[t]){
+    var req=LVL_REQ[t],lvl=levelFor(m.xp||0);
+    if(lvl<req){toast('🔒 «'+TAB_NAMES[t]+'» откроется на уровне '+req+'!');sadTune();return;}
+  }
+  curTab=t;
+  var bs=document.querySelectorAll('nav.tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===t?'act':'';
+  var ss=document.querySelectorAll('section.tab');for(var j=0;j<ss.length;j++)ss[j].className='tab'+(ss[j].id==='tab-'+t?' act':'');
+  if(t==='daily'&&cur)renderDaily();
+  if(t==='nft'&&cur)renderNft();
+  if(t==='profile'&&cur)renderProfile();
+  if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');fillNftSelect('bexGiveNft');fillNftSelect('bexGetNft');bexShow('list');}
+  if(t==='shop'&&cur)document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
+  if(t==='skin'&&cur)renderFreeSkins();
+  if(t==='games'&&cur){renderGmStats();renderWire();}
+  if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
+}
+function updateTabLocks(){
+  var m=me();if(!m)return;
+  var lvl=levelFor(m.xp||0);
+  var bs=document.querySelectorAll('nav.tabs button');
+  for(var i=0;i<bs.length;i++){
+    var t=bs[i].getAttribute('data-t');
+    var base=bs[i].getAttribute('data-label')||'';
+    if(LVL_REQ[t]&&lvl<LVL_REQ[t])bs[i].textContent='🔒 '+base;
+    else bs[i].textContent=base;
+  }
+}
+
+/* ===== ОПЫТ И МЕГА-УРОВНИ ===== */
+function megaItemPrize(){
+  var list=wheelList('gold').filter(function(x){return x.item.id!=='empty';}).map(function(x){return{item:x.item,w:x.w*3};});
+  var wi=pickWeighted(list);
+  return list[wi].item;
+}
+function grantMegaReward(m,ms){
+  m.msAwd=m.msAwd||{};m.msAwd[ms.l]=1;
+  if(ms.l===100){
+    m.freeSkinChests=(m.freeSkinChests||0)+5;
+    fanfare();toast('🎉 Ур. 100! Награда: 5 бесплатных сундуков скинов! 🎭');
+    m.hist.unshift({n:'Награда ур. 100: 5 сундуков скинов',t:new Date().toLocaleTimeString('ru-RU')});
+  }else if(ms.l===250){
+    var it=megaItemPrize();
+    m.inv[it.id]=(m.inv[it.id]||0)+1;
+    rememberBest(m,it);
+    fanfare();toast('🎉 Ур. 250! Предмет с шансом ×3: '+it.name+'!');
+    m.hist.unshift({n:'Награда ур. 250: '+it.name,t:new Date().toLocaleTimeString('ru-RU')});
+  }else if(ms.l===500){
+    m.bal=(m.bal||0)+1000000;
+    coinSnd();setTimeout(fanfare,300);
+    toast('🎉 Ур. 500! Награда: 1 000 000 в-баксов! 💰');
+    m.hist.unshift({n:'Награда ур. 500: 1 000 000 в-баксов',t:new Date().toLocaleTimeString('ru-RU')});
+  }else if(ms.l===1000){
+    m.freeSkinChests=(m.freeSkinChests||0)+100;
+    fanfare();setTimeout(fanfare,600);
+    toast('🎉 Ур. 1000! Награда: 100 бесплатных сундуков скинов! 🎭🎭');
+    m.hist.unshift({n:'Награда ур. 1000: 100 сундуков скинов',t:new Date().toLocaleTimeString('ru-RU')});
+  }
+  if(m.hist.length>12)m.hist.pop();
+}
+function addXp(n){
+  var m=me();if(!m||n<=0)return;
+  var before=levelFor(m.xp||0);
+  m.xp=(m.xp||0)+n;
+  var after=levelFor(m.xp);
+  saveMe(m);
+  if(after>before){lvlUpSnd();toast('🎉 Новый уровень: '+after+'! Открыты новые вкладки!');}
+  MILESTONES.forEach(function(ms){
+    if(ms.x<20000)return;
+    if(m.xp>=ms.x&&!(m.msAwd&&m.msAwd[ms.l])){
+      grantMegaReward(m,ms);saveMe(m);
+    }
+  });
+  renderAll();
+}
+function renderLvl(){
+  var m=me();if(!m)return;
+  var xp=m.xp||0,lvl=levelFor(xp);
+  document.getElementById('lvlVal').textContent=lvl;
+  var nx=null,ni=-1;
+  for(var i=0;i<MILESTONES.length;i++){if(xp<MILESTONES[i].x){nx=MILESTONES[i];ni=i;break;}}
+  if(!nx){document.getElementById('lvlFill').style.width='100%';document.getElementById('lvlXt').textContent='XP: '+fmt(xp)+' · максимум!';}
+  else{
+    var lo=ni>0?MILESTONES[ni-1].x:0;
+    var pct=Math.min(100,Math.max(0,(xp-lo)/(nx.x-lo)*100));
+    document.getElementById('lvlFill').style.width=pct+'%';
+    document.getElementById('lvlXt').textContent='XP: '+fmt(xp)+' · до ур. '+nx.l+': '+fmt(nx.x-xp)+' ('+nx.t+')';
+  }
+  updateTabLocks();
+}
+function renderRank(){var m=me(),el=document.getElementById('rnkVal');if(el)el.textContent=m?rankFor(m.opened||0):'—';}
+
+/* ===== ПРОФИЛЬ ===== */
+function renderProfile(){
+  var nick=profileView||cur;
+  var el1=document.getElementById('profTitle');
+  if(!el1)return;
+  var back=document.getElementById('profBack');
+  if(nick&&nick!==cur){el1.textContent='👤 Профиль: '+nick;if(back)back.style.display='';}
+  else{el1.textContent='👤 Профиль';if(back)back.style.display='none';}
+  var m=admGet(nick);
+  var ava=document.getElementById('profAva');
+  var noData=!m;
+  document.getElementById('profNick').textContent=noData?'—':nick;
+  document.getElementById('profRankBadge').textContent='🏅 '+(noData?'—':rankFor(m.opened||0));
+  document.getElementById('profLvlBadge').textContent='⭐ ур. '+(noData?'0':levelFor(m.xp||0));
+  document.getElementById('profBal').textContent=noData?'0':fmt(m.bal||0);
+  document.getElementById('profChests').textContent=noData?'0':fmt(m.opened||0);
+  document.getElementById('profTrades').textContent=noData?'0':fmt(m.trades||0);
+  var bestBox=document.getElementById('profBest');
+  var best=noData?null:m.best;
+  if(best){
+    var bit=itemById(best.id);
+    if(bit)bestBox.innerHTML='<div class="best-card"><div class="bi">'+imgTag(bit)+'</div><div><div class="bn">'+bit.name+'</div><div class="bv">'+vbIcon()+' '+fmt(bit.v)+' в-баксов · <span class="rtag" style="background:'+RAR[bit.r].c+'">'+RAR[bit.r].n+'</span></div></div></div>';
+    else bestBox.innerHTML='<div class="best-note">Лучшая находка не найдена.</div>';
+  }else{
+    bestBox.innerHTML='<div class="best-note">Пока ничего ценного не выбито. Открой сундук!</div>';
+  }
+  var avId=noData?null:m.avatar;
+  if(avId){
+    var ait=itemById(avId);
+    if(ait)ava.innerHTML=imgTag(ait);
+  }else{ava.innerHTML='<span class="fe">👤</span>';}
+  var grid=document.getElementById('avaGrid');
+  var skinsWrap=document.getElementById('profSkins');
+  if(profileView){skinsWrap.style.display='none';}
+  else{
+    skinsWrap.style.display='';
+    var mm=me();
+    var ids=mm?Object.keys(mm.inv||{}).filter(function(k){return mm.inv[k]>0;}).map(itemById).filter(function(it){return it&&it.noSell;}):[];
+    if(!ids.length){grid.innerHTML='<div class="empty-note">Скинов пока нет — крути сундук скинов!</div>';}
+    else{
+      var h='';
+      ids.forEach(function(it){
+        var curMark=(mm.avatar===it.id)?' cur':'';
+        h+='<div class="ava-tile'+curMark+'" onclick="markSkin(\''+it.id+'\')"><div class="ai">'+imgTag(it)+'</div><div class="an">'+it.name+'</div></div>';
+      });
+      grid.innerHTML=h;
+    }
+  }
+}
+function markSkin(id){
+  var m=me();if(!m)return;
+  if(id===null){m.avatar=null;saveMe(m);toast('Отметка снята.');}
+  else{
+    var it=itemById(id);
+    if(!it||!m.inv[id]){sadTune();return;}
+    m.avatar=id;saveMe(m);coinSnd();toast('⭐ Скин «'+it.name+'» отмечен в профиле!');
+  }
+  renderAll();
+}
+
+/* ===== ДНЕВНОЙ ПРИЗ: АИРДРОП ===== */
+function mskDate(){
+  try{return new Date().toLocaleString('sv-SE',{timeZone:'Europe/Moscow'}).slice(0,10);}
+  catch(e){var d=new Date(),msk=new Date(d.getTime()+(3*60+d.getTimezoneOffset())*60000);return msk.toISOString().slice(0,10);}
+}
+function nextMskMidnight(){return new Date(mskDate()+'T21:00:00Z').getTime()+86400000;}
+function dailyState(m){
+  var today=mskDate();
+  if(!m.daily||m.daily.date!==today){m.daily={date:today,done:false,missed:false};saveMe(m);}
+  return m.daily;
+}
+function renderDaily(){
+  var m=me();if(!m)return;
+  var d=dailyState(m);
+  if(air.running)return;
+  if(d.done){showAirMsg('🎉 Ты уже сбил аирдроп сегодня! Приходи завтра в 0:00 МСК.');return;}
+  if(d.missed){showAirMsg('Аирдроп улетел… Возвращайся завтра в 0:00 МСК!');return;}
+  startAir();
+}
+function showAirMsg(t){
+  document.getElementById('airMsg').textContent=t;
+  document.getElementById('airMsg').style.display='block';
+  document.getElementById('airdropEl').style.display='none';
+  document.getElementById('airHint').style.display='none';
+  document.getElementById('airHpBox').style.display='none';
+  document.getElementById('airFallTimer').textContent='⏱️ До упадения: —';
+}
+function startAir(){
+  if(air.running)return;
+  var m=me();if(!m)return;
+  var d=dailyState(m);
+  if(d.done||d.missed)return;
+  air.running=true;air.hp=AIR_MAX_HP;
+  var el=document.getElementById('airdropEl');
+  document.getElementById('airMsg').style.display='none';
+  el.style.display='block';
+  document.getElementById('airHint').style.display='block';
+  document.getElementById('airHpBox').style.display='block';
+  updateAirHp();
+  var sky=document.getElementById('sky');
+  var skyH=sky.offsetHeight,itemH=el.offsetHeight||110;
+  air.start=performance.now();
+  function frame(ts){
+    if(!air.running)return;
+    var p=Math.min(1,(ts-air.start)/AIR_FALL);
+    var y=-itemH-10+p*(skyH+itemH+10);
+    el.style.top=y+'px';
+    var left=Math.max(AIR_FALL-(ts-air.start),0)/1000;
+    document.getElementById('airFallTimer').textContent='⏱️ До упадения: '+left.toFixed(1)+' с';
+    if(p>=1){airMissed();return;}
+    air.raf=requestAnimationFrame(frame);
+  }
+  air.raf=requestAnimationFrame(frame);
+}
+function stopAir(){air.running=false;if(air.raf)cancelAnimationFrame(air.raf);air.raf=null;}
+function airMissed(){
+  stopAir();
+  var m=me();if(!m)return;
+  var d=dailyState(m);
+  if(d.done)return;
+  d.missed=true;saveMe(m);
+  sadTune();showAirMsg('💨 Аирдроп улетел! Завтра в 0:00 МСК новый.');
+}
+function updateAirHp(){
+  document.getElementById('airHpFill').style.width=Math.max(0,air.hp/AIR_MAX_HP*100)+'%';
+  document.getElementById('airHpTxt').textContent=Math.max(0,air.hp)+' / '+AIR_MAX_HP;
+}
+function hitAirdrop(e){
+  if(e)e.preventDefault();
+  if(!air.running)return;
+  air.hp-=AIR_HIT;
+  var el=document.getElementById('airdropEl');
+  el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
+  tickSnd();
+  if(air.hp<=0){
+    air.running=false;if(air.raf)cancelAnimationFrame(air.raf);air.raf=null;
+    var m=me();
+    var d=dailyState(m);
+    d.done=true;saveMe(m);
+    fanfare();
+    document.getElementById('airHint').style.display='none';
+    document.getElementById('airFallTimer').textContent='⏱️ До упадения: сбит!';
+    var prize=pickDailyPrize();
+    m.inv[prize.id]=(m.inv[prize.id]||0)+1;
+    rememberBest(m,prize);
+    m.hist.unshift({n:prize.name+' (из аирдропа)',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    if(prize.r==='impossible'||prize.r==='imsecret'){jackpot(prize.name);}else{coinSnd();}
+    if(FEED_IDS.indexOf(prize.id)>=0||prize.r==='secret'||prize.r==='impossible'||prize.r==='imsecret')pushFeed(prize);
+    saveMe(m);
+    toast('🎁 Аирдроп сбит! Приз: '+prize.name+'!');
+    el.classList.add('shake');
+    setTimeout(function(){showAirMsg('🎉 Аирдроп сбит! Приз получен. Новый завтра в 0:00 МСК.');},600);
+    renderAll();
+  }else{updateAirHp();}
+}
+function pickDailyPrize(){
+  var pool=[],tot=0;
+  ITEMS.forEach(function(i){if(i.v>0){pool.push(i);tot+=i.w;}});
+  var r=Math.random()*tot,a=0;
+  for(var i=0;i<pool.length;i++){a+=pool[i].w;if(r<=a)return pool[i];}
+  return pool[pool.length-1];
+}
+setInterval(function(){
+  var el=document.getElementById('airResetTimer');
+  if(!el||!cur)return;
+  var d=nextMskMidnight()-Date.now();
+  var h=Math.floor(d/3600000),mi=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+  el.textContent='🔄 Обновление через: '+h+' ч '+mi+' мин '+s+' сек';
+  var m=me();
+  if(m&&m.daily&&m.daily.date!==mskDate()){
+    if(document.getElementById('tab-daily').className.indexOf('act')>=0){stopAir();renderDaily();}
+  }
+},1000);
 
 function nftById(id){for(var i=0;i<NFTS.length;i++)if(NFTS[i].id===id)return NFTS[i];return null;}
 
@@ -2654,3 +3017,4 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </body>
 </html>
 
+    
