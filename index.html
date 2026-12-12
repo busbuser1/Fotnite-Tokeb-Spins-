@@ -326,8 +326,8 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
         <h3 style="color:#7a5a10;margin-bottom:10px">🏆 Самая дорогая находка из сундука</h3>
         <div id="profBest"></div>
         <div id="profSkins">
-          <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле)</h3>
-          <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле, в ленте активностей и на бирже. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
+          <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле, ленте и на бирже)</h3>
+          <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле и в ленте активностей. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
           <div class="ava-grid" id="avaGrid"></div>
         </div>
       </section>
@@ -664,7 +664,7 @@ function cloudWatchOwn(nick){
     });
   }catch(e){}
 }
-var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','freeSkinChests','inv','safe','own','nfts','hist','daily','inviteDone','avatar','best'];
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','freeSkinChests','msAwd','inv','safe','own','nfts','hist','daily','inviteDone','avatar','best'];
 function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
@@ -803,7 +803,7 @@ function admExec(){
   if(normStr(line).indexOf('/выдать')!==0){admError('Команда должна начинаться с «/выдать».');return;}
   var rest=line.slice(7).trim();
   if(!rest){admError('Пустая команда.');return;}
-  /* бесплатные сундуки скинов: /выдать 5 сундуков скинов Ник */
+  var nick,num;
   var fm=rest.match(/^([\d\s.,]+?)\s*(?:сундуков\s+скинов|сундуки\s+скинов|скин-сундуков)\s+(.+)$/i);
   if(fm){
     var ch=parseInt(fm[1].replace(/[\s.,]/g,''),10);
@@ -814,7 +814,7 @@ function admExec(){
     admMutate(nick,function(x){x.freeSkinChests=(x.freeSkinChests||0)+ch;});
     buySnd();toast('🎭 '+nick+': +'+ch+' бесплатных сундуков скинов!');admStats(nick);return;
   }
-  var m,nick,num;
+  var m;
   m=rest.match(/^(?:NFT|nft)\s+(.+)$/i);
   if(m){
     nick=resolveNick(m[1]);
@@ -860,9 +860,6 @@ function admExec(){
   }
   admError('Не понял команду. Пример: /выдать 1000 в-баксов Ник');
 }
-var SYNC_KEYS.push=SYNC_KEYS.push; /* совместимость */
-SYNC_KEYS.push('msAwd'); /* флаги полученных мега-наград синхронизируются тоже */
-
 var curTrades={};
 function getBexLocal(){try{return JSON.parse(localStorage.getItem('fts_trades')||'{}');}catch(e){return{};}}
 function saveBexLocal(t){try{localStorage.setItem('fts_trades',JSON.stringify(t));}catch(e){}}
@@ -1128,7 +1125,6 @@ function updateTabLocks(){
 
 /* ===== ОПЫТ И МЕГА-УРОВНИ ===== */
 function megaItemPrize(){
-  /* предмет с шансом ×3: все предметы золотого колеса без «Пусто», веса умножены на 3 */
   var list=wheelList('gold').filter(function(x){return x.item.id!=='empty';}).map(function(x){return{item:x.item,w:x.w*3};});
   var wi=pickWeighted(list);
   return list[wi].item;
@@ -1165,7 +1161,6 @@ function addXp(n){
   var after=levelFor(m.xp);
   saveMe(m);
   if(after>before){lvlUpSnd();toast('🎉 Новый уровень: '+after+'! Открыты новые вкладки!');}
-  /* мега-награды выдаются один раз на уровень */
   MILESTONES.forEach(function(ms){
     if(ms.x<20000)return;
     if(m.xp>=ms.x&&!(m.msAwd&&m.msAwd[ms.l])){
@@ -1457,7 +1452,6 @@ function initFeed(){
     }catch(e){badge.textContent='· локально';renderFeedList(getFeed());}
   }else{badge.textContent='· локально';try{renderFeedList(getFeed());}catch(e){}}
 }
-/* аватар-скин автора в ленте: сначала из записи, затем из облачного профиля */
 function feedAva(x){
   var avId=x.av||(cloudPlayers[fbKey(x.u||'')]||{}).avatar;
   if(!avId)return '👤';
@@ -1501,7 +1495,6 @@ function spin(kind){
   var m=me();if(!m)return;
   var price=kind==='lama'?LAMA_SPIN_PRICE:(kind==='ice'?ICE_SPIN_PRICE:(kind==='skin'?SKIN_SPIN_PRICE:0));
   var freeUsed=false;
-  /* бесплатный сундук скинов тратится первым */
   if(kind==='skin'&&(m.freeSkinChests||0)>0){
     m.freeSkinChests--;
     freeUsed=true;saveMe(m);
@@ -1712,7 +1705,6 @@ function fromSafe(id){
   m.inv[id]=(m.inv[id]||0)+1;saveMe(m);coinSnd();toast('Предмет забран из сейфа.');renderAll();
 }
 
-/* статус бесплатных сундуков скинов */
 function renderFreeSkins(){
   var m=me();
   var el=document.getElementById('skinFreeTxt');
