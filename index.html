@@ -30,6 +30,7 @@ body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradi
 .feed-it .fu{color:#8a6a1f;margin-top:3px}
 .feed-it .fu .adm{display:inline-block;background:#2b6ea8;color:#fff;border-radius:10px;padding:2px 10px;font-weight:bold}
 .feed-it .rk{color:#7a5a10;font-weight:bold}
+.feed-it .fuava{width:18px;height:18px;vertical-align:middle;border-radius:5px;margin-right:3px;border:1px solid #d9b95c;background:#fffbe9;object-fit:contain}
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
 .feed-it.sec{background:linear-gradient(180deg,#ffeef5,#ffd9e8);border-color:#b0265a}
 .feed-empty{font-size:12px;color:#8a6a1f;padding:8px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:8px}
@@ -291,7 +292,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
 
       <section class="tab act" id="tab-wheel">
         <h2>Открой сундук и крути колесо!</h2>
-        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События и Скины · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Кликни на ник любого игрока — откроется его профиль!</div>
+        <div class="lvlinfo">⭐ <b>1 открытый сундук = 10 XP.</b> Уровни открывают вкладки: <b>Ур. 3 (200 XP)</b> — Инвентарь и Награды · <b>Ур. 5 (500 XP)</b> — Магазин и Биржа · <b>Ур. 10 (1100 XP)</b> — События и Скины · <b>Ур. 50 (5000 XP)</b> — Дневной приз. Мега-уровни с наградами: <b>Ур. 100 (50 000 XP)</b> — 5 бесплатных сундуков скинов · <b>Ур. 250 (100 000 XP)</b> — предмет с шансом ×3 · <b>Ур. 500 (500 000 XP)</b> — 1 000 000 в-баксов · <b>Ур. 1000 (1 000 000 XP)</b> — 100 бесплатных сундуков скинов!</div>
         <div class="chest-wrap">
           <div class="chest-box" id="chestBox">
             <span class="chest-emoji" id="chestEmoji">🎁</span>
@@ -326,7 +327,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
         <div id="profBest"></div>
         <div id="profSkins">
           <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле)</h3>
-          <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
+          <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле, в ленте активностей и на бирже. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
           <div class="ava-grid" id="avaGrid"></div>
         </div>
       </section>
@@ -466,7 +467,7 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
 
       <section class="tab" id="tab-skin">
         <h2>🎭 Скины</h2>
-        <div class="lvlinfo">💸 Один прокрут сундука скинов — <b>7000 в-баксов</b>. Внутри: Летний Репер, Огурец, Робо мишка, Луча, ГОДЗИЛЛА, Тревис, Золотой Банан (2 500 000!) и легендарный <b>Кратос</b> — реже Токена (5 000 000)! Скины нельзя продать за в-баксы — только <b>обменять на бирже</b>.</div>
+        <div class="lvlinfo">💸 Один прокрут сундука скинов — <b>7000 в-баксов</b>. <span id="skinFreeTxt"></span> Уровни 100 и 1000 дают бесплатные сундуки скинов — они тратятся первыми!</div>
         <div class="chest-wrap">
           <div class="chest-box" id="skinBox">
             <span class="chest-emoji" id="skinEmoji">🎭</span>
@@ -506,7 +507,8 @@ table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
           <code>/выдать 1000 в-баксов Ник</code> — начислить в-баксы<br>
           <code>/выдать Кратос Ник</code> — выдать предмет или скин<br>
           <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
-          <code>/выдать 100 XP Ник</code> — начислить опыт
+          <code>/выдать 100 XP Ник</code> — начислить опыт<br>
+          <code>/выдать 5 сундуков скинов Ник</code> — выдать бесплатные прокруты
         </div>
         <div id="admInfo" class="lvlinfo adm-stat" style="margin-top:14px"></div>
       </section>
@@ -611,15 +613,26 @@ var EXTRA=[
 {key:'lama_chest',names:['lama','lama_chest','лама']}
 ];
 var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','jfif','jfif.png','avif','bmp'];
-var AUTO_PRICE=2600, SAFE_PRICE=7500, SAFE_MAX=50, BEX_MAX_ACTIVE=5;
+var AUTO_PRICE=15000, SAFE_PRICE=7500, SAFE_MAX=50, BEX_MAX_ACTIVE=5;
 var LAMA_SPIN_PRICE=1500, ICE_SPIN_PRICE=5500, SKIN_SPIN_PRICE=7000;
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 
 var LVL_REQ={inv:3,rew:3,shop:5,bex:5,ice:10,skin:10,daily:50};
 var TAB_NAMES={inv:'Инвентарь',rew:'Награды',shop:'Магазин',bex:'Биржа',daily:'Дневной приз',ice:'Новый год',skin:'Скины'};
 var XP_PER_CHEST=10;
-var MILESTONES=[{l:3,x:200,t:'Инвентарь и Награды'},{l:5,x:500,t:'Магазин и Биржа'},{l:10,x:1100,t:'События и Скины'},{l:50,x:5000,t:'Дневной приз'}];
-function levelFor(xp){var l=0;if(xp>=200)l=3;if(xp>=500)l=5;if(xp>=1100)l=10;if(xp>=5000)l=50;return l;}
+var MILESTONES=[{l:3,x:200,t:'Инвентарь и Награды'},{l:5,x:500,t:'Магазин и Биржа'},{l:10,x:1100,t:'События и Скины'},{l:50,x:5000,t:'Дневной приз'},{l:100,x:50000,t:'5 сундуков скинов'},{l:250,x:100000,t:'Предмет ×3'},{l:500,x:500000,t:'1 000 000 в-баксов'},{l:1000,x:1000000,t:'100 сундуков скинов'}];
+function levelFor(xp){
+  var l=0;
+  if(xp>=200)l=3;
+  if(xp>=500)l=5;
+  if(xp>=1100)l=10;
+  if(xp>=5000)l=50;
+  if(xp>=50000)l=100;
+  if(xp>=100000)l=250;
+  if(xp>=500000)l=500;
+  if(xp>=1000000)l=1000;
+  return l;
+}
 
 var RANKS=[{c:0,n:'Я только пришёл!'},{c:10,n:'Новичок'},{c:50,n:'Начинающий'},{c:100,n:'Игрок'},{c:150,n:'Игроман'},{c:200,n:'Постоянный гость'},{c:500,n:'Сигма'},{c:750,n:'МаБой'},{c:1000,n:'Депнул всё'},{c:2200,n:'Психопат'},{c:5000,n:'Токен в кармане'},{c:10000,n:'Кто ты воин?'}];
 function rankFor(o){var r=RANKS[0];for(var i=0;i<RANKS.length;i++){if(o>=RANKS[i].c)r=RANKS[i];}return r.n;}
@@ -651,7 +664,7 @@ function cloudWatchOwn(nick){
     });
   }catch(e){}
 }
-var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','inv','safe','own','nfts','hist','daily','inviteDone','avatar','best'];
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','freeSkinChests','inv','safe','own','nfts','hist','daily','inviteDone','avatar','best'];
 function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
@@ -659,13 +672,14 @@ function applyCloudProfile(nick,c){
   if(profileSignature(c)===profileSignature(m))return;
   var applied=[];
   SYNC_KEYS.forEach(function(k){
-    if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(m[k])){m[k]=c[k];if(k==='bal'||k==='xp')applied.push(k);}
+    if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(m[k])){m[k]=c[k];if(k==='bal'||k==='xp'||k==='freeSkinChests')applied.push(k);}
   });
   try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}
   if(applied.length){
     var txt=[];
     if(applied.indexOf('bal')>=0)txt.push('💰 баланс: '+fmt(m.bal));
     if(applied.indexOf('xp')>=0)txt.push('⭐ XP: '+fmt(m.xp));
+    if(applied.indexOf('freeSkinChests')>=0)txt.push('🎭 сундуков скинов: '+(m.freeSkinChests||0));
     coinSnd();
     toast('🔔 Профиль обновлён: '+txt.join(' · '));
   }
@@ -774,7 +788,7 @@ function admStats(nick){
   if(!m){el.innerHTML='<span class="adm-err">Игрок «'+nick+'» не найден.</span>';return;}
   var nft=(m.nfts&&m.nfts['nft_vbucks']>0)?'есть ✓':'нет';
   var online=m.lastSeen&&(Date.now()-m.lastSeen<120000);
-  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' · 🎁 сундуков: '+fmt(m.opened||0)+' · 🖼️ NFT: '+nft;
+  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' · 🎁 сундуков: '+fmt(m.opened||0)+' · 🎭 бесплатных прокрутов: '+(m.freeSkinChests||0)+' · 🖼️ NFT: '+nft;
 }
 function admError(msg){
   var el=document.getElementById('admInfo');if(el)el.innerHTML='<span class="adm-err">'+msg+'</span>';
@@ -789,6 +803,17 @@ function admExec(){
   if(normStr(line).indexOf('/выдать')!==0){admError('Команда должна начинаться с «/выдать».');return;}
   var rest=line.slice(7).trim();
   if(!rest){admError('Пустая команда.');return;}
+  /* бесплатные сундуки скинов: /выдать 5 сундуков скинов Ник */
+  var fm=rest.match(/^([\d\s.,]+?)\s*(?:сундуков\s+скинов|сундуки\s+скинов|скин-сундуков)\s+(.+)$/i);
+  if(fm){
+    var ch=parseInt(fm[1].replace(/[\s.,]/g,''),10);
+    if(!ch||ch<=0){admError('Укажи количество сундуков.');return;}
+    nick=resolveNick(fm[2]);
+    if(!nick){admError('Игрок не найден: «'+fm[2]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    admMutate(nick,function(x){x.freeSkinChests=(x.freeSkinChests||0)+ch;});
+    buySnd();toast('🎭 '+nick+': +'+ch+' бесплатных сундуков скинов!');admStats(nick);return;
+  }
   var m,nick,num;
   m=rest.match(/^(?:NFT|nft)\s+(.+)$/i);
   if(m){
@@ -835,6 +860,9 @@ function admExec(){
   }
   admError('Не понял команду. Пример: /выдать 1000 в-баксов Ник');
 }
+var SYNC_KEYS.push=SYNC_KEYS.push; /* совместимость */
+SYNC_KEYS.push('msAwd'); /* флаги полученных мега-наград синхронизируются тоже */
+
 var curTrades={};
 function getBexLocal(){try{return JSON.parse(localStorage.getItem('fts_trades')||'{}');}catch(e){return{};}}
 function saveBexLocal(t){try{localStorage.setItem('fts_trades',JSON.stringify(t));}catch(e){}}
@@ -849,7 +877,6 @@ function bexShow(part){
   document.getElementById('bex-list').className='bex-part'+(part==='list'?' act':'');
   if(part==='list')renderBex();
 }
-/* на бирже можно всё, кроме «Пусто»: и предметы, и скины */
 function fillItemSelect(id){
   var sel=document.getElementById(id);if(!sel)return;
   var h='<option value="">— выбери предмет или скин —</option>';
@@ -884,7 +911,6 @@ function hasAsset(p,g){
   if(!p)return false;
   if(g.t==='vb')return (p.bal||0)>=g.amt;
   if(g.t==='nft')return (p.nfts&&p.nfts['nft_vbucks']>0);
-  /* скин на бирже — обычный предмет инвентаря: проверяем только наличие */
   return !!(p.inv&&p.inv[g.id]>0);
 }
 function takeAsset(p,g){
@@ -1016,7 +1042,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null};
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,freeSkinChests:0,msAwd:{},own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null};
     var ref=storedRef();
     if(ref&&ref!==nick){gotRefNft=grantNft(u[nick],'по приглашению от '+ref);clearRef();}
     saveUsers(u);
@@ -1037,6 +1063,8 @@ function enter(nick){
   if(m){
     if(m.avatar===undefined)m.avatar=null;
     if(m.best===undefined)m.best=null;
+    if(m.freeSkinChests===undefined)m.freeSkinChests=0;
+    if(!m.msAwd)m.msAwd={};
     m.lastSeen=Date.now();saveMe(m);
   }
   cloudWatchOwn(nick);
@@ -1059,7 +1087,6 @@ function countOnline(){
   if(el)el.textContent=n;
 }
 setInterval(countOnline,2000);
-/* каждые 15 сек отмечаем себя живым — это сердце счётчика онлайна */
 setInterval(function(){
   if(!cur)return;
   var m=me();
@@ -1083,6 +1110,7 @@ function showTab(t){
   if(t==='profile'&&cur)renderProfile();
   if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');bexShow('list');}
   if(t==='shop'&&cur)document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
+  if(t==='skin'&&cur)renderFreeSkins();
   if(t==='admin'&&cur){var ci=document.getElementById('admCmd');if(ci)setTimeout(function(){ci.focus();},50);}
 }
 function updateTabLocks(){
@@ -1098,6 +1126,38 @@ function updateTabLocks(){
   }
 }
 
+/* ===== ОПЫТ И МЕГА-УРОВНИ ===== */
+function megaItemPrize(){
+  /* предмет с шансом ×3: все предметы золотого колеса без «Пусто», веса умножены на 3 */
+  var list=wheelList('gold').filter(function(x){return x.item.id!=='empty';}).map(function(x){return{item:x.item,w:x.w*3};});
+  var wi=pickWeighted(list);
+  return list[wi].item;
+}
+function grantMegaReward(m,ms){
+  m.msAwd=m.msAwd||{};m.msAwd[ms.l]=1;
+  if(ms.l===100){
+    m.freeSkinChests=(m.freeSkinChests||0)+5;
+    fanfare();toast('🎉 Ур. 100! Награда: 5 бесплатных сундуков скинов! 🎭');
+    m.hist.unshift({n:'Награда ур. 100: 5 сундуков скинов',t:new Date().toLocaleTimeString('ru-RU')});
+  }else if(ms.l===250){
+    var it=megaItemPrize();
+    m.inv[it.id]=(m.inv[it.id]||0)+1;
+    rememberBest(m,it);
+    fanfare();toast('🎉 Ур. 250! Предмет с шансом ×3: '+it.name+'!');
+    m.hist.unshift({n:'Награда ур. 250: '+it.name,t:new Date().toLocaleTimeString('ru-RU')});
+  }else if(ms.l===500){
+    m.bal=(m.bal||0)+1000000;
+    coinSnd();setTimeout(fanfare,300);
+    toast('🎉 Ур. 500! Награда: 1 000 000 в-баксов! 💰');
+    m.hist.unshift({n:'Награда ур. 500: 1 000 000 в-баксов',t:new Date().toLocaleTimeString('ru-RU')});
+  }else if(ms.l===1000){
+    m.freeSkinChests=(m.freeSkinChests||0)+100;
+    fanfare();setTimeout(fanfare,600);
+    toast('🎉 Ур. 1000! Награда: 100 бесплатных сундуков скинов! 🎭🎭');
+    m.hist.unshift({n:'Награда ур. 1000: 100 сундуков скинов',t:new Date().toLocaleTimeString('ru-RU')});
+  }
+  if(m.hist.length>12)m.hist.pop();
+}
 function addXp(n){
   var m=me();if(!m||n<=0)return;
   var before=levelFor(m.xp||0);
@@ -1105,6 +1165,13 @@ function addXp(n){
   var after=levelFor(m.xp);
   saveMe(m);
   if(after>before){lvlUpSnd();toast('🎉 Новый уровень: '+after+'! Открыты новые вкладки!');}
+  /* мега-награды выдаются один раз на уровень */
+  MILESTONES.forEach(function(ms){
+    if(ms.x<20000)return;
+    if(m.xp>=ms.x&&!(m.msAwd&&m.msAwd[ms.l])){
+      grantMegaReward(m,ms);saveMe(m);
+    }
+  });
   renderAll();
 }
 function renderLvl(){
@@ -1374,7 +1441,7 @@ function saveFeed(f){try{localStorage.setItem('fts_feed',JSON.stringify(f));}cat
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
 function pushFeed(it){
   var m=me();
-  var entry={n:it.name,r:it.r,v:it.v,u:cur,a:isAdmin()?1:0,rk:m?rankFor(m.opened||0):'',t:new Date().toLocaleTimeString('ru-RU')};
+  var entry={n:it.name,r:it.r,v:it.v,u:cur,a:isAdmin()?1:0,rk:m?rankFor(m.opened||0):'',av:m?(m.avatar||''):'',t:new Date().toLocaleTimeString('ru-RU')};
   if(fbDB){try{fbDB.ref('feed').push(entry);}catch(e){}return;}
   var f=getFeed();f.unshift(entry);if(f.length>30)f=f.slice(0,30);saveFeed(f);renderFeedList(f);
 }
@@ -1390,6 +1457,14 @@ function initFeed(){
     }catch(e){badge.textContent='· локально';renderFeedList(getFeed());}
   }else{badge.textContent='· локально';try{renderFeedList(getFeed());}catch(e){}}
 }
+/* аватар-скин автора в ленте: сначала из записи, затем из облачного профиля */
+function feedAva(x){
+  var avId=x.av||(cloudPlayers[fbKey(x.u||'')]||{}).avatar;
+  if(!avId)return '👤';
+  var it=itemById(avId);
+  if(!it)return '👤';
+  return resolved[it.id]?'<img class="fuava" src="'+resolved[it.id]+'" alt="'+it.name+'">':'<span>'+it.e+'</span>';
+}
 function renderFeedList(f){
   var el=document.getElementById('feedList');
   if(!f||!f.length){el.innerHTML='<div class="feed-empty">Пока никто не выбил редкий предмет.</div>';return;}
@@ -1401,7 +1476,7 @@ function renderFeedList(f){
     var cls='';
     if(x.r==='impossible')cls=' tok';
     else if(x.r==='secret')cls=' sec';
-    var un=x.a?'<span class="adm" onclick="openNick('+nickIdx(x.u||'')+')" style="cursor:pointer">'+(x.u||'?')+'</span>':'👤 '+nickTag(x.u||'?');
+    var un=x.a?'<span class="adm" onclick="openNick('+nickIdx(x.u||'')+')" style="cursor:pointer">'+(x.u||'?')+'</span>':' '+feedAva(x)+' '+nickTag(x.u||'?');
     h+='<div class="feed-it'+cls+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu">'+un+(x.rk?' <span class="rk">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
   });
   el.innerHTML=h;
@@ -1425,7 +1500,15 @@ function spin(kind){
   if(spinning[kind]||!cur)return;
   var m=me();if(!m)return;
   var price=kind==='lama'?LAMA_SPIN_PRICE:(kind==='ice'?ICE_SPIN_PRICE:(kind==='skin'?SKIN_SPIN_PRICE:0));
-  if(price>0){
+  var freeUsed=false;
+  /* бесплатный сундук скинов тратится первым */
+  if(kind==='skin'&&(m.freeSkinChests||0)>0){
+    m.freeSkinChests--;
+    freeUsed=true;saveMe(m);
+    toast('🎭 Бесплатный сундук скинов! Осталось: '+m.freeSkinChests);
+    renderFreeSkins();
+  }
+  if(price>0&&!freeUsed){
     if((m.bal||0)<price){toast('Не хватает в-баксов! Прокрут стоит '+fmt(price)+'.');sadTune();return;}
     m.bal-=price;saveMe(m);
   }
@@ -1629,8 +1712,23 @@ function fromSafe(id){
   m.inv[id]=(m.inv[id]||0)+1;saveMe(m);coinSnd();toast('Предмет забран из сейфа.');renderAll();
 }
 
+/* статус бесплатных сундуков скинов */
+function renderFreeSkins(){
+  var m=me();
+  var el=document.getElementById('skinFreeTxt');
+  if(el){
+    var cnt=(m&&(m.freeSkinChests||0))||0;
+    el.innerHTML=cnt>0?'🎭 <b>Бесплатных сундуков скинов: '+fmt(cnt)+' — следующий прокрут бесплатно!</b>':'';
+  }
+  var sb=document.getElementById('skinBtn');
+  if(sb){
+    var cnt2=(m&&(m.freeSkinChests||0))||0;
+    sb.textContent=cnt2>0?'🎭 Бесплатно ×'+cnt2:'🎭 Открыть за 7000';
+  }
+}
+
 function renderAll(){
-  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,showAdminBtn,countOnline].forEach(function(f){
+  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,renderFreeSkins,showAdminBtn,countOnline].forEach(function(f){
     try{f();}catch(e){}
   });
 }
@@ -1644,7 +1742,6 @@ function renderCnt(){
   var lm=document.getElementById('cntLama');if(lm)lm.textContent='Прокручено лам: '+fmt(lama);
   var sk=document.getElementById('cntSkin');if(sk)sk.textContent='Открыто сундуков скинов: '+fmt(skin);
 }
-/* скины: только обмен на бирже — кнопок продажи нет */
 function renderInv(){
   var m=me(),el=document.getElementById('invList');
   if(!m)return;
@@ -1786,4 +1883,3 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
 </script>
 </body>
 </html>
-
