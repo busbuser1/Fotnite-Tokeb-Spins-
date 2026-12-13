@@ -245,7 +245,7 @@ body.revealing section.tab{overflow:visible;transition:overflow 0s}
 .trust-main{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.07);border:2px solid #c79a00;border-radius:16px;padding:12px;margin:10px 0;flex-wrap:wrap}
 .trust-main img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .trust-main .tme{font-size:44px}
-.trust-main .tlab{font-size:12px;color:#a99ee0;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}
+.trust-main .tlab{font-size:12px;color:#a99ee0;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;width:100%;text-align:center}
 .trust-main .tname{font-size:19px;font-weight:bold;color:#ffd75e}
 .trust-last{background:rgba(255,255,255,.05);border:2px dashed #7a6ac0;border-radius:14px;padding:9px 13px;margin:8px 0;font-size:13px;color:#d8d0f0;font-weight:bold;text-align:center;min-height:20px}
 .trust-last .tclaim{color:#ffd75e}
@@ -734,7 +734,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
               <div class="trust-main" id="trustMain"></div>
               <div class="trust-players" id="trustPlayers"></div>
               <div class="trust-last" id="trustLast"></div>
-              <div id="trustActions"></div>
+              <div id="trustActions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0"></div>
               <div class="throw-note" id="trustNote"></div>
               <div class="hand" id="trustHand"></div>
               <div class="tlog" id="trustLog"></div>
@@ -922,7 +922,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <h3 class="ll">🏹 Награды охотничьего сундука (ивент «Охота началась!»)</h3>
           <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="huntRewBody"></tbody></table>
           <h3 class="ll">❄️ Шансы ледяного сундука (шансы умножены!)</h3>
-          <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="iceRewBody"></tbody></table>
+ <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="iceRewBody"></tbody></table>
           <h3 class="ll">🦙 Шансы рулетки с ламами (в магазине)</h3>
           <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="lamaRewBody"></tbody></table>
           <h3 class="ll">🎭 Шансы сундука скинов</h3>
@@ -1097,7 +1097,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             </div>
             <div class="info">
               <div class="nm">💠 Tab F</div>
-              <div class="rt"><span class="rtag" style="background:#7c4dff">Мифическая</span></div>
+              <div class="rt"><span class="rtag" background:#7c4dff>Мифическая</span></div>
               <div class="prc" id="tabfPrice"></div>
               <div class="ds">Мифическая NFT! Никакого таймера — <b>Tab F продаётся всегда</b>. Нельзя продать за в-баксы — только обменять на бирже. Самая дорогая NFT игры!</div>
               <div id="tabfAction"></div>
@@ -1350,7 +1350,1438 @@ function levelFor(xp){
   if(xp>=500)l=5;
   if(xp>=1100)l=10;
   if(xp>=5000)l=50;
+  if(xp>=50000)l=100;
+  if(xp>=100000)l=250;
+  if(xp>=500000)l=500;
+  if(xp>=1000000)l=1000;
+  if(xp>=50000000)l=9999;
+  return l;
+}
+var RANKS=[{c:0,n:'Я только пришёл!'},{c:10,n:'Новичок'},{c:50,n:'Начинающий'},{c:100,n:'Игрок'},{c:150,n:'Игроман'},{c:200,n:'Постоянный гость'},{c:500,n:'Сигма'},{c:750,n:'МаБой'},{c:1000,n:'Депнул всё'},{c:2200,n:'Психопат'},{c:5000,n:'Токен в кармане'},{c:10000,n:'Кто ты воин?'}];
+function rankFor(o){var r=RANKS[0];for(var i=0;i<RANKS.length;i++){if(o>=RANKS[i].c)r=RANKS[i];}return r.n;}
+function displayRank(m){
+  if(m&&m.customRank&&String(m.customRank).length)return String(m.customRank);
+  return rankFor(m?m.opened||0:0);
+}
+function isCustomRank(m){return !!(m&&m.customRank&&String(m.customRank).length);}
 
+var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
+var fbDB=null;
+try{if(window.firebase){firebase.initializeApp(FB_CFG);fbDB=firebase.database();}}catch(e){fbDB=null;}
+
+var cloudPlayers={};
+function fbKey(n){return String(n).replace(/[.$#\[\]\/]/g,'_');}
+function cloudSave(nick,m){
+  if(!fbDB)return;
+  try{var c=JSON.parse(JSON.stringify(m));delete c.pass;c.nm=nick;c.lastSeen=Date.now();fbDB.ref('players/'+fbKey(nick)).set(c);}catch(e){}
+}
+function cloudWatchPlayers(){
+  if(!fbDB)return;
+  try{fbDB.ref('players').on('value',function(s){cloudPlayers=s.val()||{};countOnline();if(curTab==='profile')renderProfile();});}catch(e){}
+}
+var ownWatched=null;
+function cloudWatchOwn(nick){
+  if(!fbDB)return;
+  if(ownWatched===nick)return;
+  ownWatched=nick;
+  try{
+    fbDB.ref('players/'+fbKey(nick)).on('value',function(s){
+      var c=s.val();
+      if(!c||nick!==cur)return;
+      applyCloudProfile(nick,c);
+    });
+  }catch(e){}
+}
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','gmWins','gmLosses','avatar','best','ownedBgs','nickbg','customRank','nftShow'];
+function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
+function applyCloudProfile(nick,c){
+  var u=getUsers(),m=u[nick];
+  if(!m)return;
+  if(profileSignature(c)===profileSignature(m))return;
+  var applied=[];
+  SYNC_KEYS.forEach(function(k){
+    if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(m[k])){m[k]=c[k];if(k==='bal'||k==='xp'||k==='freeSkinChests'||k==='trades')applied.push(k);}
+  });
+  try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}
+  if(applied.length){
+    var txt=[];
+    if(applied.indexOf('bal')>=0)txt.push('💰 баланс: '+fmt(m.bal));
+    if(applied.indexOf('xp')>=0)txt.push('⭐ XP: '+fmt(m.xp));
+    if(applied.indexOf('freeSkinChests')>=0)txt.push('🎭 сундуков скинов: '+(m.freeSkinChests||0));
+    if(applied.indexOf('trades')>=0)txt.push('🔁 обменов: '+fmt(m.trades||0));
+    coinSnd();
+    toast('🔔 Профиль обновлён: '+txt.join(' · '));
+  }
+  if(!m.nfts)m.nfts={};
+  NFTS.forEach(function(n){
+    if(c.nfts&&c.nfts[n.id]>0&&!(m.nfts&&m.nfts[n.id]>0)){
+      setTimeout(function(){showNftGet(n.id);},400);
+    }
+    if(c.nfts&&c.nfts[n.id]!==undefined)m.nfts[n.id]=c.nfts[n.id];
+  });
+  renderAll();
+}
+
+var resolved={}, vbURL=null, nftGif={}, cur=null, spinning={gold:false,ice:false,lama:false,skin:false,hunt:false}, curTab='wheel';
+var STEP=122, spinDur=4200;
+var air={running:false,hp:AIR_MAX_HP,start:0,raf:null};
+
+/* ===== ПРОФИЛИ И ССЫЛКИ-ПРИГЛАВЛЕНИЯ ===== */
+var profileView=null;
+var NICKS=[];
+function nickIdx(n){
+  var i=NICKS.indexOf(n);
+  if(i<0){i=NICKS.length;NICKS.push(n);}
+  return i;
+}
+function openNick(i){openProfile(NICKS[i]);}
+function openProfile(nick){
+  if(gameLock&&nick!==cur){toast('🔒 Игра идёт! Заверши её, чтобы перейти.');sadTune();return;}
+  profileView=(nick&&nick!==cur)?nick:null;
+  showTab('profile');
+}
+/* ===== ФОНЫ НИКНЕЙМА: ЛОГИКА ===== */
+var ADMIN_NICKS=['bus_buser'];
+function isAdmin(){return !!cur&&ADMIN_NICKS.indexOf(cur)>=0;}
+function hasBg(m,id){
+  if(!m)return false;
+  if(id==='bg_black')return ADMIN_NICKS.indexOf(m.nm||'')>=0||ADMIN_NICKS.indexOf(cur||'')>=0;
+  return !!(m.ownedBgs&&m.ownedBgs[id]);
+}
+function bgForNick(nick){
+  var m=admGet(nick)||(getUsers()[nick]||null);
+  var isAdm=ADMIN_NICKS.indexOf(nick)>=0;
+  if(m&&m.nickbg&&bgById(m.nickbg)){
+    if(isAdm||((m.ownedBgs||{})[m.nickbg]))return m.nickbg;
+  }
+  if(isAdm)return 'bg_black';
+  return null;
+}
+function nickHTML(n){
+  var bg=bgForNick(n);
+  if(bg){
+    var b=bgById(bg);
+    if(b)return '<span class="nickstyled" style="background:'+(b.c||'#1a1a1a')+'">'+(n||'?')+'</span>';
+  }
+  return '<span>'+(n||'?')+'</span>';
+}
+function nickTag(n){
+  return '<span class="nicklink" onclick="openNick('+nickIdx(n||'?')+')">'+nickHTML(n)+'</span>';
+}
+
+var SITE_URL='https://busbuser1.github.io/Fotnite-Tokeb-Spins-/';
+function pendingRef(){try{var p=new URLSearchParams(location.search);var r=p.get('ref');return r?r.trim().slice(0,20):null;}catch(e){return null;}}
+function rememberRef(){var r=pendingRef();if(r){try{localStorage.setItem('fts_ref',r);}catch(e){}}}
+function storedRef(){try{return localStorage.getItem('fts_ref');}catch(e){return null;}}
+function clearRef(){try{localStorage.removeItem('fts_ref');}catch(e){}}
+function inviteURL(){return SITE_URL+(cur?'?ref='+encodeURIComponent(cur):'');}
+function grantNft(m,reason){
+  m.nfts=m.nfts||{};
+  if((m.nfts['nft_vbucks']||0)>0)return false;
+  m.nfts['nft_vbucks']=1;
+  m.hist.unshift({n:'NFT V-Bucks ('+reason+')',t:new Date().toLocaleTimeString('ru-RU')});
+  if(m.hist.length>12)m.hist.pop();
+  saveMe(m);
+  return true;
+}
+function awardInviter(){
+  var m=me();if(!m)return;
+  if(m.inviteDone)return;
+  m.inviteDone=true;
+  var got=grantNft(m,'за приглашение друга');
+  saveMe(m);
+  if(got){renderNft();updateAdBanner();setTimeout(function(){showNftGet('nft_vbucks');},500);}
+  else{toast('🔗 Ссылка отправлена! NFT у тебя уже есть.');}
+}
+function updateAdBanner(){
+  var b=document.getElementById('adBanner');
+  if(!b)return;
+  var m=me();
+  var has=!!(m&&m.nfts&&m.nfts['nft_vbucks']>0);
+  if(has){b.classList.add('done');}else{b.classList.remove('done');}
+}
+
+/* ===== РЕДАКТОР ЗВАНИЯ (уровень 9999) ===== */
+function canCustomRank(){var m=me();return !!m&&levelFor(m.xp||0)>=9999;}
+function showRankBtn(){var b=document.getElementById('btnRank');if(b)b.style.display=canCustomRank()?'':'none';}
+function openRankEditor(){
+  if(!canCustomRank()){toast('✨ Своё звание откроется на уровне 9999 (50 000 000 XP)!');sadTune();return;}
+  var m=me();
+  document.getElementById('rankInput').value=m&&m.customRank?m.customRank:'';
+  document.getElementById('rankPanel').style.display='flex';
+  setTimeout(function(){var i=document.getElementById('rankInput');if(i)i.focus();},50);
+}
+function closeRankEditor(){document.getElementById('rankPanel').style.display='none';}
+function saveRank(){
+  var m=me();if(!m)return;
+  var v=(document.getElementById('rankInput').value||'').trim().slice(0,18);
+  if(v){m.customRank=v;coinSnd();toast('✨ Новое звание сохранено: «'+v+'»!');}
+  else{m.customRank=null;toast('↺ Вернулось обычное звание: «'+rankFor(m.opened||0)+'».');}
+  m.hist.unshift({n:v?'Новое звание: «'+v+'»':'Звание сброшено',t:new Date().toLocaleTimeString('ru-RU')});
+  if(m.hist.length>12)m.hist.pop();
+  saveMe(m);
+  closeRankEditor();
+  renderAll();
+}
+
+/* ===== АДМИН-ПАНЕЛЬ ===== */
+function showAdminBtn(){var ab=document.getElementById('btnAdmin');if(ab)ab.style.display=isAdmin()?'':'none';}
+function admPlayers(){return (fbDB&&Object.keys(cloudPlayers).length)?cloudPlayers:getUsers();}
+function admGet(nick){return (fbDB&&cloudPlayers[fbKey(nick)])?cloudPlayers[fbKey(nick)]:((getUsers()[nick])||null);}
+function admMutate(nick,fn){
+  var src=(fbDB&&cloudPlayers[fbKey(nick)])?cloudPlayers[fbKey(nick)]:getUsers()[nick];
+  if(!src)return false;
+  var m=JSON.parse(JSON.stringify(src));
+  fn(m);
+  if(fbDB){try{delete m.pass;cloudSave(nick,m);}catch(e){}}
+  if(nick===cur){
+    var u=getUsers();
+    if(u[nick]){SYNC_KEYS.forEach(function(k){if(m[k]!==undefined)u[nick][k]=m[k];});saveUsers(u);}
+  }
+  return true;
+}
+function normStr(s){return String(s||'').toLowerCase().replace(/ё/g,'е').trim();}
+function allNicknames(){
+  var src=admPlayers(),names=[];
+  Object.keys(src).forEach(function(k){var m=src[k];if(m)names.push(m.nm||k);});
+  return names.filter(function(n,i,a){return a.indexOf(n)===i;});
+}
+function resolveNick(str){
+  var q=normStr(str);
+  if(!q)return null;
+  var names=allNicknames();
+  var exact=names.filter(function(n){return normStr(n)===q;});
+  if(exact.length)return exact[0];
+  var part=names.filter(function(n){return normStr(n).indexOf(q)===0;});
+  if(part.length===1)return part[0];
+  if(part.length>1)return 'AMBIG:'+part.slice(0,3).join(', ');
+  return null;
+}
+function resolveItem(rest){
+  var q=normStr(rest);
+  if(!q)return null;
+  var sorted=ITEMS.slice().sort(function(a,b){return b.name.length-a.name.length;});
+  for(var i=0;i<sorted.length;i++){
+    var nn=normStr(sorted[i].name);
+    if(nn&&q===nn)return{item:sorted[i],nick:''};
+    if(nn&&q.indexOf(nn+' ')===0)return{item:sorted[i],nick:rest.slice(sorted[i].name.length).trim()};
+  }
+  return null;
+}
+function admStats(nick){
+  var el=document.getElementById('admInfo');if(!el)return;
+  if(!nick){el.textContent='';return;}
+  var m=admGet(nick);
+  if(!m){el.innerHTML='<span class="adm-err">Игрок «'+nick+'» не найден.</span>';return;}
+  var nft=(m.nfts&&m.nfts['nft_vbucks']>0)?'есть ✓':'нет';
+  var tok=(m.nfts&&m.nfts['nft_token']>0)?'есть ✓':'нет';
+  var tf=(m.nfts&&m.nfts['nft_tabf']>0)?'есть ✓':'нет';
+  var bg=bgForNick(nick);
+  var bgT=bg?bgById(bg).name:'нет';
+  var rnk=isCustomRank(m)?'«'+m.customRank+'» (своё)':'«'+rankFor(m.opened||0)+'»';
+  var online=m.lastSeen&&(Date.now()-m.lastSeen<120000);
+  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' · 🏅 '+rnk+' · 🎁 сундуков: '+fmt(m.opened||0)+' · 🏹 охотничьих: '+fmt(m.huntOpened||0)+' · 🔁 обменов: '+fmt(m.trades||0)+' · 🎭 бесплатных прокрутов: '+(m.freeSkinChests||0)+' · 🖼️ NFT: '+nft+' · 🪙 Token: '+tok+' · 💠 Tab F: '+tf+' · 🎨 фон ника: '+bgT;
+}
+function admError(msg){
+  var el=document.getElementById('admInfo');if(el)el.innerHTML='<span class="adm-err">'+msg+'</span>';
+  sadTune();toast('❌ '+msg);
+}
+function admExec(){
+  var inp=document.getElementById('admCmd');
+  var line=(inp.value||'').trim();
+  if(!line)return;
+  inp.value='';inp.focus();
+  if(!isAdmin()){admError('Только для админа.');return;}
+  if(normStr(line).indexOf('/выдать')!==0){admError('Команда должна начинаться с «/выдать».');return;}
+  var rest=line.slice(7).trim();
+  if(!rest){admError('Пустая команда.');return;}
+  var nick,num;
+  var fm=rest.match(/^([\d\s.,]+?)\s*(?:сундуков\s+скинов|сундуки\s+скинов|скин-сундуков)\s+(.+)$/i);
+  if(fm){
+    var ch=parseInt(fm[1].replace(/[\s.,]/g,''),10);
+    if(!ch||ch<=0){admError('Укажи количество сундуков.');return;}
+    nick=resolveNick(fm[2]);
+    if(!nick){admError('Игрок не найден: «'+fm[2]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    admMutate(nick,function(x){x.freeSkinChests=(x.freeSkinChests||0)+ch;});
+    buySnd();toast('🎭 '+nick+': +'+ch+' бесплатных сундуков скинов!');admStats(nick);return;
+  }
+  var m;
+  m=rest.match(/^(?:NFT|nft)\s+(.+)$/i);
+  if(m){
+    var after=m[1];
+    var tokM=after.match(/^(?:token|токен)\s+(.+)$/i);
+    if(tokM){
+      nick=resolveNick(tokM[1]);
+      if(!nick){admError('Игрок не найден: «'+tokM[1]+'»');return;}
+      if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+      var ct=admGet(nick);
+      if(ct.nfts&&ct.nfts['nft_token']>0){admError(nick+' уже имеет NFT Token.');admStats(nick);return;}
+      admMutate(nick,function(x){x.nfts=x.nfts||{};x.nfts['nft_token']=1;});
+      fanfare();toast('🪙 NFT Token выдана: '+nick+'!');admStats(nick);return;
+    }
+    var tabfM=after.match(/^(?:tab\s*f|tabf|tab_f)\s+(.+)$/i);
+    if(tabfM){
+      nick=resolveNick(tabfM[1]);
+      if(!nick){admError('Игрок не найден: «'+tabfM[1]+'»');return;}
+      if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+      var ct2=admGet(nick);
+      if(ct2.nfts&&ct2.nfts['nft_tabf']>0){admError(nick+' уже имеет Tab F.');admStats(nick);return;}
+      admMutate(nick,function(x){x.nfts=x.nfts||{};x.nfts['nft_tabf']=1;});
+      fanfare();toast('💠 Tab F выдана: '+nick+'!');admStats(nick);return;
+    }
+    nick=resolveNick(after);
+    if(!nick){admError('Игрок не найден: «'+after+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    var cm=admGet(nick);
+    if(cm.nfts&&cm.nfts['nft_vbucks']>0){admError(nick+' уже имеет NFT.');admStats(nick);return;}
+    admMutate(nick,function(x){x.nfts=x.nfts||{};x.nfts['nft_vbucks']=1;});
+    fanfare();toast('🖼️ NFT V-Bucks выдана: '+nick+'!');admStats(nick);return;
+  }
+  m=rest.match(/^([\d\s.,]+?)\s*(?:в-баксов|вбаксов|вбакс|в-бакс)\s+(.+)$/i);
+  if(m){
+    num=parseInt(m[1].replace(/[\s.,]/g,''),10);
+    if(!num||num<=0){admError('Укажи количество.');return;}
+    nick=resolveNick(m[2]);
+    if(!nick){admError('Игрок не найден: «'+m[2]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    admMutate(nick,function(x){x.bal=(x.bal||0)+num;});
+    buySnd();toast('💰 '+nick+': +'+fmt(num)+' в-баксов!');admStats(nick);return;
+  }
+  m=rest.match(/^([\d\s.,]+?)\s*(?:XP|xp|ХР|хр)\s+(.+)$/);
+  if(m){
+    num=parseInt(m[1].replace(/[\s.,]/g,''),10);
+    if(!num||num<=0){admError('Укажи количество XP.');return;}
+    nick=resolveNick(m[2]);
+    if(!nick){admError('Игрок не найден: «'+m[2]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    admMutate(nick,function(x){x.xp=(x.xp||0)+num;});
+    lvlUpSnd();toast('⭐ '+nick+': +'+fmt(num)+' XP!');admStats(nick);return;
+  }
+  var ir=resolveItem(rest);
+  if(ir&&ir.item){
+    if(!ir.nick){admError('Не указан игрок. Пример: /выдать Кратос bus_buser');return;}
+    nick=resolveNick(ir.nick);
+    if(!nick){admError('Игрок не найден: «'+ir.nick+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    var it=ir.item;
+    admMutate(nick,function(x){
+      x.inv=x.inv||{};x.inv[it.id]=(x.inv[it.id]||0)+1;
+      rememberBest(x,it);
+    });
+    winTune();toast('🎁 Выдано: '+it.name+' → '+nick+'!');admStats(nick);return;
+  }
+  admError('Не понял команду. Пример: /выдать 1000 в-баксов Ник');
+}
+
+/* ===== БИРЖА ===== */
+var curTrades={};
+function getBexLocal(){try{return JSON.parse(localStorage.getItem('fts_trades')||'{}');}catch(e){return{};}}
+function saveBexLocal(t){try{localStorage.setItem('fts_trades',JSON.stringify(t));}catch(e){}}
+function watchTrades(){
+  if(!fbDB){curTrades=getBexLocal();return;}
+  try{fbDB.ref('trades').on('value',function(s){curTrades=s.val()||{};if(curTab==='bex')renderBex();});}catch(e){curTrades=getBexLocal();}
+}
+function bexShow(part){
+  document.getElementById('bexBtnCreate').className='btn'+(part==='create'?' act':'');
+  document.getElementById('bexBtnList').className='btn'+(part==='list'?' act':'');
+  document.getElementById('bex-create').className='bex-part'+(part==='create'?' act':'');
+  document.getElementById('bex-list').className='bex-part'+(part==='list'?' act':'');
+  if(part==='list')renderBex();
+}
+function fillItemSelect(id){
+  var sel=document.getElementById(id);if(!sel)return;
+  var h='<option value="">— выбери предмет или скин —</option>';
+  ITEMS.forEach(function(it){if(it.id!=='empty')h+='<option value="'+it.id+'">'+(it.noSell?'🎭 ':'')+it.e+' '+it.name+'</option>';});
+  sel.innerHTML=h;
+}
+function fillNftSelect(id){
+  var sel=document.getElementById(id);if(!sel)return;
+  var h='<option value="">— выбери NFT —</option>';
+  NFTS.forEach(function(n){h+='<option value="'+n.id+'">'+(n.r==='mythic'?'💠 ':'')+n.e+' '+n.name+'</option>';});
+  sel.innerHTML=h;
+}
+function bexTypeChange(side){
+  var type=document.getElementById('bex'+side+'Type').value;
+  document.getElementById('bex'+side+'Item').style.display=type==='item'?'':'none';
+  document.getElementById('bex'+side+'Nft').style.display=type==='nft'?'':'none';
+  document.getElementById('bex'+side+'Amt').style.display=type==='vb'?'':'none';
+}
+function bexReadSide(side){
+  var type=document.getElementById('bex'+side+'Type').value;
+  if(type==='vb'){
+    var n=parseInt(document.getElementById('bex'+side+'Amt').value,10);
+    if(!n||n<=0){toast('Укажи сумму в-баксов.');sadTune();return null;}
+    return{t:'vb',amt:n};
+  }
+  if(type==='nft'){
+    var nid=document.getElementById('bex'+side+'Nft').value;
+    if(!nid){toast('Выбери NFT.');sadTune();return null;}
+    return{t:'nft',id:nid};
+  }
+  var id=document.getElementById('bex'+side+'Item').value;
+  if(!id){toast('Выбери предмет или скин.');sadTune();return null;}
+  return{t:'item',id:id};
+}
+function giveDesc(g){
+  if(g.t==='vb')return vbIcon()+' <b>'+fmt(g.amt)+'</b> в-баксов';
+  if(g.t==='nft'){
+    var n=nftById(g.id||'nft_vbucks');
+    return nftTag(n)+' <b>'+(n?n.name:'NFT')+'</b>';
+  }
+  var it=itemById(g.id);
+  var sk=it&&it.noSell?' <span class="rtag" style="background:#8a2be2">🎭 скин · только обмен</span>':'';
+  return imgTag(it)+' <b>'+it.name+'</b>'+sk;
+}
+function hasAsset(p,g){
+  if(!p)return false;
+  if(g.t==='vb')return (p.bal||0)>=g.amt;
+  if(g.t==='nft')return (p.nfts&&p.nfts[g.id||'nft_vbucks']>0);
+  return !!(p.inv&&p.inv[g.id]>0);
+}
+function takeAsset(p,g){
+  if(g.t==='vb')p.bal=(p.bal||0)-g.amt;
+  else if(g.t==='nft'){p.nfts=p.nfts||{};p.nfts[g.id||'nft_vbucks']=0;}
+  else{p.inv=p.inv||{};p.inv[g.id]=(p.inv[g.id]||0)-1;if(p.inv[g.id]<=0)delete p.inv[g.id];}
+}
+function addAsset(p,g){
+  if(g.t==='vb')p.bal=(p.bal||0)+g.amt;
+  else if(g.t==='nft'){p.nfts=p.nfts||{};p.nfts[g.id||'nft_vbucks']=(p.nfts[g.id||'nft_vbucks']||0)+1;}
+  else{p.inv=p.inv||{};p.inv[g.id]=(p.inv[g.id]||0)+1;}
+}
+function bexActiveCount(nick){var c=0;Object.keys(curTrades).forEach(function(k){if(curTrades[k]&&curTrades[k].u===nick)c++;});return c;}
+function bexCreate(){
+  var m=me();if(!m)return;
+  var give=bexReadSide('Give');if(!give)return;
+  var get=bexReadSide('Get');if(!get)return;
+  if(JSON.stringify(give)===JSON.stringify(get)){toast('Обмен «сам на себя» бессмысленен 🙂');sadTune();return;}
+  if(!hasAsset(m,give)){toast('У тебя нет того, что ты отдаёшь!');sadTune();return;}
+  if(bexActiveCount(cur)>=BEX_MAX_ACTIVE){toast('Максимум '+BEX_MAX_ACTIVE+' активных обменов.');sadTune();return;}
+  var tr={u:cur,give:give,get:get,t:new Date().toLocaleTimeString('ru-RU'),rk:displayRank(m)};
+  if(fbDB){try{fbDB.ref('trades').push(tr);}catch(e){}}
+  else{curTrades['t'+Date.now()+Math.floor(Math.random()*1000)]=tr;saveBexLocal(curTrades);}
+  buySnd();toast('📊 Обмен создан!');bexShow('list');renderBex();
+}
+function bexRemove(key){
+  if(fbDB){try{fbDB.ref('trades/'+key).remove();}catch(e){}}
+  else{delete curTrades[key];saveBexLocal(curTrades);}
+}
+function bexCancel(key){
+  var tr=curTrades[key];if(!tr)return;
+  if(tr.u!==cur){toast('Это не твой обмен.');sadTune();return;}
+  bexRemove(key);sadTune();toast('Обмен отменён.');renderBex();
+}
+function bexAccept(key){
+  var tr=curTrades[key];if(!tr)return;
+  var m=me();if(!m)return;
+  if(tr.u===cur){toast('Это твой обмен 🙂');sadTune();return;}
+  var author=admGet(tr.u);
+  if(!author){bexRemove(key);toast('Автор обмена не найден. Удаляю.');renderBex();return;}
+  if(!hasAsset(author,tr.give)){bexRemove(key);toast('У автора уже нет предложенного. Удаляю.');sadTune();renderBex();return;}
+  if(!hasAsset(m,tr.get)){toast('У тебя нет того, что просит автор!');sadTune();return;}
+  var am=JSON.parse(JSON.stringify(author));delete am.pass;
+  takeAsset(am,tr.give);addAsset(am,tr.get);
+  am.trades=(am.trades||0)+1;
+  am.hist.unshift({n:'Биржа: обмен с '+cur,t:new Date().toLocaleTimeString('ru-RU')});
+  if(am.hist.length>12)am.hist.pop();
+  var mm=JSON.parse(JSON.stringify(m));
+  takeAsset(mm,tr.get);addAsset(mm,tr.give);
+  mm.trades=(mm.trades||0)+1;
+  mm.hist.unshift({n:'Биржа: обмен с '+tr.u,t:new Date().toLocaleTimeString('ru-RU')});
+  if(mm.hist.length>12)mm.hist.pop();
+  if(fbDB){cloudSave(tr.u,am);cloudPlayers[fbKey(tr.u)]=am;saveMe(mm);}
+  else{var u=getUsers();u[tr.u]=am;saveUsers(u);saveMe(mm);}
+  bexRemove(key);
+  fanfare();toast('🤝 Обмен совершён! +1 к счётчику обменов обоим.');
+  renderAll();renderBex();
+}
+function renderBex(){
+  var el=document.getElementById('bexListWrap');if(!el)return;
+  var keys=Object.keys(curTrades).filter(function(k){return curTrades[k]&&curTrades[k].u;});
+  if(!keys.length){el.innerHTML='<div class="empty-note">Пока нет активных обменов.</div>';return;}
+  var h='';
+  keys.forEach(function(k){
+    var tr=curTrades[k];
+    var own=tr.u===cur;
+    var canPay=hasAsset(me(),tr.get);
+    var btn=own?'<button class="btn small" onclick="bexCancel(\''+k+'\')">✖ Отменить</button>':(canPay?'<button class="btn small" onclick="bexAccept(\''+k+'\')">✅ Готов</button>':'<button class="btn small" disabled>✅ Готов</button><span class="bex-note">у тебя нет нужного</span>');
+    h+='<div class="bex-card"><div class="bh"><span class="au">👤 '+nickTag(tr.u)+'</span>'+(tr.rk?'<span style="color:#7a5a10;font-weight:bold">['+tr.rk+']</span>':'')+'<span class="bt">'+(tr.t||'')+'</span></div>'+
+    '<div class="row"><span class="lbl">Отдаёт:</span><span>'+giveDesc(tr.give)+'</span></div>'+
+    '<div class="row"><span class="lbl">Хочет:</span><span>'+giveDesc(tr.get)+'</span></div>'+
+    '<div class="actrow">'+btn+'</div></div>';
+  });
+  el.innerHTML=h;
+}
+
+/* ===== БЛОКИРОВКА ВКЛАДОК И АВТОПРОКРУТКИ ===== */
+var gameLock=false;
+function setGameLock(on){
+  gameLock=on;
+  var note=document.getElementById('gamesLockNote');
+  if(note)note.style.display=on?'block':'none';
+  var bs=document.querySelectorAll('nav.tabs button');
+  for(var i=0;i<bs.length;i++){
+    var t=bs[i].getAttribute('data-t');
+    if(t==='games')continue;
+    bs[i].classList.toggle('blocked',on);
+    if(on)bs[i].textContent='🔒 '+(bs[i].getAttribute('data-label')||bs[i].textContent);
+    else bs[i].textContent=bs[i].getAttribute('data-label')||bs[i].textContent;
+  }
+  var ar=document.getElementById('autoRow');
+  var ac=document.getElementById('autoChk');
+  if(ar)ar.classList.toggle('off',on);
+  if(ac){
+    ac.disabled=on;
+    if(on&&ac.checked){ac.checked=false;toast('⚙️ Автопрокрутка поставлена на паузу!');}
+  }
+}
+
+/* ===== ИГРА: ДОВЕРИЕ =====
+   2–4 игрока, ставка. Хост стартует, когда все вошли. Раунд: главный
+   предмет, у каждого 5 карт (куб, в-бакс, токен, Дух). Дух редкий
+   (1 из 12) и считается любым главным. Кид 1–3 карты с заявлением
+   «N — главный предмет». «Вскрывайся!» проверяет кидавшего: ложь —
+   вылетает он, правда — вылетает проверяющий. Вылетевший — наблюдатель.
+   После вылета — новый раунд. Последний живой забирает банк. */
+var TRUST_ITEMS=[
+{id:'kyb',name:'Куб',e:'🧊',imgKey:'tr_kyb'},
+{id:'vb', name:'В-бакс',e:'🪙',imgKey:'tr_vbucks'},
+{id:'tok',name:'Токен',e:'🪙',imgKey:'tr_token'},
+{id:'dyh',name:'Дух',e:'👻',imgKey:'tr_dyh'}
+];
+var trust={rooms:{},cur:null,writeOK:true,sel:[]};
+
+function trustWriteRoom(k,r){
+  trust.rooms[k]=r;
+  if(fbDB){
+    try{
+      var p=fbDB.ref('trustRooms/'+k).set(r);
+      if(p&&p.catch)p.catch(function(){
+        trust.writeOK=false;
+        toast('⚠ Онлайн-комнаты недоступны. Доверие офлайн.');
+        try{renderTrust();}catch(e){}
+      });
+    }catch(e){trust.writeOK=false;}
+  }
+  renderTrust();
+}
+function watchTrustRooms(){
+  if(!fbDB)return;
+  try{
+    fbDB.ref('trustRooms').on('value',function(s){
+      var remote=s.val()||{};
+      Object.keys(remote).forEach(function(k){trust.rooms[k]=remote[k];});
+      if(curTab==='games')renderTrust();
+    },function(){
+      trust.writeOK=false;
+      toast('⚠ Не удалось читать комнаты из облака. Доверие офлайн.');
+      try{renderTrust();}catch(e){}
+    });
+  }catch(e){}
+}
+function trustById(t){
+  for(var i=0;i<TRUST_ITEMS.length;i++)if(TRUST_ITEMS[i].id===t)return TRUST_ITEMS[i];
+  return null;
+}
+function trustItemHTML(t){
+  var it=trustById(t);
+  if(!it)return '';
+  var url=resolved[it.imgKey];
+  return url?'<img src="'+url+'" alt="'+it.name+'">':'<span class="tfe">'+it.e+'</span>';
+}
+function trustMainHTML(t){
+  var it=trustById(t);
+  if(!it)return '';
+  var url=resolved[it.imgKey];
+  return url?'<img src="'+url+'" alt="'+it.name+'">':'<span class="tme">'+it.e+'</span>';
+}
+function trustMainName(t){
+  var it=trustById(t);
+  return it?it.name:'—';
+}
+function trustCreateRoom(){
+  if(!cur){toast('Сначала войди в игру!');sadTune();return;}
+  if(trust.cur){toast('Ты уже в комнате «Доверия»!');sadTune();return;}
+  var m=me();if(!m)return;
+  var b=parseInt(document.getElementById('trustBet').value,10);
+  if(!b||b<TRUST_MIN_BET){toast('Минимальная ставка — '+fmt(TRUST_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  var size=parseInt(document.getElementById('trustSize').value,10)||3;
+  if(size<2)size=2;
+  if(size>TRUST_MAX_PLAYERS)size=TRUST_MAX_PLAYERS;
+  m.bal-=b;saveMe(m);
+  var r={host:cur,size:size,bet:b,created:nowSrv(),status:'waiting',players:[{nick:cur,hand:[],out:false,thrown:null}],log:[],mainItem:null,round:0,turnNick:null,claim:null};
+  if(fbDB){
+    var k;
+    try{k=fbDB.ref('trustRooms').push().key;}catch(e){k='t'+Date.now();}
+    trust.cur=k;trustWriteRoom(k,r);
+    buySnd();toast('🤝 Комната создана! Ждём игроков ('+size+' шт.)…');
+  }else{
+    var k2='t'+Date.now();
+    trust.rooms[k2]=r;trust.cur=k2;
+    buySnd();toast('📴 Офлайн: комнаты только на этом устройстве.');
+    renderTrust();
+  }
+}
+function trustLeave(){
+  if(!trust.cur)return;
+  var r=trust.rooms[trust.cur];
+  if(r&&r.status==='waiting'){
+    if(r.host===cur){
+      if(fbDB){try{fbDB.ref('trustRooms/'+trust.cur).remove();}catch(e){}}
+      delete trust.rooms[trust.cur];
+      var m=me();
+      if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('Ставка вернулась на счёт.');}
+    }else{
+      r.players=r.players.filter(function(p){return p.nick!==cur;});
+      var m2=me();
+      if(m2){m2.bal=(m2.bal||0)+r.bet;saveMe(m2);toast('Ставка вернулась на счёт.');}
+      if(fbDB){try{fbDB.ref('trustRooms/'+trust.cur).set(r);}catch(e){}}
+    }
+  }
+  trust.cur=null;
+  sadTune();renderTrust();renderAll();
+}
+function trustJoin(k){
+  if(trust.cur){toast('Ты уже в комнате «Доверия»!');sadTune();return;}
+  var r=trust.rooms[k];
+  if(!r||r.status!=='waiting'){toast('Комната уже неактивна.');sadTune();renderTrust();return;}
+  if(r.host===cur){toast('Это твоя комната 🙂');return;}
+  var already=r.players.filter(function(p){return p.nick===cur;})[0];
+  if(already){trust.cur=k;renderTrust();return;}
+  if(r.players.length>=r.size){toast('Комната полна!');sadTune();renderTrust();return;}
+  if(!r.created||typeof r.created!=='number')r.created=nowSrv();
+  if(nowSrv()-r.created>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderTrust();return;}
+  var m=me();if(!m)return;
+  if((m.bal||0)<r.bet){toast('💰 Не хватает в-баксов на ставку '+fmt(r.bet)+'!');sadTune();return;}
+  m.bal-=r.bet;saveMe(m);
+  r.players.push({nick:cur,hand:[],out:false,thrown:null});
+  trustWriteRoom(k,r);
+  trust.cur=k;
+  buySnd();toast('🤝 Ты в комнате! Ждём начала…');
+  renderTrust();
+}
+function trustStart(){
+  var r=trust.cur?trust.rooms[trust.cur]:null;
+  if(!r)return;
+  if(r.host!==cur){toast('Начать игру может только хост!');sadTune();return;}
+  if(r.status!=='waiting')return;
+  if(r.players.length!==r.size){toast('Нужно ровно '+r.size+' игроков — сейчас в комнате '+r.players.length+'.');sadTune();return;}
+  r.status='playing';
+  trustBeginRound(r,true);
+  r.turnNick=cur;
+  trustWriteRoom(trust.cur,r);
+  buySnd();toast('🎲 Игра началась! Главный предмет: '+trustMainName(r.mainItem));
+  renderTrust();
+}
+function trustBeginRound(r,announce){
+  r.round=(r.round||0)+1;
+  r.mainItem=TRUST_ITEMS[Math.floor(Math.random()*4)].id;
+  r.players.forEach(function(p){
+    p.thrown=null;
+    if(p.out)return;
+    p.hand=[];
+    for(var i=0;i<5;i++){
+      if(Math.random()<1/12)p.hand.push('dyh');
+      else p.hand.push(TRUST_ITEMS[Math.floor(Math.random()*3)].id);
+    }
+  });
+  r.log=r.log||[];
+  if(announce)r.log.unshift('🎲 Игра началась! Банк: '+fmt(r.bet*r.players.length)+' в-баксов');
+  r.log.push('— Раунд '+r.round+'. Главный предмет: '+trustMainName(r.mainItem));
+  var alive=r.players.filter(function(p){return !p.out;});
+  r.log.push('Живых: '+alive.length);
+  r.claim=null;
+}
+function trustIsMain(id,main){return id==='dyh'||id===main;}
+function trustAdvance(r){
+  var alive=r.players.filter(function(p){return !p.out;});
+  if(alive.length<=1){trustEnd(r,alive.length?alive[0].nick:null);return;}
+  var idx=0;
+  for(var i=0;i<alive.length;i++){if(alive[i].nick===r.turnNick){idx=i;break;}}
+  r.turnNick=alive[(idx+1)%alive.length].nick;
+  r.claim=null;
+}
+function trustSelect(i){
+  var r=trust.cur?trust.rooms[trust.cur]:null;
+  if(!r||r.status!=='playing')return;
+  var me2=r.players.filter(function(p){return p.nick===cur;})[0];
+  if(!me2||me2.out)return;
+  if(r.turnNick!==cur){toast('Сейчас не твой ход!');sadTune();return;}
+  if(r.claim){toast('Сначала дождись решения по предыдущему заявлению!');sadTune();return;}
+  var idx=trust.sel.indexOf(i);
+  if(idx>=0)trust.sel.splice(idx,1);
+  else{
+    if(trust.sel.length>=3){toast('Максимум 3 предмета за раз!');sadTune();return;}
+    trust.sel.push(i);
+  }
+  renderTrust();
+}
+function trustThrow(){
+  var r=trust.cur?trust.rooms[trust.cur]:null;
+  if(!r||r.status!=='playing')return;
+  var me2=r.players.filter(function(p){return p.nick===cur;})[0];
+  if(!me2||me2.out)return;
+  if(r.turnNick!==cur){toast('Сейчас не твой ход!');sadTune();return;}
+  if(r.claim){toast('Дождись вскрытия или решения по предыдущему заявлению!');sadTune();return;}
+  if(!trust.sel.length){toast('Выбери 1–3 предмета из руки!');sadTune();return;}
+  var n=trust.sel.length;
+  r.claim={by:cur,n:n};
+  me2.thrown={idx:trust.sel.slice(),n:n};
+  r.log.push('👤 '+cur+': «'+n+' — '+trustMainName(r.mainItem)+'»');
+  trustWriteRoom(trust.cur,r);
+  beep(620,0.1,'square',0.12);
+  trust.sel=[];
+  renderTrust();
+}
+function trustCheck(){
+  var r=trust.cur?trust.rooms[trust.cur]:null;
+  if(!r||r.status!=='playing')return;
+  if(!r.claim){toast('Проверять нечего — заявления нет.');sadTune();return;}
+  if(r.claim.by===cur){toast('Нельзя проверять самого себя!');sadTune();return;}
+  var me2=r.players.filter(function(p){return p.nick===cur;})[0];
+  if(!me2||me2.out)return;
+  var thrower=r.claim.by;
+  var tj=r.players.filter(function(p){return p.nick===thrower;})[0];
+  if(!tj||!tj.thrown){toast('Кидавший игрок не найден.');sadTune();return;}
+  r.log.push('🕵️ '+cur+': «Вскрывайся!» — проверяет '+thrower);
+  var bad=false;
+  tj.thrown.idx.forEach(function(i){if(!trustIsMain(tj.hand[i],r.mainItem))bad=true;});
+  var kickedNick=bad?thrower:cur;
+  if(bad){
+    r.log.push('❌ '+thrower+' соврал! Вылетает!');
+  }else{
+    r.log.push('✅ '+thrower+' был честен! Вылетает проверяющий '+cur);
+  }
+  trustKick(r,kickedNick,bad?'проверка: ложь':'проверка: он был честен');
+}
+function trustSkipCheck(){
+  var r=trust.cur?trust.rooms[trust.cur]:null;
+  if(!r||r.status!=='playing')return;
+  if(!r.claim||r.claim.by===cur)return;
+  r.log.push('🤫 '+cur+': поверил, проверок нет.');
+  trustAdvance(r);
+  trustWriteRoom(trust.cur,r);
+  renderTrust();
+}
+function trustKick(r,nick,why){
+  var p=r.players.filter(function(x){return x.nick===nick;})[0];
+  if(p)p.out=true;
+  r.log.push('☠️ '+nick+' выбывает ('+why+') и становится наблюдателем.');
+  var alive=r.players.filter(function(x){return !x.out;});
+  if(alive.length<=1){
+    trustEnd(r,alive.length?alive[0].nick:null);
+    trustWriteRoom(trust.cur,r);
+    renderTrust();
+    return;
+  }
+  trustBeginRound(r,false);
+  var alive2=r.players.filter(function(x){return !x.out;});
+  r.turnNick=alive2[0].nick;
+  trustWriteRoom(trust.cur,r);
+  renderTrust();
+}
+function trustEnd(r,winner){
+  r.status='done';
+  r.winner=winner;
+  var bank=r.bet*r.players.length;
+  r.log.push('🏆 Победитель: '+(winner||'—')+'. Банк: '+fmt(bank)+' в-баксов!');
+  if(winner){
+    if(winner===cur){
+      var m=me();
+      if(m){
+        m.bal=(m.bal||0)+bank;
+        m.hist.unshift({n:'Доверие: победа (+'+fmt(bank)+')',t:new Date().toLocaleTimeString('ru-RU')});
+        if(m.hist.length>12)m.hist.pop();
+        saveMe(m);
+      }
+    }else if(fbDB){
+      var p=admGet(winner);
+      if(p){
+        p.bal=(p.bal||0)+bank;
+        p.hist=p.hist||[];
+        p.hist.unshift({n:'Доверие: победа (+'+fmt(bank)+')',t:new Date().toLocaleTimeString('ru-RU')});
+        if(p.hist.length>12)p.hist.pop();
+        cloudSave(winner,p);cloudPlayers[fbKey(winner)]=p;
+      }
+    }
+  }
+  if(winner===cur){fanfare();tgConfetti();toast('🏆 Победа в «Доверии»! Банк: +'+fmt(bank)+' в-баксов!');}
+  else if(trust.cur){sadTune();toast('🤝 Игра окончена. Победитель: '+(winner||'—')+'.');}
+  setTimeout(function(){
+    trust.cur=null;
+    showTab('games');
+    renderTrust();
+    renderAll();
+  },4000);
+}
+function renderTrust(){
+  var roomsEl=document.getElementById('trustRooms');
+  var lobbyEl=document.getElementById('trustLobby');
+  var stageEl=document.getElementById('trustStage');
+  if(!roomsEl)return;
+  var r=trust.cur?trust.rooms[trust.cur]:null;
+  if(r){
+    renderTrustStage(r);
+    if(stageEl)stageEl.style.display='block';
+    if(lobbyEl)lobbyEl.style.display='none';
+  }else{
+    if(stageEl)stageEl.style.display='none';
+    if(lobbyEl)lobbyEl.style.display='flex';
+  }
+  var h='';
+  h+='<div class="wire-note">'+((fbDB&&trust.writeOK)?'🌐 Онлайн: комнаты «Доверия» видят все игроки.':'📴 Офлайн: комнаты только на этом устройстве.')+'</div>';
+  var haveRooms=false;
+  if(r&&r.status==='waiting'){
+    h+='<div class="wire-room" style="border-color:#ffd75e"><span>🤝 Твоя комната</span><span class="wp">'+vbIcon()+' '+fmt(r.bet)+'</span><span>'+r.players.length+'/'+r.size+'</span><span class="ws">⏳ ждём…</span><button class="btn small" onclick="trustLeave()">✖ Выйти</button>'+(r.host===cur&&r.players.length===r.size?'<button class="btn small" onclick="trustStart()">▶ Начать игру</button>':'')+'</div>';
+  }
+  Object.keys(trust.rooms||{}).forEach(function(k){
+    var rr=trust.rooms[k];
+    if(!rr||rr.status!=='waiting')return;
+    if(!rr.created||typeof rr.created!=='number')return;
+    if(nowSrv()-rr.created>WIRE_JOIN_TIMEOUT*1000)return;
+    if(rr.host===cur)return;
+    haveRooms=true;
+    h+='<div class="wire-room"><span>🤝 Комната</span><span class="wp">'+vbIcon()+' '+fmt(rr.bet)+'</span><span>'+rr.players.length+'/'+rr.size+'</span><span>хост: '+nickTag(rr.host)+'</span><button class="btn small" onclick="trustJoin(\''+k+'\')">Войти</button></div>';
+  });
+  if(!haveRooms&&!(r&&r.status==='waiting'))h+='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div>';
+  roomsEl.innerHTML=h;
+}
+function renderTrustStage(r){
+  var main=document.getElementById('trustMain');
+  var pls=document.getElementById('trustPlayers');
+  var last=document.getElementById('trustLast');
+  var act=document.getElementById('trustActions');
+  var note=document.getElementById('trustNote');
+  var handEl=document.getElementById('trustHand');
+  var log=document.getElementById('trustLog');
+  var res=document.getElementById('trustRes');
+  if(!main)return;
+  var me2=r.players.filter(function(p){return p.nick===cur;})[0];
+  main.innerHTML='<div class="tlab">Главный предмет раунда '+r.round+'</div>'+trustMainHTML(r.mainItem)+'<div class="tname">'+trustMainName(r.mainItem)+'</div>';
+  var ph='';
+  r.players.forEach(function(p){
+    var cls='tplayer'+(p.nick===r.turnNick?' turn':'')+(p.out?' out':'');
+    var st=p.out?'☠️ наблюдатель':(p.nick===r.turnNick?'ход':(r.claim&&r.claim.by===p.nick?'кинул…':'ждёт'));
+    ph+='<div class="'+cls+'"><span>'+nickHTML(p.nick)+'</span><span class="tps">'+st+'</span></div>';
+  });
+  pls.innerHTML=ph;
+  last.innerHTML=r.claim?'Последнее заявление: <span class="tclaim">«'+r.claim.n+' — '+trustMainName(r.mainItem)+'»</span> от '+nickHTML(r.claim.by):'Заявлений пока нет. Ждём хода…';
+  var ah='';
+  if(r.status==='playing'){
+    if(me2&&!me2.out){
+      if(r.turnNick===cur){
+        if(!r.claim){
+          ah+='<button class="btn" onclick="trustThrow()">🎲 Кинуть выбранные ('+trust.sel.length+')</button>';
+        }else if(r.claim.by!==cur){
+          ah+='<button class="btn" style="background:linear-gradient(180deg,#ff7a9a,#c62a4a);color:#fff" onclick="trustCheck()">🕵️ Вскрывайся!</button>';
+          ah+='<button class="btn" onclick="trustSkipCheck()">🤫 Поверить и кидать</button>';
+        }else{
+          ah+='<span class="bex-note">Ждём решение соперников…</span>';
+        }
+      }else{
+        ah+='<span class="bex-note">Ход: '+nickHTML(r.turnNick)+'</span>';
+      }
+    }else{
+      ah+='<span class="bex-note">☠️ Ты наблюдатель. Смотри за игрой!</span>';
+    }
+  }else if(r.status==='waiting'){
+    ah+='<span class="bex-note">Комната собрана. Жми «▶ Начать игру» в списке комнат!</span>';
+  }
+  if(act)act.innerHTML=ah;
+  var hh='';
+  if(me2&&!me2.out&&r.status==='playing'){
+    if(r.turnNick===cur&&!r.claim){
+      me2.hand.forEach(function(t,i){
+        var selCls=trust.sel.indexOf(i)>=0?' sel':'';
+        hh+='<div class="hitem'+selCls+'" onclick="trustSelect('+i+')">'+trustItemHTML(t)+'</div>';
+      });
+    }else{
+      me2.hand.forEach(function(t){
+        hh+='<div class="hitem" style="opacity:.75;cursor:default">'+trustItemHTML(t)+'</div>';
+      });
+    }
+  }
+  if(handEl)handEl.innerHTML=hh;
+  if(note)note.textContent=r.turnNick===cur&&!r.claim&&r.status==='playing'?'Выбери 1–3 предмета и жми «Кинуть выбранные». Заявление формируется автоматически: «N — главный предмет».':(r.claim?'Кидавшего можно проверить: жми «Вскрывайся!», если не веришь.':'Ждём…');
+  if(log){
+    var lg='';
+    (r.log||[]).slice(-10).forEach(function(l){lg+='<div class="tl">'+l+'</div>';});
+    log.innerHTML=lg||'<div>Лог пуст.</div>';
+  }
+  if(res){
+    res.className='trust-res'+(r.status==='done'?(r.winner===cur?' w':' l'):'');
+    res.textContent=r.status==='done'?('🏆 Победитель: '+(r.winner||'—')+'. Банк: '+fmt(r.bet*r.players.length)+' в-баксов.'):'';
+  }
+}
+
+/* ===== ИГРА: ВЫБЕРИ ПОДАРОК ===== */
+var gift={st:'idle',bet:0,found2:false,found1:false,open:0,map:[]};
+function giftChip(v){var el=document.getElementById('giftBet');if(el)el.value=v;}
+function giftStart(){
+  if(!cur||gameLock)return;
+  var m=me();if(!m)return;
+  if(gift.st!=='idle')return;
+  var b=parseInt(document.getElementById('giftBet').value,10);
+  if(!b||b<GIFT_MIN_BET){toast('Минимальная ставка — '+fmt(GIFT_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  m.bal-=b;saveMe(m);
+  gift.bet=b;gift.st='playing';gift.found2=false;gift.found1=false;gift.open=0;
+  gift.map=[0,0,0,0,0,0,0,0,0];
+  var spots=[0,1,2,3,4,5,6,7,8];
+  var i2=Math.floor(Math.random()*spots.length);
+  gift.map[spots[i2]]=2;spots.splice(i2,1);
+  var i1=Math.floor(Math.random()*spots.length);
+  gift.map[spots[i1]]=1;spots.splice(i1,1);
+  for(var i=0;i<9;i++)gift['o'+i]=false;
+  clickSnd();renderAll();
+  document.getElementById('giftStage').style.display='block';
+  document.getElementById('giftStartBtn').disabled=true;
+  document.getElementById('giftResult').textContent='';
+  document.getElementById('giftResult').className='gift-result';
+  document.getElementById('giftDoneBtn').style.display='none';
+  document.getElementById('giftCap').textContent='Открыто: 0 из 3. Тыкай на подарки!';
+  renderGiftGrid();
+}
+function renderGiftGrid(){
+  var g=document.getElementById('giftGrid');
+  if(!g)return;
+  var pic=resolved['gift'];
+  var h='';
+  for(var i=0;i<9;i++){
+    var opened=gift.st==='playing'&&gift['o'+i];
+    if(opened){
+      var val=gift.map[i];
+      var inner='<div class="res">'+(val===2?(vbIcon()+'<div class="amt">×2<br>'+fmt(gift.bet*2)+'</div>'):val===1?(vbIcon()+'<div class="amt">×1<br>'+fmt(gift.bet)+'</div>'):'<span class="gfe">📭</span>')+'</div>';
+      h+='<div class="gift-cell'+(val?' prize':' empty')+' opened">'+inner+'</div>';
+    }else if(gift.st==='playing'){
+      h+='<div class="gift-cell" onclick="giftOpen('+i+')">'+(pic?'<img src="'+pic+'">':'<span class="gfe">🎁</span>')+'</div>';
+    }else{
+      h+='<div class="gift-cell" style="opacity:.5">'+(pic?'<img src="'+pic+'">':'<span class="gfe">🎁</span>')+'</div>';
+    }
+  }
+  g.innerHTML=h;
+}
+function giftOpen(i){
+  if(gift.st!=='playing'||gift['o'+i])return;
+  if(gift.open>=GIFT_MAX_OPEN)return;
+  gift['o'+i]=true;
+  gift.open++;
+  tickSnd();
+  var val=gift.map[i];
+  if(val===2){gift.found2=true;coinSnd();}
+  else if(val===1){gift.found1=true;coinSnd();}
+  renderGiftGrid();
+  var cap=document.getElementById('giftCap');
+  if(gift.found2&&gift.found1){
+    cap.textContent='💰 Оба приза найдены!';
+    giftFinish();
+    return;
+  }
+  if(gift.open>=GIFT_MAX_OPEN){
+    cap.textContent='Все 3 попытки использованы.';
+    giftFinish();
+    return;
+  }
+  cap.textContent='Открыто: '+gift.open+' из 3. Осталось попыток: '+(GIFT_MAX_OPEN-gift.open)+'.';
+}
+function giftFinish(){
+  if(gift.st!=='playing')return;
+  gift.st='idle';
+  var m=me();if(!m)return;
+  var sum=(gift.found2?gift.bet*2:0)+(gift.found1?gift.bet:0);
+  var res=document.getElementById('giftResult');
+  if(sum>0){
+    m.bal=(m.bal||0)+sum;
+    m.hist.unshift({n:'Выбери подарок: +'+fmt(sum)+' в-баксов',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    fanfare();tgConfetti();
+    res.textContent='🎉 Забрал '+fmt(sum)+' в-баксов!';
+    res.className='gift-result w';
+    var gp=document.getElementById('gpImg'),ge=document.getElementById('gpEmoji');
+    if(vbURL){gp.src=vbURL;gp.style.display='block';ge.style.display='none';}
+    else{gp.style.display='none';ge.textContent='💰';ge.style.display='block';}
+    document.getElementById('gpTitle').textContent='🎉 Ты выиграл '+fmt(sum)+' в-баксов!';
+    document.getElementById('giftPrize').style.display='flex';
+  }else{
+    m.hist.unshift({n:'Выбери подарок: пусто (−'+fmt(gift.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    sadTune();
+    res.textContent='📭 Ни одного приза… Ставка сгорела.';
+    res.className='gift-result l';
+  }
+  document.getElementById('giftCap').textContent='Игра завершена. Ставь новую!';
+  document.getElementById('giftDoneBtn').style.display='none';
+  document.getElementById('giftStartBtn').disabled=false;
+  for(var i=0;i<9;i++)gift['o'+i]=false;
+  gift.map=[0,0,0,0,0,0,0,0,0];
+  renderGiftGrid();
+  renderAll();
+}
+function hideGiftPrize(){var o=document.getElementById('giftPrize');if(o)o.style.display='none';}
+
+/* ===== ИГРА 1: БОЛЬШЕ-МЕНЬШЕ ===== */
+var gm={st:'idle',num:0,bet:0,raf:null,startT:0,lastBeep:-1,dir:null};
+function gmChip(v){var el=document.getElementById('gmBet');if(el)el.value=v;}
+function renderGmStats(){
+  var m=me();
+  var w=document.getElementById('gmWins'),l=document.getElementById('gmLosses'),b=document.getElementById('gmCurBet');
+  if(w)w.textContent=m?fmt(m.gmWins||0):'0';
+  if(l)l.textContent=m?fmt(m.gmLosses||0):'0';
+  if(b)b.textContent=gm.bet?fmt(gm.bet):'—';
+}
+function gmStart(){
+  if(gameLock||!cur)return;
+  var m=me();if(!m)return;
+  if(gm.st!=='idle')return;
+  var b=parseInt(document.getElementById('gmBet').value,10);
+  if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  m.bal-=b;saveMe(m);
+  gm.bet=b;gm.st='rolling';gm.num=0;gm.dir=null;gm.lastBeep=-1;
+  setGameLock(true);
+  clickSnd();renderAll();
+  var big=document.getElementById('gmBig'),cap=document.getElementById('gmCap');
+  var res=document.getElementById('gmResult');
+  res.textContent='';res.className='gm-result';
+  document.getElementById('gmTimerBox').style.display='none';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  document.getElementById('gmStartBtn').disabled=true;
+  cap.textContent='Крутим число…';
+  big.className='gm-big roll';
+  var start=performance.now();
+  function roll(ts){
+    if(gm.st!=='rolling')return;
+    var p=(ts-start)/GM_ROLL1;
+    if(p>=1){
+      gm.num=1+Math.floor(Math.random()*100);
+      big.textContent=gm.num;
+      big.className='gm-big stop';
+      beep(880,0.14,'triangle',0.16);
+      gm.st='choosing';gm.startT=Date.now();
+      cap.textContent='Число остановлено: '+gm.num+'. Больше или меньше?';
+      document.getElementById('gmTimerBox').style.display='block';
+      document.getElementById('gmBtns').style.visibility='visible';
+      document.getElementById('gmBtnBig').disabled=false;
+      document.getElementById('gmBtnSmall').disabled=false;
+      document.getElementById('gmBtnBig').className='gm-btn bigger';
+      document.getElementById('gmBtnSmall').className='gm-btn smaller';
+      gmTick();
+      return;
+    }
+    big.textContent=1+Math.floor(Math.random()*100);
+    if(p>0.8)tickSnd();
+    gm.raf=requestAnimationFrame(roll);
+  }
+  gm.raf=requestAnimationFrame(roll);
+}
+function gmTick(){
+  if(gm.st!=='choosing')return;
+  var left=GM_TIME-(Date.now()-gm.startT)/1000;
+  if(left<=0){gmResolve();return;}
+  var tm=document.getElementById('gmTimer');
+  document.getElementById('gmTimerFill').style.width=(left/GM_TIME*100)+'%';
+  document.getElementById('gmTimerTxt').textContent=Math.ceil(left)+' с';
+  tm.className='gm-timer'+(left<=4?' urgent':'');
+  var c=Math.ceil(left);
+  if(c<=3&&c!==gm.lastBeep){gm.lastBeep=c;tickSnd();}
+  setTimeout(gmTick,100);
+}
+function gmChoose(dir){
+  if(gm.st!=='choosing')return;
+  gm.st='reveal';gm.dir=dir;
+  var btn=document.getElementById(dir==='big'?'gmBtnBig':'gmBtnSmall');
+  var other=document.getElementById(dir==='big'?'gmBtnSmall':'gmBtnBig');
+  btn.className+=' chosen';other.disabled=true;btn.disabled=true;
+  document.getElementById('gmTimerBox').style.display='none';
+  var big=document.getElementById('gmBig'),cap=document.getElementById('gmCap');
+  cap.textContent='Крутим второе число…';
+  big.className='gm-big roll';
+  beep(620,0.08,'square',0.1);
+  var ref=gm.num;
+  var start=performance.now();
+  function roll(ts){
+    var p=(ts-start)/GM_ROLL2;
+    if(p>=1){
+      var n;
+      do{n=1+Math.floor(Math.random()*100);}while(n===ref);
+      big.textContent=n;
+      big.className='gm-big stop';
+      gmFinish(dir==='big'?n>ref:n<ref,n,ref);
+      return;
+    }
+    big.textContent=1+Math.floor(Math.random()*100);
+    if(p>0.7)tickSnd();
+    gm.raf=requestAnimationFrame(roll);
+  }
+  gm.raf=requestAnimationFrame(roll);
+}
+function gmResolve(){
+  if(gm.st!=='choosing')return;
+  gm.st='idle';
+  setGameLock(false);
+  sadTune();
+  var m=me();
+  if(m){
+    m.gmLosses=(m.gmLosses||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: не успел выбрать (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+  }
+  var res=document.getElementById('gmResult');
+  res.textContent='⏰ Время вышло! Ставка сгорела.';
+  res.className='gm-result l';
+  document.getElementById('gmCap').textContent='Число: '+gm.num+'. Ставка потеряна.';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  document.getElementById('gmTimerBox').style.display='none';
+  document.getElementById('gmStartBtn').disabled=false;
+  gm.bet=0;
+  renderAll();
+}
+function gmFinish(won,n,ref){
+  var m=me();if(!m)return;
+  var big=document.getElementById('gmBig');
+  var res=document.getElementById('gmResult');
+  var cap=document.getElementById('gmCap');
+  big.className=big.className.replace(' roll','')+(won?' resultwin':' resultlose');
+  if(won){
+    var prize=gm.bet*2;
+    m.bal=(m.bal||0)+prize;
+    m.gmWins=(m.gmWins||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: победа (+'+fmt(prize)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    fanfare();tgConfetti();
+    res.textContent='🎉 Угадал! Ставка удвоена: +'+fmt(prize)+' в-баксов!';
+    res.className='gm-result w';
+  }else{
+    m.gmLosses=(m.gmLosses||0)+1;
+    m.hist.unshift({n:'Больше-Меньше: проигрыш (−'+fmt(gm.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+    if(m.hist.length>12)m.hist.pop();
+    saveMe(m);
+    sadTune();
+    res.textContent='💀 Не угадал! Ставка сгорела.';
+    res.className='gm-result l';
+  }
+  cap.textContent='Было: '+ref+' → стало: '+n+'. Ты выбрал: '+(gm.dir==='big'?'⬆ Больше':'⬇ Меньше')+'.';
+  document.getElementById('gmBtns').style.visibility='hidden';
+  setTimeout(function(){
+    gm.st='idle';gm.bet=0;
+    setGameLock(false);
+    document.getElementById('gmStartBtn').disabled=false;
+    renderAll();
+  },1600);
+}
+
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА =====
+   Выбор игрока хранится под ключами pk1/pk2 (НЕ pk_1/pk_2!) */
+var wire={rooms:{},cur:null,botT1:null,botT2:null,writeOK:true};
+
+/* Точное время: синхронизируемся с сервером Firebase.
+   Часы телефона, сбитые на минуту, больше не ломают таймеры комнат. */
+var srvOffset=0;
+function initWireTime(){
+  if(!fbDB)return;
+  try{
+    fbDB.ref('.info/serverTimeOffset').on('value',function(s){srvOffset=s.val()||0;});
+  }catch(e){}
+}
+function nowSrv(){return Date.now()+(fbDB?srvOffset:0);}
+
+/* Запись комнаты: локально сразу, в облако — с проверкой отказа */
+function writeRoom(k,r){
+  wire.rooms[k]=r;
+  if(fbDB){
+    try{
+      var p=fbDB.ref('wireRooms/'+k).set(r);
+      if(p&&p.catch)p.catch(function(){
+        wire.writeOK=false;
+        toast('⚠ Онлайн-комнаты недоступны. Игра с ботом.');
+        if(r.status==='waiting'&&r.host===cur&&!r.botPlanned){botJoin(k);}
+        try{renderWire();}catch(e){}
+      });
+    }catch(e){wire.writeOK=false;}
+  }
+  renderWire();
+}
+/* Наблюдение за облаком: если чтение запрещено — сообщаем */
+function watchWireRooms(){
+  if(!fbDB)return;
+  try{
+    fbDB.ref('wireRooms').on('value',function(s){
+      var remote=s.val()||{};
+      Object.keys(remote).forEach(function(k){wire.rooms[k]=remote[k];});
+      if(curTab==='games')renderWire();
+    },function(){
+      wire.writeOK=false;
+      toast('⚠ Не удалось читать комнаты из облака. Игра с ботом.');
+      try{renderWire();}catch(e){}
+    });
+  }catch(e){}
+}
+function wireChip(v){var el=document.getElementById('wireBet');if(el)el.value=v;}
+
+/* Бот: подключается, если облако недоступно */
+function botJoin(k){
+  var r=wire.rooms[k];
+  if(!r||r.status!=='waiting'||r.botPlanned)return;
+  r.botPlanned=true;
+  wire.botT1=setTimeout(function(){
+    var rr=wire.rooms[k];
+    if(!rr||rr.status!=='waiting')return;
+    rr.p2='Соперник-бот';rr.started=nowSrv();rr.status='choosing';
+    rr.correct=Math.random()<0.5?'blue':'red';
+    coinSnd();toast('🤖 К комнате присоединился Соперник-бот! Выбирай провод!');
+    writeRoom(k,rr);
+    wire.botT2=setTimeout(function(){
+      var rr2=wire.rooms[k];
+      if(!rr2||rr2.status!=='choosing')return;
+      rr2.pk2=Math.random()<0.5?'blue':'red';
+      writeRoom(k,rr2);
+      wireCheckDone(rr2,k);
+    },1800+Math.floor(Math.random()*2200));
+  },1500+Math.floor(Math.random()*1500));
+}
+
+function wireCreateRoom(){
+  if(!cur)return;
+  if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
+  var m=me();if(!m)return;
+  var b=parseInt(document.getElementById('wireBet').value,10);
+  if(!b||b<GM_MIN_BET){toast('Минимальная ставка — '+fmt(GM_MIN_BET)+' в-баксов!');sadTune();return;}
+  if(b>(m.bal||0)){toast('💰 Не хватает в-баксов на такую ставку!');sadTune();return;}
+  m.bal-=b;saveMe(m);
+  var r={p1:cur,host:cur,bet:b,created:nowSrv(),status:'waiting'};
+  if(fbDB){
+    var k;
+    try{k=fbDB.ref('wireRooms').push().key;}catch(e){k='r'+Date.now();}
+    wire.cur=k;writeRoom(k,r);
+    buySnd();toast('🔌 Комната создана! Ждём соперника…');
+  }else{
+    var k2='r'+Date.now();
+    wire.rooms[k2]=r;wire.cur=k2;
+    buySnd();toast('📴 Офлайн-режим: играем с ботом!');
+    botJoin(k2);
+  }
+}
+function wireLeave(){
+  if(!wire.cur)return;
+  var r=wire.rooms[wire.cur];
+  if(r){
+    if(r.status==='waiting'&&r.host===cur){
+      var m=me();
+      if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('Ставка вернулась на счёт.');}
+    }
+    if(fbDB){try{fbDB.ref('wireRooms/'+wire.cur).remove();}catch(e){}}
+    else{delete wire.rooms[wire.cur];}
+  }
+  clearTimeout(wire.botT1);clearTimeout(wire.botT2);
+  wire.cur=null;
+  sadTune();renderWire();renderAll();
+}
+function wireJoin(k){
+  if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
+  var r=wire.rooms[k];
+  if(!r||r.status!=='waiting'){toast('Комната уже неактивна.');sadTune();renderWire();return;}
+  if(r.host===cur){toast('Это твоя комната 🙂');return;}
+  if(!r.created||typeof r.created!=='number'||r.created>nowSrv()+120000){
+    r.created=nowSrv();
+  }
+  if(nowSrv()-r.created>WIRE_JOIN_TIMEOUT*1000){toast('⏰ Время входа в комнату истекло!');sadTune();renderWire();return;}
+  var m=me();if(!m)return;
+  if((m.bal||0)<r.bet){toast('💰 Не хватает в-баксов на ставку '+fmt(r.bet)+'!');sadTune();return;}
+  m.bal-=r.bet;saveMe(m);
+  r.p2=cur;r.started=nowSrv();r.status='choosing';
+  r.correct=Math.random()<0.5?'blue':'red';
+  writeRoom(k,r);
+  wire.cur=k;
+  buySnd();toast('🔌 Ты в игре! Выбирай провод!');
+  renderWire();
+}
+function wirePick(color){
+  if(!wire.cur)return;
+  var r=wire.rooms[wire.cur];
+  if(!r||r.status!=='choosing')return;
+  var mineKey=cur===r.p1?'pk1':'pk2';
+  var oppKey=cur===r.p1?'pk2':'pk1';
+  if(r[mineKey]){toast('Ты уже выбрал!');return;}
+  if(r[oppKey]&&r[oppKey]===color){toast('⛔ Этот провод уже занял соперник — одинаковые нельзя!');sadTune();return;}
+  r[mineKey]=color;
+  writeRoom(wire.cur,r);
+  beep(440,0.12,'triangle',0.15);
+  renderWire();
+  wireCheckDone(r,wire.cur);
+}
+function wireCheckDone(r,k){
+  if(!r||r.status!=='choosing')return;
+  if(!(r.pk1&&r.pk2))return;
+  var winner=(r.pk1===r.correct)?r.p1:r.p2;
+  wirePayout(r,k,winner);
+}
+function wirePayout(r,k,winner){
+  if(r.status==='done')return;                      /* выплата только один раз! */
+  var loser=winner===r.p1?r.p2:r.p1;
+  r.status='done';r.winner=winner;
+  writeRoom(k,r);
+  if(winner===cur){
+    var m=me();
+    if(m){
+      m.bal=(m.bal||0)+r.bet*2;
+      m.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(m.hist.length>12)m.hist.pop();
+      saveMe(m);
+    }
+  }else if(fbDB&&winner!=='Соперник-бот'){
+    var p=admGet(winner);
+    if(p){
+      p.bal=(p.bal||0)+r.bet*2;
+      p.hist=p.hist||[];
+      p.hist.unshift({n:'Провода: победа над '+loser+' (+'+fmt(r.bet*2)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(p.hist.length>12)p.hist.pop();
+      cloudSave(winner,p);cloudPlayers[fbKey(winner)]=p;
+    }
+  }
+  if(loser===cur){
+    var lm=me();
+    if(lm){
+      lm.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(lm.hist.length>12)lm.hist.pop();
+      saveMe(lm);
+    }
+  }else if(fbDB&&loser&&loser!=='Соперник-бот'){
+    var q=admGet(loser);
+    if(q){
+      q.hist=q.hist||[];
+      q.hist.unshift({n:'Провода: поражение от '+winner+' (−'+fmt(r.bet)+')',t:new Date().toLocaleTimeString('ru-RU')});
+      if(q.hist.length>12)q.hist.pop();
+      cloudSave(loser,q);cloudPlayers[fbKey(loser)]=q;
+    }
+  }
+  if(winner===cur){fanfare();tgConfetti();toast('🔌 Победа! Забираешь банк: +'+fmt(r.bet*2)+' в-баксов!');}
+  else if(loser===cur){sadTune();toast('🔌 Поражение… Твоя ставка ушла сопернику.');}
+  renderAll();renderWire();
+  setTimeout(function(){if(wire.cur===k){wire.cur=null;renderWire();}},4500);
+}
+function renderWire(){
+  var roomsEl=document.getElementById('wireRooms');
+  var lobbyEl=document.getElementById('wireLobby');
+  var stageEl=document.getElementById('wireStage');
+  if(!roomsEl)return;
+  var r=wire.cur?wire.rooms[wire.cur]:null;
+  if(r){renderWireStage(r);if(stageEl)stageEl.style.display='block';if(lobbyEl)lobbyEl.style.display='none';}
+  else{if(stageEl)stageEl.style.display='none';if(lobbyEl)lobbyEl.style.display='flex';}
+  var h='';
+  h+='<div class="wire-note">'+((fbDB&&wire.writeOK)?'🌐 Онлайн: комнаты видят все игроки. Вход в комнату — '+WIRE_JOIN_TIMEOUT+' сек.':'📴 Офлайн: облако недоступно — играешь с ботом на этом устройстве.')+'</div>';
+  var haveRooms=false;
+  if(r&&r.status==='waiting'){
+    h+='<div class="wire-room" style="border-color:#ffd75e"><span>🔌 Твоя комната</span><span class="wp">'+vbIcon()+' '+fmt(r.bet)+'</span><span class="ws">⏳ ждём соперника…</span><button class="btn small" onclick="wireLeave()">✖ Закрыть</button></div>';
+  }
+  Object.keys(wire.rooms||{}).forEach(function(k){
+    var rr=wire.rooms[k];
+    if(!rr||rr.status!=='waiting')return;
+    if(!rr.created||typeof rr.created!=='number')return;
+    if(nowSrv()-rr.created>WIRE_JOIN_TIMEOUT*1000)return;
+    if(rr.host===cur)return;
+    haveRooms=true;
+    h+='<div class="wire-room"><span>🔌 Комната</span><span class="wp">'+vbIcon()+' '+fmt(rr.bet)+'</span><span>хост: '+nickTag(rr.host)+'</span><button class="btn small" onclick="wireJoin(\''+k+'\')">Войти</button></div>';
+  });
+  if(!haveRooms)h+='<div class="empty-note" style="background:rgba(255,255,255,.06);border-color:#5a4a9a;color:#a99ee0">Комнат пока нет. Создай свою!</div>';
+  roomsEl.innerHTML=h;
+}
+function renderWireStage(r){
+  var p1=document.getElementById('wireP1'),p2=document.getElementById('wireP2');
+  p1.className='wire-player'+(cur===r.p1?' me':'');
+  p1.innerHTML='<span class="wpn">👤 '+nickHTML(r.p1)+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>';
+  p2.className='wire-player'+(r.p2===cur?' me':'');
+  p2.innerHTML=r.p2?'<span class="wpn">👤 '+nickHTML(r.p2)+'</span><span class="wps">'+vbIcon()+' '+fmt(r.bet)+'</span>':'<span class="wpn">— ждём —</span><span class="wps">вход: '+WIRE_JOIN_TIMEOUT+' сек</span>';
+  var bbtn=document.getElementById('wireBtnBlue'),rbtn=document.getElementById('wireBtnRed');
+  var mineKey=cur===r.p1?'pk1':'pk2';
+  var oppKey=cur===r.p1?'pk2':'pk1';
+  var myPick=r[mineKey],oppPick=r[oppKey]||null;
+  var cap=document.getElementById('wireCap'),res=document.getElementById('wireResult');
+  bbtn.className='wire-btn blue';rbtn.className='wire-btn red';
+  bbtn.style.outline='';rbtn.style.outline='';bbtn.style.opacity='';rbtn.style.opacity='';
+  if(r.status==='waiting'){
+    bbtn.disabled=true;rbtn.disabled=true;
+    cap.textContent='Ждём соперника…';
+    res.textContent='';res.className='wire-result';
+  }else if(r.status==='choosing'){
+    if(myPick){
+      (myPick==='blue'?bbtn:rbtn).className+=' chosen';
+      bbtn.disabled=true;rbtn.disabled=true;
+      cap.textContent='Ты выбрал '+(myPick==='blue'?'СИНИЙ':'КРАСНЫЙ')+' — ждём соперника…';
+    }else{
+      bbtn.disabled=(oppPick==='blue');
+      rbtn.disabled=(oppPick==='red');
+      cap.textContent=oppPick?'Соперник выбрал провод — тебе остался другой!':'Выбирай провод!';
+    }
+    res.textContent='';res.className='wire-result';
+  }else if(r.status==='done'){
+    bbtn.disabled=true;rbtn.disabled=true;
+    (r.correct==='blue'?bbtn:rbtn).classList.add('correct');
+    (r.correct==='blue'?rbtn:bbtn).classList.add('wrong');
+    if(myPick)(myPick==='blue'?bbtn:rbtn).className+=' chosen';
+    if(r.winner===cur){
+      res.textContent='🏆 Победа! Правильный был '+(r.correct==='blue'?'СИНИЙ':'КРАСНЫЙ')+'. Банк твой: +'+fmt(r.bet*2)+' в-баксов!';
+      res.className='wire-result w';
+    }else{
+      res.textContent='💀 Поражение. Правильный был '+(r.correct==='blue'?'СИНИЙ':'КРАСНЫЙ')+'.';
+      res.className='wire-result l';
+    }
+    cap.textContent='Раунд завершён.';
+  }
+}
+/* Таймеры комнат (время серверное!): истёкший вход — возврат ставки,
+   истёкший выбор — победа выбравшему. Решает только хост. */
+setInterval(function(){
+  if(!cur)return;
+  Object.keys(wire.rooms||{}).forEach(function(k){
+    var r=wire.rooms[k];
+    if(!r)return;
+    if(r.status==='waiting'){
+      if(!r.created||typeof r.created!=='number')return;
+      if(nowSrv()-r.created<=WIRE_JOIN_TIMEOUT*1000)return;
+      if(r.host!==cur)return;
+      r.status='expired';
+      writeRoom(k,r);
+      var m=me();
+      if(m){m.bal=(m.bal||0)+r.bet;saveMe(m);toast('⏰ В комнату никто не вошёл — ставка вернулась.');renderAll();}
+      if(wire.cur===k){clearTimeout(wire.botT1);clearTimeout(wire.botT2);wire.cur=null;renderWire();}
+    }
+    if(r.status==='choosing'){
+      if(!r.started||typeof r.started!=='number')r.started=nowSrv();
+      if(nowSrv()-r.started<=WIRE_PICK_TIMEOUT*1000)return;
+      if(cur!==r.p1)return;
+      if(r.pk1&&!r.pk2){wirePayout(r,k,r.p1);}
+      else if(r.pk2&&!r.pk1){wirePayout(r,k,r.p2);}
+      else{
+        r.status='expired';
+        writeRoom(k,r);
+        if(fbDB){
+          [r.p1,r.p2].forEach(function(nick){
+            var p=admGet(nick);
+            if(p){p.bal=(p.bal||0)+r.bet;cloudSave(nick,p);cloudPlayers[fbKey(nick)]=p;}
+          });
+        }
+        if(r.p1===cur){
+          var m2=me();
+          if(m2){m2.bal=(m2.bal||0)+r.bet;saveMe(m2);toast('⏰ Никто не выбрал провод — ставки вернулись.');renderAll();}
+        }
+        if(wire.cur===k){wire.cur=null;renderWire();}
+      }
+    }
+    if(r.status==='done'){
+      var base=r.started||r.created||nowSrv();
+      if(nowSrv()-base>WIRE_PICK_TIMEOUT*1000*2+10000){
+        if(fbDB){try{fbDB.ref('wireRooms/'+k).remove();}catch(e){}}
+        else{delete wire.rooms[k];if(wire.cur===k)wire.cur=null;renderWire();}
+      }
+    }
+  });
+},1000);
+initWireTime();
 /* ===== ЗАГРУЗКА КАРТИНОК ===== */
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
@@ -1379,7 +2810,7 @@ function preload(){
   EXTRA.forEach(function(x){
     var list=[];
     x.names.forEach(function(n){list=list.concat(pathsOf(n));});
-    jobs.push(tryLoad(list).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}try{buildGoldenEra();}catch(e){}try{renderTrust();}catch(e){}}));
+    jobs.push(tryLoad(list).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}try{buildGoldenEra();}catch(e){}}));
   });
   Promise.all(jobs).then(function(){
     try{applyChestImgs();}catch(e){}
@@ -1389,7 +2820,6 @@ function preload(){
     try{renderTgAd();}catch(e){}
     try{renderWire();}catch(e){}
     try{renderGiftGrid();}catch(e){}
-    try{renderTrust();}catch(e){}
     try{renderFeedList(lastFeedArr.length?lastFeedArr:getFeed());}catch(e){}
     try{enableBtns();}catch(e){}
     try{renderAll();}catch(e){}
@@ -1420,7 +2850,9 @@ function enableBtns(){
   if(sb){
     var cnt=(m&&(m.freeSkinChests||0))||0;
     sb.textContent=cnt>0?'🎭 Бесплатно ×'+cnt:'🎭 Открыть за 7000';
-  }nt.getElementById('lamaBtn').disabled=false;
+  }
+  document.getElementById('openBtn').disabled=false;
+  document.getElementById('lamaBtn').disabled=false;
   document.getElementById('skinBtn').disabled=false;
   document.getElementById('huntBtn').disabled=false;
   document.getElementById('iceBtn').disabled=(new Date()>=DEADLINE);
@@ -1432,12 +2864,8 @@ function fmt(n){return n.toLocaleString('ru-RU');}
 
 /* ===== РЕВИЛ РЕДКИХ ПРЕДМЕТОВ ===== */
 function isRareReveal(r){return r==='secret'||r==='impossible'||r==='imsecret';}
-function startRevealFocus(){
-  document.body.classList.add('revealing');
-}
-function endRevealFocus(){
-  document.body.classList.remove('revealing');
-}
+function startRevealFocus(){document.body.classList.add('revealing');}
+function endRevealFocus(){document.body.classList.remove('revealing');}
 var revealPending=false;
 function showReveal(it){
   var o=document.getElementById('revealItem');
@@ -1547,7 +2975,7 @@ function enter(nick){
 }
 function logout(){
   if(gameLock){toast('🔒 Сначала заверши игру!');sadTune();return;}
-  if(trust.cur){trustLeave();}
+  if(trust.cur)trustLeave();
   flushTime();localStorage.removeItem('fts_cur');cur=null;profileView=null;stopAir();
   if(wire.cur)wireLeave();
   document.getElementById('app').style.display='none';document.getElementById('auth').style.display='block';
@@ -2354,8 +3782,6 @@ function spin(kind){
   var it=items[wi];
   var rare=isRareReveal(it.r);
   if(rare)startRevealFocus();
-  var winnerLocal=wi;
-  if(winnerLocal<0)winnerLocal=0;
   var curIdx=stripIdx[kind];
   if(curIdx==null)curIdx=5*per;
   if(curIdx>10*per){
@@ -2366,7 +3792,7 @@ function spin(kind){
   }
   var travel=per+8+Math.floor(Math.random()*per);
   var target=curIdx+travel;
-  var diff=((winnerLocal-target)%per+per)%per;
+  var diff=((wi-target)%per+per)%per;
   target+=diff;
   var total=per*12;
   while(target>total-3)target-=per;
@@ -2910,5 +4336,3 @@ window.enter=function(nick){_origEnter(nick);hkState=hkLoad();hkInit();};
 </script>
 </body>
 </html>
-
-
