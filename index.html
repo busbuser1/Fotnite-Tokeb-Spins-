@@ -1837,18 +1837,23 @@ function setGameLock(on){
 }
 
 /* ===== ИГРА: ДОВЕРИЕ =====
-   2–4 игрока, ставка. Хост стартует, когда все вошли. Раунд: главный
-   предмет, у каждого 5 карт (куб, в-бакс, токен, Дух). Дух редкий
-   (1 из 12) и считается любым главным. Кид 1–3 карты с заявлением
-   «N — главный предмет». «Вскрывайся!» проверяет кидавшего: ложь —
-   вылетает он, правда — вылетает проверяющий. Вылетевший — наблюдатель.
-   После вылета — новый раунд. Последний живой забирает банк. */
+   2–4 игрока, ставка. Хост стартует, когда все вошли.
+   Раунд: главный предмет — ТОЛЬКО куб, в-бакс или токен (Дух главным
+   НЕ бывает). У каждого 5 карт: куб, в-бакс, токен, изредка Дух.
+   Дух в руке считается любым главным предметом (козырь).
+   Кид 1–3 карты с заявлением «N — главный предмет». Брошенные карты
+   сразу уходят из руки при решении. Ход после броска сразу переходит
+   следующему игроку — он решает: «Проверить» или «Пропустить».
+   Проверка: есть хоть один не главный — вылетает кидавший;
+   все главные — вылетает проверяющий. Вылетевший — наблюдатель.
+   После каждого вылета — новый раунд. Последний живой забирает банк. */
 var TRUST_ITEMS=[
 {id:'kyb',name:'Куб',e:'🧊',imgKey:'tr_kyb'},
 {id:'vb', name:'В-бакс',e:'🪙',imgKey:'tr_vbucks'},
 {id:'tok',name:'Токен',e:'🪙',imgKey:'tr_token'},
 {id:'dyh',name:'Дух',e:'👻',imgKey:'tr_dyh'}
 ];
+var TRUST_MAIN_IDS=['kyb','vb','tok'];
 var trust={rooms:{},cur:null,writeOK:true,sel:[]};
 
 function trustWriteRoom(k,r){
@@ -1976,14 +1981,14 @@ function trustStart(){
 }
 function trustBeginRound(r,announce){
   r.round=(r.round||0)+1;
-  r.mainItem=TRUST_ITEMS[Math.floor(Math.random()*4)].id;
+  r.mainItem=TRUST_MAIN_IDS[Math.floor(Math.random()*TRUST_MAIN_IDS.length)];
   r.players.forEach(function(p){
     p.thrown=null;
     if(p.out)return;
     p.hand=[];
     for(var i=0;i<5;i++){
       if(Math.random()<1/12)p.hand.push('dyh');
-      else p.hand.push(TRUST_ITEMS[Math.floor(Math.random()*3)].id);
+      else p.hand.push(TRUST_MAIN_IDS[Math.floor(Math.random()*TRUST_MAIN_IDS.length)]);
     }
   });
   r.log=r.log||[];
@@ -1994,13 +1999,13 @@ function trustBeginRound(r,announce){
   r.claim=null;
 }
 function trustIsMain(id,main){return id==='dyh'||id===main;}
-function trustAdvance(r){
-  var alive=r.players.filter(function(p){return !p.out;});
-  if(alive.length<=1){trustEnd(r,alive.length?alive[0].nick:null);return;}
+function trustAlive(r){return r.players.filter(function(p){return !p.out;});}
+function trustNextAfter(r,nick){
+  var alive=trustAlive(r);
+  if(alive.length<=1)return null;
   var idx=0;
-  for(var i=0;i<alive.length;i++){if(alive[i].nick===r.turnNick){idx=i;break;}}
-  r.turnNick=alive[(idx+1)%alive.length].nick;
-  r.claim=null;
+  for(var i=0;i<alive.length;i++){if(alive[i].nick===nick){idx=i;break;}}
+  return alive[(idx+1)%alive.length].nick;
 }
 function trustSelect(i){
   var r=trust.cur?trust.rooms[trust.cur]:null;
@@ -2023,52 +2028,76 @@ function trustThrow(){
   var me2=r.players.filter(function(p){return p.nick===cur;})[0];
   if(!me2||me2.out)return;
   if(r.turnNick!==cur){toast('Сейчас не твой ход!');sadTune();return;}
-  if(r.claim){toast('Дождись вскрытия или решения по предыдущему заявлению!');sadTune();return;}
+  if(r.claim){toast('Дождись решения по предыдущему заявлению!');sadTune();return;}
   if(!trust.sel.length){toast('Выбери 1–3 предмета из руки!');sadTune();return;}
+  if(me2.hand.length===0){toast('Рука пуста!');sadTune();return;}
   var n=trust.sel.length;
   r.claim={by:cur,n:n};
   me2.thrown={idx:trust.sel.slice(),n:n};
   r.log.push('👤 '+cur+': «'+n+' — '+trustMainName(r.mainItem)+'»');
+  var nxt=trustNextAfter(r,cur);
+  if(nxt)r.turnNick=nxt;
   trustWriteRoom(trust.cur,r);
   beep(620,0.1,'square',0.12);
   trust.sel=[];
   renderTrust();
 }
+/* Брошенные карты уходят из руки кидавшего */
+function resolveTrustClaim(r){
+  if(!r.claim)return;
+  var tj=r.players.filter(function(p){return p.nick===r.claim.by;})[0];
+  if(tj&&tj.thrown){
+    var idxs=tj.thrown.idx.slice().sort(function(a,b){return b-a;});
+    idxs.forEach(function(i){tj.hand.splice(i,1);});
+    tj.thrown=null;
+  }
+  r.claim=null;
+}
 function trustCheck(){
   var r=trust.cur?trust.rooms[trust.cur]:null;
   if(!r||r.status!=='playing')return;
-  if(!r.claim){toast('Проверять нечего — заявления нет.');sadTune();return;}
-  if(r.claim.by===cur){toast('Нельзя проверять самого себя!');sadTune();return;}
-  var me2=r.players.filter(function(p){return p.nick===cur;})[0];
-  if(!me2||me2.out)return;
-  var thrower=r.claim.by;
-  var tj=r.players.filter(function(p){return p.nick===thrower;})[0];
+  if(!r.claim){toast('Проверять нечего — заявлений нет.');sadTune();return;}
+  if(r.turnNick!==cur){toast('Проверить может только следующий игрок!');sadTune();return;}
+  if(r.claim.by===cur){toast('Нельзя проверить самого себя!');sadTune();return;}
+  var tj=r.players.filter(function(p){return p.nick===r.claim.by;})[0];
   if(!tj||!tj.thrown){toast('Кидавший игрок не найден.');sadTune();return;}
-  r.log.push('🕵️ '+cur+': «Вскрывайся!» — проверяет '+thrower);
+  r.log.push('🕵️ '+cur+': «Проверить!» — вскрывает '+r.claim.by);
   var bad=false;
   tj.thrown.idx.forEach(function(i){if(!trustIsMain(tj.hand[i],r.mainItem))bad=true;});
-  var kickedNick=bad?thrower:cur;
-  if(bad){
-    r.log.push('❌ '+thrower+' соврал! Вылетает!');
-  }else{
-    r.log.push('✅ '+thrower+' был честен! Вылетает проверяющий '+cur);
-  }
-  trustKick(r,kickedNick,bad?'проверка: ложь':'проверка: он был честен');
+  if(bad)r.log.push('❌ '+tj.nick+' соврал! Вылетает!');
+  else r.log.push('✅ '+tj.nick+' был честен! Вылетает проверяющий '+cur);
+  resolveTrustClaim(r);
+  trustKick(r,bad?tj.nick:cur,bad?'пойман на лжи':'проверка не удалась');
 }
 function trustSkipCheck(){
   var r=trust.cur?trust.rooms[trust.cur]:null;
   if(!r||r.status!=='playing')return;
-  if(!r.claim||r.claim.by===cur)return;
-  r.log.push('🤫 '+cur+': поверил, проверок нет.');
-  trustAdvance(r);
+  if(!r.claim)return;
+  if(r.turnNick!==cur)return;
+  r.log.push('🤫 '+cur+': поверил, ход дальше.');
+  resolveTrustClaim(r);
+  var nxt=trustNextAfter(r,cur);
+  if(nxt)r.turnNick=nxt;
+  trustWriteRoom(trust.cur,r);
+  renderTrust();
+}
+/* Ход пропускается, если рука пуста */
+function trustPassTurn(){
+  var r=trust.cur?trust.rooms[trust.cur]:null;
+  if(!r||r.status!=='playing')return;
+  if(r.turnNick!==cur)return;
+  if(r.claim)return;
+  r.log.push('⏭ '+cur+': рука пуста, ход дальше.');
+  var nxt=trustNextAfter(r,cur);
+  if(nxt)r.turnNick=nxt;
   trustWriteRoom(trust.cur,r);
   renderTrust();
 }
 function trustKick(r,nick,why){
   var p=r.players.filter(function(x){return x.nick===nick;})[0];
-  if(p)p.out=true;
+  if(p){p.out=true;p.thrown=null;}
   r.log.push('☠️ '+nick+' выбывает ('+why+') и становится наблюдателем.');
-  var alive=r.players.filter(function(x){return !x.out;});
+  var alive=trustAlive(r);
   if(alive.length<=1){
     trustEnd(r,alive.length?alive[0].nick:null);
     trustWriteRoom(trust.cur,r);
@@ -2076,8 +2105,8 @@ function trustKick(r,nick,why){
     return;
   }
   trustBeginRound(r,false);
-  var alive2=r.players.filter(function(x){return !x.out;});
-  r.turnNick=alive2[0].nick;
+  var alive2=trustAlive(r);
+  r.turnNick=alive2.length?alive2[0].nick:null;
   trustWriteRoom(trust.cur,r);
   renderTrust();
 }
@@ -2110,6 +2139,7 @@ function trustEnd(r,winner){
   else if(trust.cur){sadTune();toast('🤝 Игра окончена. Победитель: '+(winner||'—')+'.');}
   setTimeout(function(){
     trust.cur=null;
+    trust.sel=[];
     showTab('games');
     renderTrust();
     renderAll();
@@ -2162,7 +2192,7 @@ function renderTrustStage(r){
   var ph='';
   r.players.forEach(function(p){
     var cls='tplayer'+(p.nick===r.turnNick?' turn':'')+(p.out?' out':'');
-    var st=p.out?'☠️ наблюдатель':(p.nick===r.turnNick?'ход':(r.claim&&r.claim.by===p.nick?'кинул…':'ждёт'));
+    var st=p.out?'☠️ наблюдатель':(p.nick===r.turnNick?(r.claim&&r.claim.by!==p.nick?'решает проверку':(r.claim?'ход':'ход')):(r.claim&&r.claim.by===p.nick?'кинул…':'ждёт'));
     ph+='<div class="'+cls+'"><span>'+nickHTML(p.nick)+'</span><span class="tps">'+st+'</span></div>';
   });
   pls.innerHTML=ph;
@@ -2172,15 +2202,19 @@ function renderTrustStage(r){
     if(me2&&!me2.out){
       if(r.turnNick===cur){
         if(!r.claim){
-          ah+='<button class="btn" onclick="trustThrow()">🎲 Кинуть выбранные ('+trust.sel.length+')</button>';
+          if(me2.hand.length>0){
+            ah+='<button class="btn" onclick="trustThrow()">🎲 Кинуть выбранные ('+trust.sel.length+')</button>';
+          }else{
+            ah+='<button class="btn" onclick="trustPassTurn()">⏭ Пропустить ход (рука пуста)</button>';
+          }
         }else if(r.claim.by!==cur){
-          ah+='<button class="btn" style="background:linear-gradient(180deg,#ff7a9a,#c62a4a);color:#fff" onclick="trustCheck()">🕵️ Вскрывайся!</button>';
-          ah+='<button class="btn" onclick="trustSkipCheck()">🤫 Поверить и кидать</button>';
+          ah+='<button class="btn" style="background:linear-gradient(180deg,#ff7a9a,#c62a4a);color:#fff" onclick="trustCheck()">🕵️ Проверить</button>';
+          ah+='<button class="btn" onclick="trustSkipCheck()">🤫 Пропустить</button>';
         }else{
-          ah+='<span class="bex-note">Ждём решение соперников…</span>';
+          ah+='<span class="bex-note">Ждём: '+nickHTML(trustNextAfter(r,cur)||'—')+' решает — проверить или пропустить.</span>';
         }
       }else{
-        ah+='<span class="bex-note">Ход: '+nickHTML(r.turnNick)+'</span>';
+        ah+='<span class="bex-note">Ход: '+nickHTML(r.turnNick)+(r.claim?' — решает: «Проверить» или «Пропустить»':'')+'</span>';
       }
     }else{
       ah+='<span class="bex-note">☠️ Ты наблюдатель. Смотри за игрой!</span>';
@@ -2191,19 +2225,18 @@ function renderTrustStage(r){
   if(act)act.innerHTML=ah;
   var hh='';
   if(me2&&!me2.out&&r.status==='playing'){
-    if(r.turnNick===cur&&!r.claim){
-      me2.hand.forEach(function(t,i){
+    var canPick=(r.turnNick===cur&&!r.claim&&me2.hand.length>0);
+    me2.hand.forEach(function(t,i){
+      if(canPick){
         var selCls=trust.sel.indexOf(i)>=0?' sel':'';
         hh+='<div class="hitem'+selCls+'" onclick="trustSelect('+i+')">'+trustItemHTML(t)+'</div>';
-      });
-    }else{
-      me2.hand.forEach(function(t){
+      }else{
         hh+='<div class="hitem" style="opacity:.75;cursor:default">'+trustItemHTML(t)+'</div>';
-      });
-    }
+      }
+    });
   }
   if(handEl)handEl.innerHTML=hh;
-  if(note)note.textContent=r.turnNick===cur&&!r.claim&&r.status==='playing'?'Выбери 1–3 предмета и жми «Кинуть выбранные». Заявление формируется автоматически: «N — главный предмет».':(r.claim?'Кидавшего можно проверить: жми «Вскрывайся!», если не веришь.':'Ждём…');
+  if(note)note.textContent=(r.status==='playing'&&r.turnNick===cur&&!r.claim&&me2&&!me2.out&&me2.hand.length>0)?'Выбери 1–3 предмета и жми «Кинуть выбранные». Заявление: «N — главный предмет». Дух кидать можно — он считается главным!':(r.claim?'Кидавшего можно вскрыть: жми «Проверить», если не веришь. После решения брошенные предметы уходят из его руки.':'Ждём…');
   if(log){
     var lg='';
     (r.log||[]).slice(-10).forEach(function(l){lg+='<div class="tl">'+l+'</div>';});
