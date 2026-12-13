@@ -78,6 +78,7 @@ header.top .logo{font-weight:bold;font-size:19px;background:linear-gradient(180d
 .feed-it.tok{background:linear-gradient(180deg,#fff8d8,#ffe98a);border-color:#c79a00}
 .feed-it.sec{background:linear-gradient(180deg,#ffeef5,#ffd9e8);border-color:#b0265a}
 .feed-it.imp{background:linear-gradient(180deg,#ffe4f2,#ffc7e3);border-color:#d40078}
+.feed-it.gold{background:linear-gradient(180deg,#fff9d8,#ffe98a);border-color:#c9a227}
 .feed-empty{font-size:12px;color:#8a6a1f;padding:10px;background:#fff6d8;border:2px dashed #c9a23a;border-radius:12px;text-align:center}
 .nicklink{color:#2b6ea8;cursor:pointer;text-decoration:underline;font-weight:bold}
 .nicklink:hover{color:#1a5f96}
@@ -138,7 +139,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .card .cval{font-size:12px;margin-top:3px;color:#7a5a10;font-weight:bold}
 .card.win{outline:3px solid #c62828;background:#fff3c4;box-shadow:0 0 24px rgba(198,40,40,.65);animation:winline .6s ease-in-out infinite alternate}
 @keyframes winline{from{transform:scale(1)}to{transform:scale(1.05)}}
-.card.r-common{border-color:#7ec850}.card.r-uncommon{border-color:#3fa34d}.card.r-rare{border-color:#3d7bfa}.card.r-epic{border-color:#a44bfa}.card.r-legendary{border-color:#ffa02e}.card.r-secret{border-color:#b0265a;background:#ffeef5}.card.r-impossible{border-color:#ffd54a;background:linear-gradient(180deg,#fff8d8,#ffe98a)}.card.r-imsecret{border-color:#d40078;background:linear-gradient(180deg,#ffe4f2,#ffb3d9);box-shadow:0 0 14px rgba(212,0,120,.35)}.card.r-mythic{border-color:#7c4dff;background:linear-gradient(180deg,#f0e6ff,#d9c2ff);box-shadow:0 0 14px rgba(124,77,255,.4)}
+.card.r-common{border-color:#7ec850}.card.r-uncommon{border-color:#3fa34d}.card.r-rare{border-color:#3d7bfa}.card.r-epic{border-color:#a44bfa}.card.r-legendary{border-color:#ffa02e}.card.r-secret{border-color:#b0265a;background:#ffeef5}.card.r-impossible{border-color:#ffd54a;background:linear-gradient(180deg,#fff8d8,#ffe98a)}.card.r-imsecret{border-color:#d40078;background:linear-gradient(180deg,#ffe4f2,#ffb3d9);box-shadow:0 0 14px rgba(212,0,120,.35)}.card.r-mythic{border-color:#7c4dff;background:linear-gradient(180deg,#f0e6ff,#d9c2ff);box-shadow:0 0 14px rgba(124,77,255,.4)}.card.r-gold{border-color:#c9a227;background:linear-gradient(180deg,#fff9d8,#ffe98a);box-shadow:0 0 14px rgba(201,162,39,.5)}
 .rtag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:bold;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .old-price{text-decoration:line-through;color:#9a8a5a;margin-right:8px;font-size:13px}
 .lvlinfo{background:#fff6d8;border:2px dashed #d9b95c;border-radius:14px;padding:11px 15px;font-size:13px;color:#5a4208;margin-bottom:14px;line-height:1.7}
@@ -271,7 +272,6 @@ body.revealing section.tab{overflow:visible;transition:overflow 0s}
 #rankInput:focus{outline:none;border-color:#d9a521;box-shadow:0 0 0 4px rgba(255,215,94,.35)}
 #rankPanel .rnk-note{font-size:12px;color:#8a6a1f;margin:10px 0 14px;line-height:1.7}
 .custom-rank{color:#a44bfa;font-weight:bold}
-.btn.violet{background:linear-gradient(180deg,#c9a2ff,#7c4dff);color:#fff;box-shadow:0 4px 12px rgba(124,77,255,.4)}
 
 /* ===== NFT-ВИТРИНА В ПРОФИЛЕ ===== */
 .nft-show{max-width:460px;margin:0 auto 14px}
@@ -406,6 +406,13 @@ body.revealing section.tab{overflow:visible;transition:overflow 0s}
 .event-lock{text-align:center;font-weight:bold;font-size:15px;color:#6a5a3a;background:#f5ecd8;border:2px dashed #c9a23a;border-radius:14px;padding:18px}
 
 /* ===== ЗОЛОТАЯ ЭРА ===== */
+#geCard{background-size:cover;background-position:center;position:relative;overflow:hidden}
+#geCard .ge-inner{position:relative;z-index:3}
+.ge-canvas{width:210px;height:210px;display:none;border-radius:12px}
+.ge-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0;justify-content:center}
+.sl-bal{background:rgba(255,246,216,.92);border:2px solid #c79a00;border-radius:14px;padding:9px 15px;font-weight:bold;color:#5a4208;display:inline-flex;align-items:center;gap:7px}
+.sl-bal img{width:26px;height:26px;object-fit:contain}
+#wheelViewGe{background-repeat:no-repeat;background-position:center;background-size:cover}
 .event-card.golden{background:#ffffff;border:3px solid #c79a00;box-shadow:0 6px 22px rgba(200,140,0,.3);position:relative;overflow:hidden;text-align:center;padding:26px 18px}
 .ge-tokens{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .ge-tok{position:absolute;top:-70px;pointer-events:none;animation:geFall linear infinite;will-change:transform}
@@ -418,6 +425,16 @@ body.revealing section.tab{overflow:visible;transition:overflow 0s}
 .ge-tree img{width:min(330px,72vw);height:min(330px,72vw);object-fit:contain;filter:drop-shadow(0 10px 26px rgba(200,150,0,.5))}
 .ge-tree .fe{font-size:170px;filter:drop-shadow(0 10px 26px rgba(200,150,0,.5))}
 .ge-lock{position:relative;z-index:1;text-align:center;font-weight:bold;font-size:14px;color:#6a5a3a;background:#f5ecd8;border:2px dashed #c9a23a;border-radius:14px;padding:12px;max-width:440px;margin:14px auto 0}
+
+/* ===== КОНВЕРТЕР СЛИТКОВ ===== */
+.conv-card{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fffbe9;border:2px solid #e8d59a;border-radius:16px;padding:16px;margin-bottom:12px}
+.conv-card .ic{font-size:38px}
+.conv-card .info{flex:1;min-width:220px}
+.conv-card .nm{font-weight:bold;font-size:16px;color:#5a4208}
+.conv-card .ds{font-size:13px;color:#8a6a1f;margin-top:4px}
+.conv-card .prc{font-weight:bold;font-size:15px;color:#7a5a10;margin-top:6px}
+.conv-card input{width:120px;padding:10px;border:2px solid #c9a23a;border-radius:12px;font-size:15px;font-weight:bold;background:#fffbe9;transition:all .15s}
+.conv-card input:focus{outline:none;border-color:#d9a521;box-shadow:0 0 0 3px rgba(255,215,94,.35)}
 
 /* ===== NFT ===== */
 .nft-sale{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#fffdf4 0%,#fff3c4 55%,#ffe98a 100%);border:3px solid #ffa02e;border-radius:20px;padding:18px;margin-bottom:16px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(200,140,0,.28);position:relative;overflow:hidden}
@@ -470,6 +487,7 @@ table.rew th{background:#f5e3ae;color:#5a4208}
 table.rew tr.tok{background:linear-gradient(90deg,#fff3b8,#ffe98a);font-weight:bold}
 table.rew tr.sec{background:linear-gradient(90deg,#ffeef5,#ffd9e8)}
 table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:bold}
+table.rew tr.gld{background:linear-gradient(90deg,#fff9d8,#ffe98a);font-weight:bold}
 .inv-item{display:flex;align-items:center;gap:11px;background:#fffbe9;border:2px solid #e8d59a;border-radius:14px;padding:9px 12px;margin-bottom:8px;transition:box-shadow .18s,transform .18s}
 .inv-item:hover{box-shadow:0 4px 12px rgba(150,100,0,.2);transform:translateX(3px)}
 .inv-item .iimg{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}
@@ -499,7 +517,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 .safe-it .si{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px}
 .safe-it .si img{max-width:100%;max-height:100%;object-fit:contain}
 
-/* ===== ФОНЫ НИКНЕЙМА: НИК БЕЛЫЙ, ОБЛАЧКО ПОЗАДИ ===== */
+/* ===== ФОНЫ НИКНЕЙМА ===== */
 .nickstyled{padding:2px 11px;border-radius:999px;color:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.35);text-decoration:none;display:inline-block;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .nickstyled:hover{color:#fff!important;text-decoration:none;filter:brightness(1.08)}
 .nb-bg_black{background:linear-gradient(180deg,#333,#111)}
@@ -718,7 +736,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 
           <div class="game-card">
             <div class="gtitle">🤝 Доверие</div>
-            <div class="gds">Блеф-игра на 2–4 игроков! Создай комнату, все вносят ставку. Каждый получает <b>5 случайных предметов</b>: куб, в-бакс, токен и Дух. Показан <b>главный предмет раунда</b>. По кругу кидай 1–3 предмета и заявляй: <b>«N — главный предмет»</b>. Другие видят только количество! Не веришь — жми <b>«Вскрывайся!»</b>: соврал кидавший — вылетел он; был честен — вылетел проверяющий. <b>Дух</b> считается любым главным предметом — редкий козырь! Последний живой забирает весь банк.</div>
+            <div class="gds">Блеф-игра на 2–4 игрока! Создай комнату, все вносят ставку. Каждый получает <b>5 случайных предметов</b>: куб, в-бакс, токен и изредка Дух. Показан <b>главный предмет раунда</b> — им бывает только куб, в-бакс или токен! По кругу кидай 1–3 предмета и заявляй: <b>«N — главный предмет»</b>. Ход сразу переходит следующему — он решает: <b>«Проверить»</b> или <b>«Пропустить»</b>. Проверка вскрывает карты кидавшего: соврал — вылетел он, был честен — вылетел проверяющий. Брошенные предметы уходят из руки! <b>Дух</b> считается любым главным предметом — редкий козырь. Самое первое заявление 1-го раунда проверить нельзя — только пропустить. Последний живой забирает весь банк.</div>
             <div class="trust-bar" id="trustLobby">
               <input id="trustBet" type="number" min="100" placeholder="Ставка, в-баксов">
               <span class="vbr">в-баксов</span>
@@ -739,7 +757,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
               <div class="hand" id="trustHand"></div>
               <div class="tlog" id="trustLog"></div>
               <div class="trust-res" id="trustRes"></div>
-              <div class="trust-note">Правила: в раунде у каждого 5 предметов. Кидают 1–3 за раз. Дух считается любым главным предметом. Проверка вскрывает кидавшего: если хоть один кид — не главный, вылетает кидавший; если все главные — вылетает проверяющий. После каждого вылета — новый раунд: новый главный предмет и новые руки. Победитель забирает весь банк!</div>
+              <div class="trust-note">Правила: в раунде у каждого 5 предметов. Кидают 1–3 за раз, брошенные после решения уходят из руки навсегда. Дух считается любым главным предметом. Проверка: если хоть один кид — не главный, вылетает кидавший; если все главные — вылетает проверяющий. После каждого вылета — новый раунд: новый главный предмет и новые руки. Победитель забирает весь банк!</div>
             </div>
           </div>
 
@@ -835,6 +853,34 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
         <section class="tab" id="tab-events">
           <h2>🎪 Ивенты</h2>
 
+          <div class="event-card golden" id="geCard">
+            <div class="ge-inner">
+              <div class="ge-title">👑 Золотая эра. ИДЁТ!</div>
+              <div class="ge-desc">Золотая эра началась! Открывай золотой сундук за <b>слитки</b> — валюту события (1 слиток = 100 в-баксов, конвертер в «Магазине»). В сундуке — скины, включая очень редкие <b>Золотые</b> и легендарный Мидас!</div>
+              <div class="ge-meta">
+                <span class="sl-bal" id="geSlBal">🪙 Слитков: 0</span>
+                <span class="sl-bal" id="geSpinCnt">🎁 Открыто: 0</span>
+              </div>
+              <div class="reveal-focus">
+                <div class="chest-wrap">
+                  <div class="chest-box" id="geBox">
+                    <span class="chest-emoji" id="geEmoji">👑</span>
+                    <canvas id="geChestCanvas" class="ge-canvas"></canvas>
+                    <img id="geChestImg" style="display:none" alt="Золотой сундук">
+                  </div>
+                  <div style="margin-top:14px"><button class="btn" id="geBtn" onclick="spin('ge')">👑 Открыть за 1000 слитков</button></div>
+                  <div class="cnt" id="cntGe">Открыто золотых сундуков: 0</div>
+                </div>
+                <div class="wheel-zone">
+                  <div class="wheel-view" id="wheelViewGe"><div class="needle"></div><div class="strip" id="stripGe"></div></div>
+                </div>
+              </div>
+              <h3 style="color:#7a5a10;margin-top:18px">🏆 Награды золотого сундука</h3>
+              <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="geRewBody"></tbody></table>
+            </div>
+            <div class="ge-tokens" id="geTokens"></div>
+          </div>
+
           <div class="event-card active">
             <div class="event-head">
               <span class="et">🏹 Охота началась!</span>
@@ -855,17 +901,6 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
                 <div class="wheel-view" id="wheelViewHunt"><div class="needle"></div><div class="strip" id="stripHunt"></div></div>
               </div>
             </div>
-          </div>
-
-          <div class="event-card golden">
-            <div class="ge-title">👑 Золотая эра. Скоро…</div>
-            <div class="ge-desc">Золотой банан зовёт своих золотых друзей! Отрывай золотой сундук с увеличенным шансом на скин Золотой банан!</div>
-            <div class="ge-tree">
-              <span class="fe" id="geTreeEmoji" style="display:none">🌳</span>
-              <img id="geTreeImg" style="display:none" alt="Золотое дерево">
-            </div>
-            <div class="ge-tokens" id="geTokens"></div>
-            <div class="ge-lock">🔒 Событие пока недоступно. Следи за новостями!</div>
           </div>
         </section>
 
@@ -902,10 +937,10 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <div id="profBest"></div>
           <div id="profSkins">
             <h3 style="color:#7a5a10;margin:18px 0 10px">⭐ Отметить скин (показывается в профиле, ленте и на бирже)</h3>
-            <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле и в ленте активностей. Скины нельзя продать за в-баксы — но можно <b>обменять на бирже</b> на любой предмет или в-баксы!</div>
+            <div class="lvlinfo">Отметь один из своих скинов — он будет красоваться в твоём профиле и в ленте активностей. Скины можно продать за в-баксы (с двойным подтверждением) или обменять на бирже!</div>
             <div class="ava-grid" id="avaGrid"></div>
             <h3 style="color:#7a5a10;margin:22px 0 10px">🎨 Фон никнейма</h3>
-            <div class="lvlinfo">Фон одевается на твой ник и виден <b>везде</b>, где он появляется: в профиле, ленте активностей, на бирже и в комнатах «Проводов». Ник остаётся белым, а позади него — цветное облачко. Фоны покупаются в «🛒 Магазине».</div>
+            <div class="lvlinfo">Фон одевается на твой ник и виден <b>везде</b>, где он появляется: в профиле, ленте активностей, на бирже и в комнатах игр. Ник остаётся белым, а позади него — цветное облачко. Фоны покупаются в «🛒 Магазине».</div>
             <div class="ava-grid" id="bgGrid"></div>
           </div>
         </section>
@@ -921,8 +956,10 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
           <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="rewBody"></tbody></table>
           <h3 class="ll">🏹 Награды охотничьего сундука (ивент «Охота началась!»)</h3>
           <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="huntRewBody"></tbody></table>
+          <h3 class="ll">👑 Награды золотого сундука (ивент «Золотая эра»)</h3>
+          <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="geRewBody"></tbody></table>
           <h3 class="ll">❄️ Шансы ледяного сундука (шансы умножены!)</h3>
- <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="iceRewBody"></tbody></table>
+          <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="iceRewBody"></tbody></table>
           <h3 class="ll">🦙 Шансы рулетки с ламами (в магазине)</h3>
           <table class="rew"><thead><tr><th>Предмет</th><th>Редкость</th><th>Шанс</th><th>Ценность</th></tr></thead><tbody id="lamaRewBody"></tbody></table>
           <h3 class="ll">🎭 Шансы сундука скинов</h3>
@@ -954,6 +991,18 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             <div class="safe-cap"><div class="fill" id="safeFill" style="width:0%"></div><div class="txt" id="safeTxt">0 / 50</div></div>
             <div id="safeList"></div>
           </div>
+          <div class="conv-card">
+            <div class="ic">🪙</div>
+            <div class="info">
+              <div class="nm">Конвертер в-баксов → слитки</div>
+              <div class="ds">1 слиток = 100 в-баксов. Слитки нужны для сундуков «Золотой эры» на вкладке «Ивенты».</div>
+              <div class="prc" id="slitkiBal"></div>
+            </div>
+            <div>
+              <input id="convAmt" type="number" min="1" placeholder="Слитков">
+              <button class="btn small" onclick="convertSlitki()">🪙 Обменять</button>
+            </div>
+          </div>
           <h3 class="ll">🎨 Фоны никнейма</h3>
           <div class="lvlinfo">Купи фон и одень его на свой ник в профиле — облачко позади ника будет видно везде, где отображается твой ник. Ник остаётся белым. Красный — по <b>супер-скидке</b>: вместо 1 000 000 всего <b>500 500 500</b> в-баксов!</div>
           <div id="bgShopList"></div>
@@ -979,7 +1028,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             <button class="btn" id="bexBtnList" onclick="bexShow('list')">🤝 Обмены</button>
           </div>
           <div class="bex-part" id="bex-create">
-            <div class="lvlinfo">Собери обмен: <b>[Предмет / скин / NFT / в-баксы] на [Предмет / скин / NFT / в-баксы]</b>. <b>Скины и NFT обмениваются только здесь!</b> Прямо продать их нельзя — только поменять на что-то у другого игрока. Каждый успешный обмен прибавляет +1 к счётчику обменов в профиле обоим игрокам.</div>
+            <div class="lvlinfo">Собери обмен: <b>[Предмет / скин / NFT / в-баксы] на [Предмет / скин / NFT / в-баксы]</b>. Скины «Золотой эры» и обычные скины обмениваются здесь! Каждый успешный обмен прибавляет +1 к счётчику обменов в профиле обоим игрокам.</div>
             <div class="bex-side">
               <div class="side-t">🎁 Ты отдаёшь:</div>
               <select id="bexGiveType" onchange="bexTypeChange('Give')">
@@ -1069,7 +1118,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
               <div class="wheel-view" id="wheelViewSkin"><div class="needle"></div><div class="strip" id="stripSkin"></div></div>
             </div>
           </div>
-          <p style="margin-top:12px;font-size:13px;color:#8a6a1f">Скины попадают в инвентарь. Продать их нельзя — можно отметить в профиле или обменять на бирже!</p>
+          <p style="margin-top:12px;font-size:13px;color:#8a6a1f">Скины попадают в инвентарь. Их можно отметить в профиле, продать за в-баксы (с двойным подтверждением) или обменять на бирже!</p>
         </section>
 
         <section class="tab" id="tab-nft">
@@ -1097,7 +1146,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             </div>
             <div class="info">
               <div class="nm">💠 Tab F</div>
-              <div class="rt"><span class="rtag" background:#7c4dff>Мифическая</span></div>
+              <div class="rt"><span class="rtag" style="background:#7c4dff">Мифическая</span></div>
               <div class="prc" id="tabfPrice"></div>
               <div class="ds">Мифическая NFT! Никакого таймера — <b>Tab F продаётся всегда</b>. Нельзя продать за в-баксы — только обменять на бирже. Самая дорогая NFT игры!</div>
               <div id="tabfAction"></div>
@@ -1127,7 +1176,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
             <b>Команды:</b><br>
             <code>/выдать 1000 в-баксов Ник</code> — начислить в-баксы<br>
             <code>/выдать Кратос Ник</code> — выдать предмет или скин<br>
-            <code>/выдать Корона Ник</code> — выдать предмет или скин (корона тоже тут)<br>
+            <code>/выдать Золотой Мидас Ник</code> — выдать скин «Золотой эры»<br>
             <code>/выдать NFT Ник</code> — выдать NFT V-Bucks<br>
             <code>/выдать NFT Token Ник</code> — выдать NFT Token (мимо таймера, без оплаты)<br>
             <code>/выдать NFT Tab F Ник</code> — выдать мифическую Tab F<br>
@@ -1187,7 +1236,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
   <div class="panel">
     <h3>✨ Изменить звание</h3>
     <input id="rankInput" maxlength="18" placeholder="Твоё звание, до 18 символов">
-    <div class="rnk-note">Новая надпись заменит звание <b>везде</b>: в шапке, профиле, ленте активностей, на бирже и в комнатах «Проводов». Значок 🏅 сохранится. Пустое поле — вернуть обычное звание.</div>
+    <div class="rnk-note">Новая надпись заменит звание <b>везде</b>: в шапке, профиле, ленте активностей, на бирже и в комнатах игр. Значок 🏅 сохранится. Пустое поле — вернуть обычное звание.</div>
     <div style="display:flex;gap:10px;justify-content:center">
       <button class="btn small" onclick="saveRank()">✔ Сохранить</button>
       <button class="btn small" onclick="closeRankEditor()">Отмена</button>
@@ -1198,7 +1247,7 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
 <div id="hkPanel" onclick="if(event.target===this)closeHk()">
   <div class="panel">
     <h3>⌨️ Настройка клавиш</h3>
-    <div class="lvlinfo">Доступно только на компьютерах. Назначь клавишу (или две) действию — и оно сработает с любого места сайта. <b>Галочка «Автоклавиша»</b>: пока держишь назначенную клавишу, действие повторяется — как будто быстро клацаешь левой кнопкой мыши. Чтобы назначить, нажми на кнопку слота и нажми нужную клавишу. <b>Esc — отмена.</b> Клавиши привязываются к физической кнопке: русская или английская раскладка — не важно. Набор текста в полях клавиши не перехватывает.</div>
+    <div class="lvlinfo">Доступно только на компьютерах. Назначь клавишу (или две) действию — и оно сработает с любого места сайта. <b>Галочка «Автоклавиша»</b>: пока держишь назначенную клавишу, действие повторяется. Чтобы назначить, нажми на кнопку слота и нажми нужную клавишу. <b>Esc — отмена.</b> Клавиши привязываются к физической кнопке: раскладка не важна.</div>
     <div id="hkList"></div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
       <button class="btn small" onclick="resetHk()">↺ Сбросить всё</button>
@@ -1221,9 +1270,9 @@ table.rew tr.imp{background:linear-gradient(90deg,#ffe4f2,#ffb3d9);font-weight:b
   <div class="nh">нажми, чтобы закрыть</div>
 </div>
 <script>
-var RAR={none:{n:'—',c:'#8a8a8a'},common:{n:'Обычная',c:'#7ec850'},uncommon:{n:'Необычная',c:'#3fa34d'},rare:{n:'Редкая',c:'#3d7bfa'},epic:{n:'Эпическая',c:'#a44bfa'},legendary:{n:'Легендарная',c:'#ffa02e'},secret:{n:'Секретная',c:'#b0265a'},impossible:{n:'Невозможно',c:'#c79a00'},imsecret:{n:'Невозможно-Секретная',c:'#d40078'},mythic:{n:'Мифическая',c:'#7c4dff'}};
+var RAR={none:{n:'—',c:'#8a8a8a'},common:{n:'Обычная',c:'#7ec850'},uncommon:{n:'Необычная',c:'#3fa34d'},rare:{n:'Редкая',c:'#3d7bfa'},epic:{n:'Эпическая',c:'#a44bfa'},legendary:{n:'Легендарная',c:'#ffa02e'},secret:{n:'Секретная',c:'#b0265a'},impossible:{n:'Невозможно',c:'#c79a00'},imsecret:{n:'Невозможно-Секретная',c:'#d40078'},mythic:{n:'Мифическая',c:'#7c4dff'},gold:{n:'Золотая',c:'#c9a227'}};
 
-/* ===== ФОНЫ НИКНЕЙМА: ДАННЫЕ (ник белый, облачко позади) ===== */
+/* ===== ФОНЫ НИКНЕЙМА: ДАННЫЕ ===== */
 var NIC_BGS=[
 {id:'bg_black', name:'Чёрный (админ)',    c:'#1a1a1a', price:0,         admin:true},
 {id:'bg_gray',  name:'Серый',             c:'#8a8a8a', price:1500},
@@ -1277,7 +1326,32 @@ var ITEMS=[
 {id:'sk_ogurets',name:'Огурец',r:'rare',v:1200,w:5,noSell:true,e:'🥒',imgs:['sk_ogurets','ogurets']},
 {id:'sk_godzilla',name:'ГОДЗИЛЛА',r:'secret',v:6666,w:1.5,noSell:true,e:'🦖',imgs:['sk_godzilla','godzilla']},
 {id:'sk_robo',name:'Робо мишка',r:'rare',v:1500,w:4,noSell:true,e:'🧸',imgs:['sk_robo','robo_bear']},
-{id:'sk_banana',name:'Золотой Банан',r:'secret',v:2500000,w:0.05,noSell:true,e:'🍌',imgs:['sk_banana','golden_banana']}
+{id:'sk_banana',name:'Золотой Банан',r:'secret',v:2500000,w:0.05,noSell:true,e:'🍌',imgs:['sk_banana','golden_banana']},
+{id:'ge_gromila',name:'Громила',r:'common',v:75000,w:10,skin:true,geOnly:true,e:'🪨',imgs:['gromila']},
+{id:'ge_gromila_teni',name:'Громила Тени',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'🌑',imgs:['gromila_teni']},
+{id:'ge_gromila_prizrak',name:'Громила Призрак',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'👻',imgs:['gromila_prizrak']},
+{id:'ge_gold_gromila',name:'Золотой Громила',r:'gold',v:2500000,w:0.2,skin:true,geOnly:true,e:'🟨',imgs:['gold_gromila']},
+{id:'ge_banan_teni',name:'Банан Тени',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'🍌',imgs:['banan_teni']},
+{id:'ge_banan_agent',name:'Агент Банан',r:'common',v:75000,w:10,skin:true,geOnly:true,e:'🕵️',imgs:['banan_agent']},
+{id:'ge_banan_prizrak',name:'Банан Призрак',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'👻',imgs:['banan_prizrak']},
+{id:'ge_tnt',name:'TNT',r:'common',v:75000,w:10,skin:true,geOnly:true,e:'🧨',imgs:['tnt']},
+{id:'ge_tnt_teni',name:'TNT Тени',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'🌑',imgs:['tnt_teni']},
+{id:'ge_tnt_prizrak',name:'TNT Призрак',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'👻',imgs:['tnt_prizrak']},
+{id:'ge_gold_tnt',name:'Золотая TNT',r:'gold',v:2500000,w:0.2,skin:true,geOnly:true,e:'🟨',imgs:['gold_tnt']},
+{id:'ge_meow',name:'Мяус',r:'common',v:75000,w:10,skin:true,geOnly:true,e:'🐱',imgs:['meow']},
+{id:'ge_meow_teni',name:'Мяус Тени',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'🌑',imgs:['meow_teni']},
+{id:'ge_meow_prizrak',name:'Мяус Призрак',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'👻',imgs:['meow_prizrak']},
+{id:'ge_gold_meow',name:'Золотой Мяус',r:'gold',v:5000000,w:0.15,skin:true,geOnly:true,e:'🟨',imgs:['gold_meow']},
+{id:'ge_skye',name:'Скай',r:'common',v:75000,w:10,skin:true,geOnly:true,e:'🪂',imgs:['skye']},
+{id:'ge_skye_teni',name:'Скай Тени',r:'uncommon',v:80000,w:6,skin:true,geOnly:true,e:'🌑',imgs:['skye_teni']},
+{id:'ge_osen_skye',name:'Осень-Скай',r:'secret',v:1000000,w:0.6,skin:true,geOnly:true,e:'🍂',imgs:['osen_skye']},
+{id:'ge_gold_skye',name:'Золотая Скай',r:'gold',v:5000000,w:0.15,skin:true,geOnly:true,e:'🟨',imgs:['gold_skye']},
+{id:'ge_midas',name:'Мидас',r:'legendary',v:1000000,w:0.5,skin:true,geOnly:true,e:'🤑',imgs:['midas']},
+{id:'ge_midas_teni',name:'Мидас Тени',r:'secret',v:5000000,w:0.3,skin:true,geOnly:true,e:'🌑',imgs:['midas_teni']},
+{id:'ge_midas_prizrak',name:'Мидас Призрак',r:'secret',v:5000000,w:0.3,skin:true,geOnly:true,e:'👻',imgs:['midas_prizrak']},
+{id:'ge_gold_midas',name:'Золотой Мидас',r:'gold',v:10000000,w:0.1,skin:true,geOnly:true,e:'🟨',imgs:['gold_midas']},
+{id:'ge_king',name:'Король Золота',r:'gold',v:1000000,w:0.3,skin:true,geOnly:true,e:'👑',imgs:['king']},
+{id:'ge_koroleva',name:'Королева',r:'gold',v:10000000,w:0.1,skin:true,geOnly:true,e:'👸',imgs:['koroleva']}
 ];
 var ICE_WHEEL=[
 {id:'empty',w:20},
@@ -1295,6 +1369,16 @@ var LAMA_WHEEL=[
 var SKIN_WHEEL=[
 {id:'empty',w:40},{id:'sk_ogurets',w:5},{id:'sk_summer',w:5},{id:'sk_robo',w:4},{id:'sk_lucha',w:3},
 {id:'sk_godzilla',w:1.5},{id:'sk_travis',w:1},{id:'sk_banana',w:0.05},{id:'sk_kratos',w:0.03}
+];
+var GE_WHEEL=[
+{id:'ge_gromila',w:10},{id:'ge_gromila_teni',w:6},{id:'ge_gromila_prizrak',w:6},{id:'ge_gold_gromila',w:0.2},
+{id:'ge_banan_teni',w:6},{id:'ge_banan_agent',w:10},{id:'ge_banan_prizrak',w:6},
+{id:'ge_tnt',w:10},{id:'ge_tnt_teni',w:6},{id:'ge_tnt_prizrak',w:6},{id:'ge_gold_tnt',w:0.2},
+{id:'ge_meow',w:10},{id:'ge_meow_teni',w:6},{id:'ge_meow_prizrak',w:6},{id:'ge_gold_meow',w:0.15},
+{id:'ge_skye',w:10},{id:'ge_skye_teni',w:6},{id:'ge_osen_skye',w:0.6},{id:'ge_gold_skye',w:0.15},
+{id:'ge_midas',w:0.5},{id:'ge_midas_teni',w:0.3},{id:'ge_midas_prizrak',w:0.3},{id:'ge_gold_midas',w:0.1},
+{id:'ge_king',w:0.3},{id:'ge_koroleva',w:0.1},
+{id:'sk_banana',w:0.8}
 ];
 var NFTS=[
 {id:'nft_vbucks',name:'NFT V-Bucks',r:'rare',v:1488,e:'🪙',imgs:['vbucks_nft','nft_vbucks','nft']},
@@ -1320,6 +1404,10 @@ var EXTRA=[
 {key:'skin_chest_open',names:['skin_chest_open','skin_chest_opened','сундук_скинов_открытый']},
 {key:'hunt_chest',names:['hunt_chest','охотничий_сундук']},
 {key:'hunt_chest_open',names:['hunt_chest_open','охотничий_сундук_открытый']},
+{key:'ge_chest',names:['gold_chest']},
+{key:'ge_fon',names:['gold_fon']},
+{key:'ge_sten',names:['gold_stens']},
+{key:'slitki',names:['slitki']},
 {key:'vbucks',names:['vbucks','вбакс']},
 {key:'airdrop',names:['airdrop','аирдроп']},
 {key:'lama_chest',names:['lama','lama_chest','лама']},
@@ -1331,9 +1419,10 @@ var EXTRA=[
 {key:'tr_token',names:['token']},
 {key:'tr_dyh',names:['dyh','duh','дух']}
 ];
-var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','jfif','jfif.png','avif','bmp'];
+var EXT=['png','png.png','jpg','jpg.png','jpeg','jpeg.png','webp','webp.png','gif','gif.png','PNG','JPG','GIF','jfif','jfif.png','avif','bmp'];
 var AUTO_PRICE=15000, SAFE_PRICE=7500, SAFE_MAX=50, BEX_MAX_ACTIVE=5;
 var LAMA_SPIN_PRICE=1500, ICE_SPIN_PRICE=5500, SKIN_SPIN_PRICE=7000, HUNT_SPIN_PRICE=5000;
+var GE_SPIN_PRICE=1000, SLITKI_RATE=100;
 var CROWN_ODDS=500000;
 var AIR_MAX_HP=500, AIR_HIT=100, AIR_FALL=13000;
 var GM_MIN_BET=100, GM_ROLL1=2400, GM_TIME=13, GM_ROLL2=2000;
@@ -1364,6 +1453,7 @@ function displayRank(m){
   return rankFor(m?m.opened||0:0);
 }
 function isCustomRank(m){return !!(m&&m.customRank&&String(m.customRank).length);}
+function isSkinItem(it){return !!(it&&(it.noSell||it.skin));}
 
 var FB_CFG={apiKey:'AIzaSyBdaJ6qWlB7bvduVGRJjaxhV5jOEjUiW0o',authDomain:'token-play-7c880.firebaseapp.com',databaseURL:'https://token-play-7c880-default-rtdb.firebaseio.com'};
 var fbDB=null;
@@ -1392,7 +1482,7 @@ function cloudWatchOwn(nick){
     });
   }catch(e){}
 }
-var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','gmWins','gmLosses','avatar','best','ownedBgs','nickbg','customRank','nftShow'];
+var SYNC_KEYS=['bal','xp','opened','lamaOpened','skinOpened','huntOpened','geOpened','freeSkinChests','msAwd','trades','inv','safe','own','nfts','hist','daily','inviteDone','tgDone','gmWins','gmLosses','avatar','best','ownedBgs','nickbg','customRank','nftShow','slitki'];
 function profileSignature(o){var c=o||{},out={};SYNC_KEYS.forEach(function(k){out[k]=c[k]!==undefined?c[k]:null;});return JSON.stringify(out);}
 function applyCloudProfile(nick,c){
   var u=getUsers(),m=u[nick];
@@ -1400,13 +1490,14 @@ function applyCloudProfile(nick,c){
   if(profileSignature(c)===profileSignature(m))return;
   var applied=[];
   SYNC_KEYS.forEach(function(k){
-    if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(m[k])){m[k]=c[k];if(k==='bal'||k==='xp'||k==='freeSkinChests'||k==='trades')applied.push(k);}
+    if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(m[k])){m[k]=c[k];if(k==='bal'||k==='xp'||k==='freeSkinChests'||k==='trades'||k==='slitki')applied.push(k);}
   });
   try{localStorage.setItem('fts_users',JSON.stringify(u));}catch(e){}
   if(applied.length){
     var txt=[];
     if(applied.indexOf('bal')>=0)txt.push('💰 баланс: '+fmt(m.bal));
     if(applied.indexOf('xp')>=0)txt.push('⭐ XP: '+fmt(m.xp));
+    if(applied.indexOf('slitki')>=0)txt.push('🪙 слитки: '+fmt(m.slitki||0));
     if(applied.indexOf('freeSkinChests')>=0)txt.push('🎭 сундуков скинов: '+(m.freeSkinChests||0));
     if(applied.indexOf('trades')>=0)txt.push('🔁 обменов: '+fmt(m.trades||0));
     coinSnd();
@@ -1422,11 +1513,11 @@ function applyCloudProfile(nick,c){
   renderAll();
 }
 
-var resolved={}, vbURL=null, nftGif={}, cur=null, spinning={gold:false,ice:false,lama:false,skin:false,hunt:false}, curTab='wheel';
+var resolved={}, vbURL=null, nftGif={}, cur=null, spinning={gold:false,ice:false,lama:false,skin:false,hunt:false,ge:false}, curTab='wheel';
 var STEP=122, spinDur=4200;
 var air={running:false,hp:AIR_MAX_HP,start:0,raf:null};
 
-/* ===== ПРОФИЛИ И ССЫЛКИ-ПРИГЛАВЛЕНИЯ ===== */
+/* ===== ПРОФИЛИ И ССЫЛКИ-ПРИГЛАШЕНИЯ ===== */
 var profileView=null;
 var NICKS=[];
 function nickIdx(n){
@@ -1501,7 +1592,7 @@ function updateAdBanner(){
   if(has){b.classList.add('done');}else{b.classList.remove('done');}
 }
 
-/* ===== РЕДАКТОР ЗВАНИЯ (уровень 9999) ===== */
+/* ===== РЕДАКТОР ЗВАНИЯ ===== */
 function canCustomRank(){var m=me();return !!m&&levelFor(m.xp||0)>=9999;}
 function showRankBtn(){var b=document.getElementById('btnRank');if(b)b.style.display=canCustomRank()?'':'none';}
 function openRankEditor(){
@@ -1580,7 +1671,7 @@ function admStats(nick){
   var bgT=bg?bgById(bg).name:'нет';
   var rnk=isCustomRank(m)?'«'+m.customRank+'» (своё)':'«'+rankFor(m.opened||0)+'»';
   var online=m.lastSeen&&(Date.now()-m.lastSeen<120000);
-  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · ⭐ ур. '+levelFor(m.xp||0)+' · 🏅 '+rnk+' · 🎁 сундуков: '+fmt(m.opened||0)+' · 🏹 охотничьих: '+fmt(m.huntOpened||0)+' · 🔁 обменов: '+fmt(m.trades||0)+' · 🎭 бесплатных прокрутов: '+(m.freeSkinChests||0)+' · 🖼️ NFT: '+nft+' · 🪙 Token: '+tok+' · 💠 Tab F: '+tf+' · 🎨 фон ника: '+bgT;
+  el.innerHTML='<b>'+nick+'</b> '+(online?'<span class="adm-on">● в сети</span>':'<span class="adm-off">○ не в сети</span>')+' · 💰 '+fmt(m.bal||0)+' в-баксов · 🪙 '+fmt(m.slitki||0)+' слитков · ⭐ ур. '+levelFor(m.xp||0)+' · 🏅 '+rnk+' · 🎁 сундуков: '+fmt(m.opened||0)+' · 👑 золотых: '+fmt(m.geOpened||0)+' · 🔁 обменов: '+fmt(m.trades||0)+' · 🎭 бесплатных прокрутов: '+(m.freeSkinChests||0)+' · 🖼️ NFT: '+nft+' · 🪙 Token: '+tok+' · 💠 Tab F: '+tf+' · 🎨 фон ника: '+bgT;
 }
 function admError(msg){
   var el=document.getElementById('admInfo');if(el)el.innerHTML='<span class="adm-err">'+msg+'</span>';
@@ -1605,6 +1696,16 @@ function admExec(){
     if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
     admMutate(nick,function(x){x.freeSkinChests=(x.freeSkinChests||0)+ch;});
     buySnd();toast('🎭 '+nick+': +'+ch+' бесплатных сундуков скинов!');admStats(nick);return;
+  }
+  var sm=rest.match(/^([\d\s.,]+?)\s*(?:слитков|слитка|слиток)\s+(.+)$/i);
+  if(sm){
+    var sl=parseInt(sm[1].replace(/[\s.,]/g,''),10);
+    if(!sl||sl<=0){admError('Укажи количество слитков.');return;}
+    nick=resolveNick(sm[2]);
+    if(!nick){admError('Игрок не найден: «'+sm[2]+'»');return;}
+    if(nick.indexOf('AMBIG:')===0){admError('Уточни ник: совпадают '+nick.slice(6));return;}
+    admMutate(nick,function(x){x.slitki=(x.slitki||0)+sl;});
+    coinSnd();toast('🪙 '+nick+': +'+fmt(sl)+' слитков!');admStats(nick);return;
   }
   var m;
   m=rest.match(/^(?:NFT|nft)\s+(.+)$/i);
@@ -1692,7 +1793,7 @@ function bexShow(part){
 function fillItemSelect(id){
   var sel=document.getElementById(id);if(!sel)return;
   var h='<option value="">— выбери предмет или скин —</option>';
-  ITEMS.forEach(function(it){if(it.id!=='empty')h+='<option value="'+it.id+'">'+(it.noSell?'🎭 ':'')+it.e+' '+it.name+'</option>';});
+  ITEMS.forEach(function(it){if(it.id!=='empty')h+='<option value="'+it.id+'">'+(isSkinItem(it)?'🎭 ':'')+it.e+' '+it.name+'</option>';});
   sel.innerHTML=h;
 }
 function fillNftSelect(id){
@@ -1730,7 +1831,7 @@ function giveDesc(g){
     return nftTag(n)+' <b>'+(n?n.name:'NFT')+'</b>';
   }
   var it=itemById(g.id);
-  var sk=it&&it.noSell?' <span class="rtag" style="background:#8a2be2">🎭 скин · только обмен</span>':'';
+  var sk=isSkinItem(it)?' <span class="rtag" style="background:#8a2be2">🎭 скин</span>':'';
   return imgTag(it)+' <b>'+it.name+'</b>'+sk;
 }
 function hasAsset(p,g){
@@ -1838,15 +1939,14 @@ function setGameLock(on){
 
 /* ===== ИГРА: ДОВЕРИЕ =====
    2–4 игрока, ставка. Хост стартует, когда все вошли.
-   Раунд: главный предмет — ТОЛЬКО куб, в-бакс или токен (Дух главным
-   НЕ бывает). У каждого 5 карт: куб, в-бакс, токен, изредка Дух.
-   Дух в руке считается любым главным предметом (козырь).
-   Кид 1–3 карты с заявлением «N — главный предмет». Брошенные карты
-   сразу уходят из руки при решении. Ход после броска сразу переходит
-   следующему игроку — он решает: «Проверить» или «Пропустить».
-   Проверка: есть хоть один не главный — вылетает кидавший;
-   все главные — вылетает проверяющий. Вылетевший — наблюдатель.
-   После каждого вылета — новый раунд. Последний живой забирает банк. */
+   Раунд: главный предмет — ТОЛЬКО куб, в-бакс или токен (Дух главным НЕ бывает).
+   У каждого 5 карт. Дух в руке — козырь: считается любым главным.
+   Кид 1–3 карты, заявление «N — главный предмет». Ход сразу уходит следующему.
+   Следующий решает: «Проверить» или «Пропустить». Первое заявление 1-го раунда
+   проверить нельзя (lockCheck). Брошенные карты уходят из руки при решении.
+   Проверка: есть не главный — вылетает кидавший; все главные — вылетает проверяющий.
+   Проверять может ЛЮБОЙ ходящий (включая хоста), кроме кидавшего, кроме 1-го заявления 1-го раунда.
+   Вылетевший — наблюдатель. После вылета — новый раунд. Последний живой забирает банк. */
 var TRUST_ITEMS=[
 {id:'kyb',name:'Куб',e:'🧊',imgKey:'tr_kyb'},
 {id:'vb', name:'В-бакс',e:'🪙',imgKey:'tr_vbucks'},
@@ -1915,7 +2015,7 @@ function trustCreateRoom(){
   if(size<2)size=2;
   if(size>TRUST_MAX_PLAYERS)size=TRUST_MAX_PLAYERS;
   m.bal-=b;saveMe(m);
-  var r={host:cur,size:size,bet:b,created:nowSrv(),status:'waiting',players:[{nick:cur,hand:[],out:false,thrown:null}],log:[],mainItem:null,round:0,turnNick:null,claim:null};
+  var r={host:cur,size:size,bet:b,created:nowSrv(),status:'waiting',players:[{nick:cur,hand:[],out:false,thrown:null}],log:[],mainItem:null,round:0,turnNick:null,claim:null,lockCheck:false};
   if(fbDB){
     var k;
     try{k=fbDB.ref('trustRooms').push().key;}catch(e){k='t'+Date.now();}
@@ -1974,6 +2074,7 @@ function trustStart(){
   if(r.players.length!==r.size){toast('Нужно ровно '+r.size+' игроков — сейчас в комнате '+r.players.length+'.');sadTune();return;}
   r.status='playing';
   trustBeginRound(r,true);
+  r.lockCheck=true;
   r.turnNick=cur;
   trustWriteRoom(trust.cur,r);
   buySnd();toast('🎲 Игра началась! Главный предмет: '+trustMainName(r.mainItem));
@@ -1997,6 +2098,7 @@ function trustBeginRound(r,announce){
   var alive=r.players.filter(function(p){return !p.out;});
   r.log.push('Живых: '+alive.length);
   r.claim=null;
+  r.lockCheck=true;
 }
 function trustIsMain(id,main){return id==='dyh'||id===main;}
 function trustAlive(r){return r.players.filter(function(p){return !p.out;});}
@@ -2042,7 +2144,6 @@ function trustThrow(){
   trust.sel=[];
   renderTrust();
 }
-/* Брошенные карты уходят из руки кидавшего */
 function resolveTrustClaim(r){
   if(!r.claim)return;
   var tj=r.players.filter(function(p){return p.nick===r.claim.by;})[0];
@@ -2052,12 +2153,14 @@ function resolveTrustClaim(r){
     tj.thrown=null;
   }
   r.claim=null;
+  r.lockCheck=false;
 }
 function trustCheck(){
   var r=trust.cur?trust.rooms[trust.cur]:null;
   if(!r||r.status!=='playing')return;
   if(!r.claim){toast('Проверять нечего — заявлений нет.');sadTune();return;}
-  if(r.turnNick!==cur){toast('Проверить может только следующий игрок!');sadTune();return;}
+  if(r.turnNick!==cur){toast('Проверить может только игрок, чей сейчас ход!');sadTune();return;}
+  if(r.lockCheck){toast('🔒 Первое заявление 1-го раунда проверить нельзя — только пропустить!');sadTune();return;}
   if(r.claim.by===cur){toast('Нельзя проверить самого себя!');sadTune();return;}
   var tj=r.players.filter(function(p){return p.nick===r.claim.by;})[0];
   if(!tj||!tj.thrown){toast('Кидавший игрок не найден.');sadTune();return;}
@@ -2081,7 +2184,6 @@ function trustSkipCheck(){
   trustWriteRoom(trust.cur,r);
   renderTrust();
 }
-/* Ход пропускается, если рука пуста */
 function trustPassTurn(){
   var r=trust.cur?trust.rooms[trust.cur]:null;
   if(!r||r.status!=='playing')return;
@@ -2192,7 +2294,7 @@ function renderTrustStage(r){
   var ph='';
   r.players.forEach(function(p){
     var cls='tplayer'+(p.nick===r.turnNick?' turn':'')+(p.out?' out':'');
-    var st=p.out?'☠️ наблюдатель':(p.nick===r.turnNick?(r.claim&&r.claim.by!==p.nick?'решает проверку':(r.claim?'ход':'ход')):(r.claim&&r.claim.by===p.nick?'кинул…':'ждёт'));
+    var st=p.out?'☠️ наблюдатель':(p.nick===r.turnNick?'ход':(r.claim&&r.claim.by===p.nick?'кинул…':'ждёт'));
     ph+='<div class="'+cls+'"><span>'+nickHTML(p.nick)+'</span><span class="tps">'+st+'</span></div>';
   });
   pls.innerHTML=ph;
@@ -2208,8 +2310,9 @@ function renderTrustStage(r){
             ah+='<button class="btn" onclick="trustPassTurn()">⏭ Пропустить ход (рука пуста)</button>';
           }
         }else if(r.claim.by!==cur){
-          ah+='<button class="btn" style="background:linear-gradient(180deg,#ff7a9a,#c62a4a);color:#fff" onclick="trustCheck()">🕵️ Проверить</button>';
+          if(!r.lockCheck)ah+='<button class="btn" style="background:linear-gradient(180deg,#ff7a9a,#c62a4a);color:#fff" onclick="trustCheck()">🕵️ Проверить</button>';
           ah+='<button class="btn" onclick="trustSkipCheck()">🤫 Пропустить</button>';
+          if(r.lockCheck)ah+='<span class="bex-note">🔒 Первое заявление 1-го раунда не проверяется.</span>';
         }else{
           ah+='<span class="bex-note">Ждём: '+nickHTML(trustNextAfter(r,cur)||'—')+' решает — проверить или пропустить.</span>';
         }
@@ -2508,12 +2611,8 @@ function gmFinish(won,n,ref){
   },1600);
 }
 
-/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА =====
-   Выбор игрока хранится под ключами pk1/pk2 (НЕ pk_1/pk_2!) */
+/* ===== ИГРА 2: СИНИЙ И КРАСНЫЙ ПРОВОДА ===== */
 var wire={rooms:{},cur:null,botT1:null,botT2:null,writeOK:true};
-
-/* Точное время: синхронизируемся с сервером Firebase.
-   Часы телефона, сбитые на минуту, больше не ломают таймеры комнат. */
 var srvOffset=0;
 function initWireTime(){
   if(!fbDB)return;
@@ -2522,8 +2621,6 @@ function initWireTime(){
   }catch(e){}
 }
 function nowSrv(){return Date.now()+(fbDB?srvOffset:0);}
-
-/* Запись комнаты: локально сразу, в облако — с проверкой отказа */
 function writeRoom(k,r){
   wire.rooms[k]=r;
   if(fbDB){
@@ -2539,7 +2636,6 @@ function writeRoom(k,r){
   }
   renderWire();
 }
-/* Наблюдение за облаком: если чтение запрещено — сообщаем */
 function watchWireRooms(){
   if(!fbDB)return;
   try{
@@ -2555,8 +2651,6 @@ function watchWireRooms(){
   }catch(e){}
 }
 function wireChip(v){var el=document.getElementById('wireBet');if(el)el.value=v;}
-
-/* Бот: подключается, если облако недоступно */
 function botJoin(k){
   var r=wire.rooms[k];
   if(!r||r.status!=='waiting'||r.botPlanned)return;
@@ -2577,7 +2671,6 @@ function botJoin(k){
     },1800+Math.floor(Math.random()*2200));
   },1500+Math.floor(Math.random()*1500));
 }
-
 function wireCreateRoom(){
   if(!cur)return;
   if(wire.cur){toast('Ты уже в комнате!');sadTune();return;}
@@ -2654,7 +2747,7 @@ function wireCheckDone(r,k){
   wirePayout(r,k,winner);
 }
 function wirePayout(r,k,winner){
-  if(r.status==='done')return;                      /* выплата только один раз! */
+  if(r.status==='done')return;
   var loser=winner===r.p1?r.p2:r.p1;
   r.status='done';r.winner=winner;
   writeRoom(k,r);
@@ -2766,8 +2859,6 @@ function renderWireStage(r){
     cap.textContent='Раунд завершён.';
   }
 }
-/* Таймеры комнат (время серверное!): истёкший вход — возврат ставки,
-   истёкший выбор — победа выбравшему. Решает только хост. */
 setInterval(function(){
   if(!cur)return;
   Object.keys(wire.rooms||{}).forEach(function(k){
@@ -2815,6 +2906,11 @@ setInterval(function(){
   });
 },1000);
 initWireTime();
+<div id="app">
+  <!-- ПРОДОЛЖЕНИЕ РАЗМЕТКИ -->
+</div>
+
+<script>
 /* ===== ЗАГРУЗКА КАРТИНОК ===== */
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
 function tryLoad(list){return new Promise(function(res){var i=0;(function next(){if(i>=list.length)return res(null);var im=new Image();im.onload=function(){res(list[i]);};im.onerror=function(){i++;next();};im.src=list[i];})();});}
@@ -2825,6 +2921,7 @@ function rebuildStrips(){
   buildStrip(document.getElementById('stripLama'),wheelList('lama').map(function(x){return x.item;}));
   buildStrip(document.getElementById('stripSkin'),wheelList('skin').map(function(x){return x.item;}));
   buildStrip(document.getElementById('stripHunt'),wheelList('hunt').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripGe'),wheelList('ge').map(function(x){return x.item;}));
   recenterAll();
 }
 
@@ -2843,12 +2940,14 @@ function preload(){
   EXTRA.forEach(function(x){
     var list=[];
     x.names.forEach(function(n){list=list.concat(pathsOf(n));});
-    jobs.push(tryLoad(list).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}try{buildGoldenEra();}catch(e){}}));
+    jobs.push(tryLoad(list).then(function(u){resolved[x.key]=u;if(x.key==='vbucks')vbURL=u;try{applyChestImgs();}catch(e){}try{applyAirdropImg();}catch(e){}try{buildGoldenEra();}catch(e){}try{setupGeChest();}catch(e){}try{setupGeStyle();}catch(e){}}));
   });
   Promise.all(jobs).then(function(){
     try{applyChestImgs();}catch(e){}
     try{applyAirdropImg();}catch(e){}
     try{buildGoldenEra();}catch(e){}
+    try{setupGeChest();}catch(e){}
+    try{setupGeStyle();}catch(e){}
     try{rebuildStrips();}catch(e){}
     try{renderTgAd();}catch(e){}
     try{renderWire();}catch(e){}
@@ -2888,6 +2987,8 @@ function enableBtns(){
   document.getElementById('lamaBtn').disabled=false;
   document.getElementById('skinBtn').disabled=false;
   document.getElementById('huntBtn').disabled=false;
+  var gb=document.getElementById('geBtn');
+  if(gb)gb.disabled=false;
   document.getElementById('iceBtn').disabled=(new Date()>=DEADLINE);
 }
 function vbIcon(){return vbURL?'<img class="vbic" src="'+vbURL+'">':'<span class="vbe">🪙</span>';}
@@ -2896,7 +2997,7 @@ function nftTag(n){return (n&&nftGif[n.id])?'<img src="'+nftGif[n.id]+'">':'<spa
 function fmt(n){return n.toLocaleString('ru-RU');}
 
 /* ===== РЕВИЛ РЕДКИХ ПРЕДМЕТОВ ===== */
-function isRareReveal(r){return r==='secret'||r==='impossible'||r==='imsecret';}
+function isRareReveal(r){return r==='secret'||r==='impossible'||r==='imsecret'||r==='gold';}
 function startRevealFocus(){document.body.classList.add('revealing');}
 function endRevealFocus(){document.body.classList.remove('revealing');}
 var revealPending=false;
@@ -2932,7 +3033,81 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&document.getElementById('revealItem').classList.contains('show'))closeReveal();
 });
 
-/* ===== ЗОЛОТАЯ ЭРА ===== */
+/* ===== ЗОЛОТАЯ ЭРА: СУНДУК-GIF, СЛИТКИ, КОНВЕРТЕР ===== */
+function setupGeChest(){
+  var cv=document.getElementById('geChestCanvas');
+  var img=document.getElementById('geChestImg');
+  if(!cv||!img)return;
+  var u=resolved['ge_chest'];
+  if(!u)return;
+  var im=new Image();
+  im.onload=function(){
+    try{
+      cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+      cv.getContext('2d').drawImage(im,0,0);
+      cv.style.display='block';
+      img.style.display='none';
+      var ge2=document.getElementById('geEmoji');
+      if(ge2)ge2.style.display='none';
+    }catch(e){
+      img.src=u;img.style.display='block';
+      var ge3=document.getElementById('geEmoji');
+      if(ge3)ge3.style.display='none';
+    }
+  };
+  im.src=u;
+}
+function doGeShake(){
+  var cv=document.getElementById('geChestCanvas');
+  var img=document.getElementById('geChestImg');
+  var u=resolved['ge_chest'];
+  if(cv)cv.style.display='none';
+  if(img&&u){img.src=u;img.style.display='block';}
+  var box=document.getElementById('geBox');
+  if(box)box.className='chest-box shake';
+  setTimeout(function(){if(box)box.className='chest-box';},850);
+}
+function closeGeChest(){
+  var cv=document.getElementById('geChestCanvas');
+  var img=document.getElementById('geChestImg');
+  if(cv&&cv.width)cv.style.display='block';
+  if(img)img.style.display='none';
+}
+function setupGeStyle(){
+  var card=document.getElementById('geCard');
+  if(card&&resolved['ge_sten'])card.style.backgroundImage='url("'+resolved['ge_sten']+'")';
+  var wv=document.getElementById('wheelViewGe');
+  if(wv&&resolved['ge_fon'])wv.style.backgroundImage='url("'+resolved['ge_fon']+'")';
+}
+function renderGe(){
+  var bal=document.getElementById('geSlBal');
+  if(bal)bal.innerHTML=(resolved['slitki']?'<img src="'+resolved['slitki']+'" alt="слиток">':'🪙')+' Слитков: '+fmt(me()?me().slitki||0:0);
+  var c=document.getElementById('geSpinCnt');
+  if(c)c.textContent='🎁 Открыто: '+fmt(me()?me().geOpened||0:0);
+  var cnt=document.getElementById('cntGe');
+  if(cnt)cnt.textContent='Открыто золотых сундуков: '+fmt(me()?me().geOpened||0:0);
+  var gb=document.getElementById('geBtn');
+  if(gb)gb.textContent='👑 Открыть за '+fmt(GE_SPIN_PRICE)+' слитков';
+}
+function convertSlitki(){
+  var m=me();if(!m)return;
+  var n=parseInt(document.getElementById('convAmt').value,10);
+  if(!n||n<=0){toast('Укажи, сколько слитков нужно!');sadTune();return;}
+  var cost=n*SLITKI_RATE;
+  if((m.bal||0)<cost){toast('💰 Не хватает в-баксов! Нужно '+fmt(cost)+'.');sadTune();return;}
+  m.bal-=cost;m.slitki=(m.slitki||0)+n;
+  m.hist.unshift({n:'Конвертер: +'+n+' слитков (−'+fmt(cost)+' в-баксов)',t:new Date().toLocaleTimeString('ru-RU')});
+  if(m.hist.length>12)m.hist.pop();
+  saveMe(m);
+  buySnd();toast('🪙 Получено слитков: '+n+'!');
+  renderAll();
+}
+function renderSlitki(){
+  var el=document.getElementById('slitkiBal');
+  if(el)el.innerHTML='У тебя: '+(resolved['slitki']?'<img class="vbic" src="'+resolved['slitki']+'" alt="слиток">':'🪙')+' <b>'+fmt(me()?me().slitki||0:0)+'</b> слитков · 1 слиток = '+fmt(SLITKI_RATE)+' в-баксов';
+}
+
+/* ===== ЗОЛОТАЯ ЭРА: ПАДАЮЩИЕ ТОКЕНЫ ===== */
 function buildGoldenEra(){
   var box=document.getElementById('geTokens');
   if(box){
@@ -2947,11 +3122,6 @@ function buildGoldenEra(){
       else{s.innerHTML='<span class="fe">🪙</span>';}
       box.appendChild(s);
     }
-  }
-  var timg=document.getElementById('geTreeImg'),tem=document.getElementById('geTreeEmoji');
-  if(timg&&tem){
-    if(resolved['ge_tree']){timg.src=resolved['ge_tree'];timg.style.display='block';tem.style.display='none';}
-    else{timg.style.display='none';tem.style.display='block';}
   }
 }
 
@@ -2969,7 +3139,7 @@ document.getElementById('aGo').onclick=function(){
   if(authModeCur==='reg'){
     if(u[nick]){err.textContent='Такой ник уже занят.';return;}
     if(p!==p2){err.textContent='Пароли не совпадают.';return;}
-    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false,gmWins:0,gmLosses:0,ownedBgs:{},nickbg:null,customRank:null,nftShow:null};
+    u[nick]={pass:p,bal:500,inv:{},hist:[],opened:0,lamaOpened:0,skinOpened:0,huntOpened:0,geOpened:0,freeSkinChests:0,msAwd:{},trades:0,own:{},safe:{},daily:null,xp:0,nfts:{},avatar:null,best:null,tgDone:false,gmWins:0,gmLosses:0,ownedBgs:{},nickbg:null,customRank:null,nftShow:null,slitki:0};
     var ref=storedRef();
     if(ref&&ref!==nick){gotRefNft=grantNft(u[nick],'по приглашению от '+ref);clearRef();}
     saveUsers(u);
@@ -2993,6 +3163,8 @@ function enter(nick){
     if(m.freeSkinChests===undefined)m.freeSkinChests=0;
     if(m.trades===undefined)m.trades=0;
     if(m.huntOpened===undefined)m.huntOpened=0;
+    if(m.geOpened===undefined)m.geOpened=0;
+    if(m.slitki===undefined)m.slitki=0;
     if(m.tgDone===undefined)m.tgDone=false;
     if(m.gmWins===undefined)m.gmWins=0;
     if(m.gmLosses===undefined)m.gmLosses=0;
@@ -3051,6 +3223,7 @@ function showTab(t){
   if(t==='daily'&&cur)renderDaily();
   if(t==='nft'&&cur)renderNft();
   if(t==='profile'&&cur)renderProfile();
+  if(t==='events'&&cur)renderGe();
   if(t==='bex'&&cur){fillItemSelect('bexGiveItem');fillItemSelect('bexGetItem');fillNftSelect('bexGiveNft');fillNftSelect('bexGetNft');bexShow('list');}
   if(t==='shop'&&cur){document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);renderBgShop();}
   if(t==='skin'&&cur)renderFreeSkins();
@@ -3290,8 +3463,8 @@ function renderProfile(){
   else{
     skinsWrap.style.display='';
     var mm=me();
-    var ids=mm?Object.keys(mm.inv||{}).filter(function(k){return mm.inv[k]>0;}).map(itemById).filter(function(it){return it&&it.noSell;}):[];
-    if(!ids.length){grid.innerHTML='<div class="empty-note">Скинов пока нет — крути сундук скинов!</div>';}
+    var ids=mm?Object.keys(mm.inv||{}).filter(function(k){return mm.inv[k]>0;}).map(itemById).filter(function(it){return it&&(it.noSell||it.skin);}):[];
+    if(!ids.length){grid.innerHTML='<div class="empty-note">Скинов пока нет — крути сундук скинов или «Золотую эру»!</div>';}
     else{
       var h='';
       ids.forEach(function(it){
@@ -3321,7 +3494,7 @@ function markSkin(id){
   if(id===null){m.avatar=null;saveMe(m);toast('Отметка снята.');}
   else{
     var it=itemById(id);
-    if(!it||!m.inv[id]){sadTune();return;}
+    if(!it||!m.inv[id]||!isSkinItem(it)){sadTune();return;}
     m.avatar=id;saveMe(m);coinSnd();toast('⭐ Скин «'+it.name+'» отмечен в профиле!');
   }
   renderAll();
@@ -3414,7 +3587,7 @@ function hitAirdrop(e){
     rememberBest(m,prize);
     m.hist.unshift({n:prize.name+' (из аирдропа)',t:new Date().toLocaleTimeString('ru-RU')});
     if(m.hist.length>12)m.hist.pop();
-    if(FEED_IDS.indexOf(prize.id)>=0||prize.r==='secret'||prize.r==='impossible'||prize.r==='imsecret')pushFeed(prize);
+    if(FEED_IDS.indexOf(prize.id)>=0||isRareReveal(prize.r))pushFeed(prize);
     saveMe(m);
     if(isRareReveal(prize.r)){showReveal(prize);}else{coinSnd();}
     toast('🎁 Аирдроп сбит! Приз: '+prize.name+'!');
@@ -3425,7 +3598,7 @@ function hitAirdrop(e){
 }
 function pickDailyPrize(){
   var pool=[],tot=0;
-  ITEMS.forEach(function(i){if(i.v>0){pool.push(i);tot+=i.w;}});
+  ITEMS.forEach(function(i){if(i.v>0&&!i.geOnly){pool.push(i);tot+=i.w;}});
   var r=Math.random()*tot,a=0;
   for(var i=0;i<pool.length;i++){a+=pool[i].w;if(r<=a)return pool[i];}
   return pool[pool.length-1];
@@ -3719,6 +3892,7 @@ function renderFeedList(f){
     var cls='';
     if(x.r==='impossible')cls=' tok';
     else if(x.r==='imsecret')cls=' imp';
+    else if(x.r==='gold')cls=' gold';
     else if(x.r==='secret')cls=' sec';
     var rkCls=(x.a===1)?' custom-rank':'';
     h+='<div class="feed-it'+cls+'"><div class="fn">'+x.n+'</div><div><span class="rtag" style="background:'+rc+'">'+rn+'</span> '+vbIcon()+' '+fmt(x.v||0)+'</div><div class="fu"> '+feedAva(x)+' '+nickTag(x.u||'?')+(x.rk?' <span class="rk'+rkCls+'">['+x.rk+']</span>':'')+' · '+(x.t||'')+'</div></div>';
@@ -3727,9 +3901,9 @@ function renderFeedList(f){
 }
 
 /* ===== РУЛЕТКИ С РЕВИЛОМ ===== */
-var STRIP_IDS={gold:'stripGold',ice:'stripIce',lama:'stripLama',skin:'stripSkin',hunt:'stripHunt'};
-var VIEW_IDS={gold:'wheelView',ice:'wheelViewIce',lama:'wheelViewLama',skin:'wheelViewSkin',hunt:'wheelViewHunt'};
-var stripIdx={gold:null,ice:null,lama:null,skin:null,hunt:null};
+var STRIP_IDS={gold:'stripGold',ice:'stripIce',lama:'stripLama',skin:'stripSkin',hunt:'stripHunt',ge:'stripGe'};
+var VIEW_IDS={gold:'wheelView',ice:'wheelViewIce',lama:'wheelViewLama',skin:'wheelViewSkin',hunt:'wheelViewHunt',ge:'wheelViewGe'};
+var stripIdx={gold:null,ice:null,lama:null,skin:null,hunt:null,ge:null};
 function cardHTML(it){return '<div class="cimg">'+imgTag(it)+'</div><div class="cname">'+it.name+'</div><div class="cval">'+(it.v?vbIcon()+fmt(it.v):'—')+'</div>';}
 function buildStrip(el,items){
   el.innerHTML='';
@@ -3763,7 +3937,7 @@ function centerStrip(kind){
   if(stripIdx[kind]==null)stripIdx[kind]=5*perOf(kind);
   applyTx(kind,stripIdx[kind],false);
 }
-function recenterAll(){['gold','ice','lama','skin','hunt'].forEach(centerStrip);}
+function recenterAll(){['gold','ice','lama','skin','hunt','ge'].forEach(centerStrip);}
 window.addEventListener('resize',recenterAll);
 function pickWeighted(list){
   var tot=0;list.forEach(function(i){tot+=i.w;});
@@ -3772,15 +3946,16 @@ function pickWeighted(list){
   return list.length-1;
 }
 function huntList(){
-  var base=ITEMS.filter(function(i){return !i.noSell&&!i.huntOnly;}).map(function(it){return{item:it,w:it.w};});
+  var base=ITEMS.filter(function(i){return !i.noSell&&!i.huntOnly&&!i.geOnly;}).map(function(it){return{item:it,w:it.w};});
   var tot=0;base.forEach(function(x){tot+=x.w;});
   var crown=itemById('crown');
   base.push({item:crown,w:tot/(CROWN_ODDS-1)});
   return base;
 }
 function wheelList(kind){
-  if(kind==='gold')return ITEMS.filter(function(i){return !i.noSell&&!i.huntOnly;}).map(function(it){return{item:it,w:it.w};});
+  if(kind==='gold')return ITEMS.filter(function(i){return !i.noSell&&!i.huntOnly&&!i.geOnly;}).map(function(it){return{item:it,w:it.w};});
   if(kind==='hunt')return huntList();
+  if(kind==='ge')return GE_WHEEL.map(function(e){var it=itemById(e.id);return it?{item:it,w:e.w}:null;}).filter(Boolean);
   var src=kind==='ice'?ICE_WHEEL:(kind==='lama'?LAMA_WHEEL:SKIN_WHEEL);
   return src.map(function(e){var it=itemById(e.id);return it?{item:it,w:e.w}:null;}).filter(Boolean);
 }
@@ -3795,18 +3970,22 @@ function spin(kind){
     toast('🎭 Бесплатный сундук скинов! Осталось: '+m.freeSkinChests);
     renderFreeSkins();
   }
-  if(price>0&&!freeUsed){
+  if(kind==='ge'){
+    if((m.slitki||0)<GE_SPIN_PRICE){toast('🪙 Не хватает слитков! Нужно '+fmt(GE_SPIN_PRICE)+'. Обменяй в-баксы в «Магазине».');sadTune();return;}
+    m.slitki=(m.slitki||0)-GE_SPIN_PRICE;saveMe(m);
+  }else if(price>0&&!freeUsed){
     if((m.bal||0)<price){toast('Не хватает в-баксов! Прокрут стоит '+fmt(price)+'.');sadTune();return;}
     m.bal-=price;saveMe(m);
   }
   spinning[kind]=true;
-  ['openBtn','iceBtn','lamaBtn','skinBtn','huntBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=true;});
+  ['openBtn','iceBtn','lamaBtn','skinBtn','huntBtn','geBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=true;});
   clickSnd();
   if(kind==='gold')doChestShake('gold');
   if(kind==='ice')doIceShake();
   if(kind==='lama')doChestShake('lama');
   if(kind==='skin')doSkinShake();
   if(kind==='hunt')doHuntShake();
+  if(kind==='ge')doGeShake();
   var list=wheelList(kind);
   var items=list.map(function(x){return x.item;});
   var per=items.length;
@@ -3845,6 +4024,7 @@ function spin(kind){
       if(kind==='ice')closeIceChest();
       if(kind==='skin')closeSkinChest();
       if(kind==='hunt')closeHuntChest();
+      if(kind==='ge')closeGeChest();
       givePrize(it,kind==='ice',kind);
       if(rare){
         revealPending=true;
@@ -3949,21 +4129,22 @@ function givePrize(it,ice,kind){
   if(kind==='lama')m.lamaOpened=(m.lamaOpened||0)+1;
   else if(kind==='skin')m.skinOpened=(m.skinOpened||0)+1;
   else if(kind==='hunt')m.huntOpened=(m.huntOpened||0)+1;
+  else if(kind==='ge')m.geOpened=(m.geOpened||0)+1;
   else m.opened=(m.opened||0)+1;
   rememberBest(m,it);
   if(it.v>0){
     m.inv[it.id]=(m.inv[it.id]||0)+1;
-    var tag=kind==='lama'?' 🦙':(kind==='skin'?' 🎭':'');
+    var tag=kind==='lama'?' 🦙':(kind==='skin'?' 🎭':(kind==='ge'?' 👑':''));
     m.hist.unshift({n:it.name+tag,t:new Date().toLocaleTimeString('ru-RU'),ice:!!ice});
     if(m.hist.length>12)m.hist.pop();
     if(!isRareReveal(it.r))winTune();
-    var pfx=ice?'❄️ Ледяное колесо: ':(kind==='lama'?'🦙 Лама-рулетка: ':(kind==='skin'?'🎭 Сундук скинов: ':(kind==='hunt'?'🏹 Охота: ':'🎁 Выигрыш: ')));
+    var pfx=ice?'❄️ Ледяное колесо: ':(kind==='lama'?'🦙 Лама-рулетка: ':(kind==='skin'?'🎭 Сундук скинов: ':(kind==='hunt'?'🏹 Охота: ':(kind==='ge'?'👑 Золотая эра: ':'🎁 Выигрыш: '))));
     var isBest=m.best&&m.best.id===it.id&&m.best.v===it.v;
-    toast(pfx+it.name+' ('+fmt(it.v)+' в-баксов)! +'+XP_PER_CHEST+' XP'+(it.noSell?' · 🎭 только обмен на бирже':'')+(isBest?' · 🏆 новая лучшая находка!':''));
-    if(FEED_IDS.indexOf(it.id)>=0||it.r==='secret'||it.r==='impossible'||it.r==='imsecret')pushFeed(it);
+    toast(pfx+it.name+' ('+fmt(it.v)+' в-баксов)! +'+XP_PER_CHEST+' XP'+(isSkinItem(it)?' · 🎭 скин':'')+(isBest?' · 🏆 новая лучшая находка!':''));
+    if(FEED_IDS.indexOf(it.id)>=0||isRareReveal(it.r))pushFeed(it);
   }else{
     sadTune();
-    toast((ice?'❄️ ':(kind==='lama'?'🦙 ':(kind==='skin'?'🎭 ':(kind==='hunt'?'🏹 ':''))))+'Пусто! +'+XP_PER_CHEST+' XP');
+    toast((ice?'❄️ ':(kind==='lama'?'🦙 ':(kind==='skin'?'🎭 ':(kind==='hunt'?'🏹 ':(kind==='ge'?'👑 ':'')))))+'Пусто! +'+XP_PER_CHEST+' XP');
   }
   saveMe(m);
   addXp(XP_PER_CHEST);
@@ -4021,7 +4202,7 @@ function renderSafe(){
 }
 function toSafe(id){
   var it=itemById(id);
-  if(it&&it.noSell){toast('Скины нельзя класть в сейф — только обмен на бирже!');sadTune();return;}
+  if(it&&isSkinItem(it)){toast('Скины нельзя класть в сейф!');sadTune();return;}
   var m=me();if(!m.inv[id]||m.inv[id]<1)return;
   if(safeTotal(m)>=SAFE_MAX){toast('Сейф полон! Максимум '+SAFE_MAX+'.');sadTune();return;}
   m.safe=m.safe||{};m.safe[id]=(m.safe[id]||0)+1;m.inv[id]--;if(m.inv[id]<=0)delete m.inv[id];
@@ -4046,21 +4227,24 @@ function renderFreeSkins(){
   }
 }
 
+/* ===== ИНВЕНТАРЬ И ПРОДАЖА С ПОДТВЕРЖДЕНИЕМ ===== */
+var sellConfirm={};
 function renderAll(){
-  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,renderFreeSkins,renderGmStats,showAdminBtn,showRankBtn,renderTgAd,countOnline,updateAdBanner,renderWire,renderTrust].forEach(function(f){
+  [renderBal,renderCnt,renderLvl,renderRank,renderInv,renderProfile,buildRewards,renderShop,renderNft,renderFreeSkins,renderGmStats,showAdminBtn,showRankBtn,renderTgAd,countOnline,updateAdBanner,renderWire,renderTrust,renderGe,renderSlitki].forEach(function(f){
     try{f();}catch(e){}
   });
 }
 function renderBal(){var m=me();document.getElementById('balVal').textContent=fmt(m?m.bal:0);document.getElementById('balIc').innerHTML=vbIcon();}
 function renderCnt(){
   var m=me();
-  var v=m?(m.opened||0):0,lama=m?(m.lamaOpened||0):0,skin=m?(m.skinOpened||0):0,hunt=m?(m.huntOpened||0):0;
+  var v=m?(m.opened||0):0,lama=m?(m.lamaOpened||0):0,skin=m?(m.skinOpened||0):0,hunt=m?(m.huntOpened||0):0,ge=m?(m.geOpened||0):0;
   var h=document.getElementById('cntVal');if(h)h.textContent=fmt(v);
   var g=document.getElementById('cntGold');if(g)g.textContent='Открыто сундуков: '+fmt(v);
   var i=document.getElementById('cntIce');if(i)i.textContent='Открыто ледяных сундуков: '+fmt(v);
   var lm=document.getElementById('cntLama');if(lm)lm.textContent='Прокручено лам: '+fmt(lama);
   var sk=document.getElementById('cntSkin');if(sk)sk.textContent='Открыто сундуков скинов: '+fmt(skin);
   var hu=document.getElementById('cntHunt');if(hu)hu.textContent='Открыто охотничьих сундуков: '+fmt(hunt);
+  var gc=document.getElementById('cntGe');if(gc)gc.textContent='Открыто золотых сундуков: '+fmt(ge);
 }
 function renderInv(){
   var m=me(),el=document.getElementById('invList');
@@ -4073,27 +4257,59 @@ function renderInv(){
     ids.forEach(function(id){
       var it=itemById(id);if(!it)return;
       var act='';
-      if(it.noSell){
+      var pr=Math.round(it.v*0.6);
+      if(isSkinItem(it)){
         var markBtn=(m.avatar===id)
           ?'<button class="btn small" onclick="markSkin(null)">✕ Снять отметку</button>'
           :'<button class="btn small" onclick="markSkin(\''+id+'\')">⭐ Отметить</button>';
         var curTag=(m.avatar===id)?'<span style="font-size:12px;font-weight:bold;color:#1b7a1b">✓ Отмечен в профиле</span>':'';
-        act='<span class="bex-note" style="font-weight:bold;color:#9a5b00">🎭 Только обмен на бирже</span>'+
+        act='<button class="btn small" onclick="sellOne(\''+id+'\')">Продать 1</button><button class="btn small" onclick="sellAll(\''+id+'\')">Продать все</button>'+
             '<button class="btn small" onclick="showTab(\'bex\')">📊 Обменять на бирже</button>'+markBtn+curTag;
       }else{
-        var pr=Math.round(it.v*0.6);
         var safeBtn=ownSafe?'<button class="btn small" onclick="toSafe(\''+id+'\')">📦 В сейф</button>':'';
         act='<button class="btn small" onclick="sellOne(\''+id+'\')">Продать 1</button><button class="btn small" onclick="sellAll(\''+id+'\')">Продать все</button>'+safeBtn;
       }
-      h+='<div class="inv-item"><div class="iimg">'+imgTag(it)+'</div><div class="inv-info"><div class="nm">'+(it.noSell?'🎭 ':'')+it.name+' × '+m.inv[id]+'</div><div class="rt"><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></div><div class="pr">'+(it.noSell?'Скин: продаётся только через биржу':'Продажа: '+vbIcon()+' '+fmt(Math.round(it.v*0.6))+' за штуку')+'</div></div><div class="inv-act">'+act+'</div></div>';
+      h+='<div class="inv-item"><div class="iimg">'+imgTag(it)+'</div><div class="inv-info"><div class="nm">'+(isSkinItem(it)?'🎭 ':'')+it.name+' × '+m.inv[id]+'</div><div class="rt"><span class="rtag" style="background:'+RAR[it.r].c+'">'+RAR[it.r].n+'</span></div><div class="pr">'+(isSkinItem(it)?'Скин: продажа с подтверждением ×2':'Продажа: '+vbIcon()+' '+fmt(pr)+' за штуку')+'</div></div><div class="inv-act">'+act+'</div></div>';
     });
     el.innerHTML=h;
   }
   var hs=document.getElementById('hist');
   if(m.hist&&m.hist.length){var s='<b>Последние выигрыши:</b><br>';m.hist.forEach(function(x){s+='• '+x.n+(x.ice?' ❄️':'')+' — '+x.t+'<br>';});hs.innerHTML=s;}else hs.innerHTML='';
 }
-function sellOne(id){var m=me(),it=itemById(id);if(!it||it.noSell){if(it&&it.noSell)toast('Скины нельзя продать — только обменять на бирже!');sadTune();return;}if(!m.inv[id]||m.inv[id]<1)return;m.inv[id]--;m.bal+=Math.round(it.v*0.6);saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(Math.round(it.v*0.6)));renderAll();}
-function sellAll(id){var m=me(),it=itemById(id),c=m.inv[id]||0;if(!it||c<1)return;if(it.noSell){toast('Скины нельзя продать — только обменять на бирже!');sadTune();return;}var sum=c*Math.round(it.v*0.6);m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum));renderAll();}
+function sellOne(id){
+  var m=me(),it=itemById(id);
+  if(!it||!m.inv[id]||m.inv[id]<1)return;
+  var pr=Math.round(it.v*0.6);
+  if(isSkinItem(it)&&sellConfirm[id]&&(Date.now()-sellConfirm[id]<6000)){
+    delete sellConfirm[id];
+    m.inv[id]--;m.bal+=pr;
+    saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(pr)+' в-баксов!');
+    renderAll();return;
+  }
+  if(isSkinItem(it)){
+    sellConfirm[id]=Date.now();
+    sadTune();
+    toast('⚠ Скин «'+it.name+'» за '+fmt(pr)+' в-баксов. Точно продать? Нажми «Продать 1» ещё раз в течение 6 секунд!');
+    return;
+  }
+  m.inv[id]--;m.bal+=pr;saveMe(m);coinSnd();toast('Продано: '+it.name+' за '+fmt(pr));renderAll();
+}
+function sellAll(id){
+  var m=me(),it=itemById(id),c=m.inv[id]||0;
+  if(!it||c<1)return;
+  var sum=c*Math.round(it.v*0.6);
+  if(isSkinItem(it)&&sellConfirm[id+'all']&&(Date.now()-sellConfirm[id+'all']<6000)){
+    delete sellConfirm[id+'all'];
+    m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum)+' в-баксов!');renderAll();return;
+  }
+  if(isSkinItem(it)){
+    sellConfirm[id+'all']=Date.now();
+    sadTune();
+    toast('⚠ Продать ВСЕ скины «'+it.name+'» (×'+c+') за '+fmt(sum)+' в-баксов? Нажми «Продать все» ещё раз в течение 6 секунд!');
+    return;
+  }
+  m.inv[id]=0;m.bal+=sum;saveMe(m);coinSnd();toast('Продано: '+it.name+' × '+c+' за '+fmt(sum));renderAll();
+}
 
 /* ===== ТАБЛИЦЫ ШАНСОВ ===== */
 function buildRewards(){
@@ -4104,15 +4320,15 @@ function buildRewards(){
       var it=x.item;
       var ch=x.w/tot*100;
       var rare=it.r;
-      var chs=(rare==='impossible'||rare==='imsecret')?ch.toFixed(5)+' %':(ch>=10?ch.toFixed(1):ch.toFixed(2))+' %';
-      var cls=rare==='impossible'||rare==='imsecret'?'tok':(rare==='secret'?'sec':'');
-      if(rare==='imsecret')cls='imp';
+      var chs=(rare==='impossible'||rare==='imsecret'||rare==='gold')?ch.toFixed(5)+' %':(ch>=10?ch.toFixed(1):ch.toFixed(2))+' %';
+      var cls=rare==='impossible'||rare==='gold'?'tok':(rare==='secret'?'sec':(rare==='imsecret'?'imp':''));
       h+='<tr class="'+cls+'"><td>'+it.name+'</td><td><span class="rtag" style="background:'+RAR[rare].c+'">'+RAR[rare].n+'</span></td><td>'+chs+'</td><td>'+(it.v?vbIcon()+' '+fmt(it.v):'—')+'</td></tr>';
     });
     var b=document.getElementById(tbodyId);if(b)b.innerHTML=h;
   }
   table('rewBody',wheelList('gold'));
   table('huntRewBody',wheelList('hunt'));
+  table('geRewBody',wheelList('ge'));
   table('iceRewBody',wheelList('ice'));
   table('lamaRewBody',wheelList('lama'));
   table('skinRewBody',wheelList('skin'));
@@ -4191,6 +4407,7 @@ function lvlUpSnd(){[392,523,659,784].forEach(function(f,i){beep(f,0.2,'triangle
   buildStrip(document.getElementById('stripLama'),wheelList('lama').map(function(x){return x.item;}));
   buildStrip(document.getElementById('stripSkin'),wheelList('skin').map(function(x){return x.item;}));
   buildStrip(document.getElementById('stripHunt'),wheelList('hunt').map(function(x){return x.item;}));
+  buildStrip(document.getElementById('stripGe'),wheelList('ge').map(function(x){return x.item;}));
   recenterAll();
   document.getElementById('lamaPriceTxt').textContent=fmt(LAMA_SPIN_PRICE);
   fillNftSelect('bexGiveNft');fillNftSelect('bexGetNft');
@@ -4221,15 +4438,14 @@ function hkInit(){var b=document.getElementById('btnKeys');if(b&&isPC())b.style.
 hkInit();
 
 var HK_DEFS=[
-{id:'open_chest',   n:'🪙 Открытие сундуков',            fn:function(){openChest();}},
+{id:'open_chest',   n:'🪙 Открытие сундуков',            fn:function(){var id={wheel:'openBtn',ice:'iceBtn',skin:'skinBtn',events:'huntBtn'}[curTab];if(curTab==='events'){var g=document.getElementById('geBtn');if(g&&!g.disabled)g.click();return;}if(!id){toast('⌨️ На этой вкладке нет главной кнопки.');sadTune();return;}var b=document.getElementById(id);if(b&&!b.disabled)b.click();}},
 {id:'open_profile', n:'👤 Открыть свой профиль',          fn:function(){openProfile(cur);}},
-{id:'press_btn',    n:'🔘 Нажать на кнопку',              fn:function(){pressBtnHotkey();}},
-{id:'create_bex',   n:'📊 Создать обмен',                 fn:function(){createBexHotkey();}},
-{id:'buy_shop',     n:'🛒 Купить товар в магазине',       fn:function(){buyShopHotkey();}},
-{id:'toggle_auto',  n:'⚙️ Вкл/Выкл автопрокрутки',        fn:function(){toggleAutoHotkey();}},
-{id:'sell_item',    n:'💰 Продать предмет в инвентаре',   fn:function(){sellHotkey();}}
+{id:'press_btn',    n:'🔘 Нажать на кнопку',              fn:function(){var id={wheel:'openBtn',ice:'iceBtn',skin:'skinBtn',events:'huntBtn',shop:'lamaBtn'}[curTab];if(!id){toast('⌨️ На этой вкладке нет главной кнопки.');sadTune();return;}var b=document.getElementById(id);if(b&&!b.disabled)b.click();else toast('⌨️ Кнопка сейчас недоступна.');}},
+{id:'create_bex',   n:'📊 Создать обмен',                 fn:function(){if(curTab!=='bex'){toast('⌨️ Сначала открой вкладку «📊 Биржа».');sadTune();return;}bexCreate();}},
+{id:'buy_shop',     n:'🛒 Купить товар в магазине',       fn:function(){var m=me();if(!m)return;if(curTab!=='shop'){toast('⌨️ Сначала открой вкладку «🛒 Магазин».');sadTune();return;}if(!(m.own&&m.own.autopin)){buyAuto();return;}if(!(m.own&&m.own.safe)){buySafe();return;}var cheapest=null;NIC_BGS.forEach(function(b){if(b.admin)return;if(hasBg(m,b.id))return;if(!cheapest||b.price<cheapest.price)cheapest=b;});if(cheapest){buyBg(cheapest.id);return;}toast('🛒 В магазине всё уже куплено!');}},
+{id:'toggle_auto',  n:'⚙️ Вкл/Выкл автопрокрутки',        fn:function(){var m=me();if(!m)return;if(!(m.own&&m.own.autopin)){toast('⚙️ Сначала купи автопрокрутку в «🛒 Магазине»!');sadTune();return;}var ac=document.getElementById('autoChk');if(!ac)return;if(curTab!=='wheel')showTab('wheel');ac.checked=!ac.checked;coinSnd();toast(ac.checked?'⚙️ Автопрокрутка включена!':'⚙️ Автопрокрутка выключена.');}},
+{id:'sell_item',    n:'💰 Продать предмет в инвентаре',   fn:function(){var m=me();if(!m)return;var ids=Object.keys(m.inv||{}).filter(function(k){var it=itemById(k);return m.inv[k]>0&&it&&!isSkinItem(it);});if(!ids.length){toast('🎒 Продавать нечего! Открой сундук.');sadTune();return;}var cheapest=null;ids.forEach(function(k){var it=itemById(k);if(!cheapest||it.v<cheapest.v)cheapest=it;});sellOne(cheapest.id);}}
 ];
-var HK_BTN_MAP={wheel:'openBtn',ice:'iceBtn',skin:'skinBtn',events:'huntBtn',shop:'lamaBtn'};
 var hkState={},hkListen=null,hkLast={};
 
 function hkLoad(){try{return JSON.parse(localStorage.getItem('fts_hk_'+(cur||''))||'{}');}catch(e){return{};}}
@@ -4249,51 +4465,6 @@ function hkTriggersBlocked(){
   var p=document.getElementById('hkPanel');
   if(p&&p.style.display!=='none'&&p.style.display!=='')return true;
   return false;
-}
-function pressBtnHotkey(){
-  var id=HK_BTN_MAP[curTab];
-  if(!id){toast('⌨️ На этой вкладке нет главной кнопки.');sadTune();return;}
-  var b=document.getElementById(id);
-  if(b&&!b.disabled)b.click();
-  else toast('⌨️ Кнопка сейчас недоступна.');
-}
-function createBexHotkey(){
-  if(curTab!=='bex'){toast('⌨️ Сначала открой вкладку «📊 Биржа».');sadTune();return;}
-  bexCreate();
-}
-function buyShopHotkey(){
-  var m=me();if(!m)return;
-  if(curTab!=='shop'){toast('⌨️ Сначала открой вкладку «🛒 Магазин».');sadTune();return;}
-  if(!(m.own&&m.own.autopin)){buyAuto();return;}
-  if(!(m.own&&m.own.safe)){buySafe();return;}
-  var cheapest=null;
-  NIC_BGS.forEach(function(b){
-    if(b.admin)return;
-    if(hasBg(m,b.id))return;
-    if(!cheapest||b.price<cheapest.price)cheapest=b;
-  });
-  if(cheapest){buyBg(cheapest.id);return;}
-  toast('🛒 В магазине всё уже куплено!');
-}
-function toggleAutoHotkey(){
-  var m=me();if(!m)return;
-  if(!(m.own&&m.own.autopin)){toast('⚙️ Сначала купи автопрокрутку в «🛒 Магазине»!');sadTune();return;}
-  var ac=document.getElementById('autoChk');if(!ac)return;
-  if(curTab!=='wheel')showTab('wheel');
-  ac.checked=!ac.checked;
-  coinSnd();
-  toast(ac.checked?'⚙️ Автопрокрутка включена!':'⚙️ Автопрокрутка выключена.');
-}
-function sellHotkey(){
-  var m=me();if(!m)return;
-  var ids=Object.keys(m.inv||{}).filter(function(k){
-    var it=itemById(k);
-    return m.inv[k]>0&&it&&!it.noSell;
-  });
-  if(!ids.length){toast('🎒 Продавать нечего! Открой сундук.');sadTune();return;}
-  var cheapest=null;
-  ids.forEach(function(k){var it=itemById(k);if(!cheapest||it.v<cheapest.v)cheapest=it;});
-  sellOne(cheapest.id);
 }
 function openHk(){
   if(!cur){toast('Сначала войди в игру!');sadTune();return;}
