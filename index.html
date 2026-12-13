@@ -144,7 +144,7 @@ h3.ll{color:#a44bfa;margin-top:26px;margin-bottom:10px}
 .old-price{text-decoration:line-through;color:#9a8a5a;margin-right:8px;font-size:13px}
 .lvlinfo{background:#fff6d8;border:2px dashed #d9b95c;border-radius:14px;padding:11px 15px;font-size:13px;color:#5a4208;margin-bottom:14px;line-height:1.7}
 
-/* ===== РЕВИЛ РЕДКИХ ПРЕДМЕТОВ ===== */
+/* ===== РЕВИЛ ===== */
 #revealDim{position:fixed;inset:0;background:rgba(12,8,0,.78);opacity:0;pointer-events:none;transition:opacity .5s;z-index:40}
 body.revealing #revealDim{opacity:1;pointer-events:auto}
 .reveal-focus{position:relative;transition:transform .65s cubic-bezier(.25,.9,.3,1)}
@@ -693,6 +693,25 @@ table.rew tr.gld{background:linear-gradient(90deg,#fff9d8,#ffe98a);font-weight:b
           <span class="logo">Fortnite Token Spins</span>
           <span class="hello" id="hello"></span>
           <div class="stat" title="Твоё звание">🏅 <span id="rnkVal">—</span></div>
+          <div class="stat" title="Игроков онлайн">🟢 <span id="onlVal">0</div>
+          <div class="lvlbox">
+            <div class="lv">⭐ Уровень: <span id="lvlVal">0</span></div>
+            <div class="lvlbar"><div class="fill" id="lvlFill" style="width:0%"></div></div>
+            <div class="xt" id="lvlXt">XP: 0</div>
+          </div>
+          <div class="stat">🎁 Открыто: <span id="cntVal">0</span></div>
+          <div class="balance"><span id="balIc"></span><span id="balVal">0</span></div>
+          <button class="btn small" onclick="openProfile(cur)">👤 Профиль</button>
+          <button class="btn small" onclick="showImgs()">🔍 Картинки</button>
+          <button class="btn small" id="btnKeys" onclick="openHk()" style="display:none">⌨️ Настройка клавиш</button>
+          <button class="btn small" id="btnRank" onclick="openRankEditor()" style="display="none" style="display:none">✨ Изменить звание</button>
+          <button class="broken" id="btnRank" onclick="openRankEditor()" style="display:none">✨ Изменить звание</button>
+          <button class="btn small" onclick="logout()">Выйти</button>
+        </header>
+        <header class="top">
+          <span class="logo">Fortnite Token Spins</span>
+          <span class="hello" id="hello"></span>
+          <div class="stat" title="Твоё звание">🏅 <span id="rnkVal">—</span></div>
           <div class="stat" title="Игроков онлайн">🟢 <span id="onlVal">0</span></div>
           <div class="lvlbox">
             <div class="lv">⭐ Уровень: <span id="lvlVal">0</span></div>
@@ -1181,7 +1200,8 @@ table.rew tr.gld{background:linear-gradient(90deg,#fff9d8,#ffe98a);font-weight:b
             <code>/выдать NFT Token Ник</code> — выдать NFT Token (мимо таймера, без оплаты)<br>
             <code>/выдать NFT Tab F Ник</code> — выдать мифическую Tab F<br>
             <code>/выдать 100 XP Ник</code> — начислить опыт<br>
-            <code>/выдать 5 сундуков скинов Ник</code> — выдать бесплатные прокруты
+            <code>/выдать 5 сундуков скинов Ник</code> — выдать бесплатные прокруты<br>
+            <code>/выдать 1000 слитков Ник</code> — выдать слитки «Золотой эры»
           </div>
           <div id="admInfo" class="lvlinfo adm-stat" style="margin-top:14px"></div>
         </section>
@@ -1306,7 +1326,7 @@ var ITEMS=[
 {id:'sp_punk',name:'Дух Панк',r:'rare',v:800,w:3,e:'🎸',imgs:['spirit_punk','punk']},
 {id:'sp_king',name:'Дух Король',r:'rare',v:800,w:3,e:'👑',imgs:['spirit_king','king']},
 {id:'sp_oscar',name:'Дух Sir Oscar',r:'rare',v:800,w:3,e:'🎩',imgs:['spirit_oscar','oscar']},
-{id:'fish_midas',name:'Рыбка Мидаса',r:'epic',v:900,w:2.5,e:'🐟',imgs:['fish_midas','midas']},
+{id:'fish_midas',name:'Рыбка Мидаса',r:'epic',v:900,w:2.5,e:'🐟',imgs:['fish_midas','midas_fish']},
 {id:'fish_win',name:'Рыбка Win',r:'epic',v:900,w:2.5,e:'🏆',imgs:['fish_win','win']},
 {id:'fish_kraken',name:'Рыбка Kraken',r:'epic',v:900,w:2.5,e:'🦑',imgs:['fish_kraken','kraken']},
 {id:'battle_pass',name:'Боевой пропуск',r:'legendary',v:1000,w:1.2,e:'🎫',imgs:['battle_pass','battl_pass']},
@@ -1412,7 +1432,6 @@ var EXTRA=[
 {key:'airdrop',names:['airdrop','аирдроп']},
 {key:'lama_chest',names:['lama','lama_chest','лама']},
 {key:'ge_token',names:['token_nft','nft_token','token_gif']},
-{key:'ge_tree',names:['tree_gold','golden_tree','gold_tree']},
 {key:'gift',names:['gift','podarok','подарок']},
 {key:'tr_kyb',names:['kyb','kyb_icon']},
 {key:'tr_vbucks',names:['vbacks','vbucks']},
@@ -2906,10 +2925,7 @@ setInterval(function(){
   });
 },1000);
 initWireTime();
-<div id="app">
-  <!-- ПРОДОЛЖЕНИЕ РАЗМЕТКИ -->
-</div>
-
+</script>
 <script>
 /* ===== ЗАГРУЗКА КАРТИНОК ===== */
 function pathsOf(name){var a=[];for(var i=0;i<EXT.length;i++){a.push('images/'+name+'.'+EXT[i]);}for(var j=0;j<EXT.length;j++){a.push(name+'.'+EXT[j]);}return a;}
